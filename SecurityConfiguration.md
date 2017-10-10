@@ -10,7 +10,7 @@ You may replace the oidc JWK signing key with other shibboleth signing credentia
 ## Signing Enablement
 The target is to have oidc profile configurations that behave sign and encrypt in conformance to specifications by default. It is however possible to deviate from the default by overriding it in protocol configuration.
 
-    <bean parent="RelyingPartyByName" c:relyingPartyIds="https://sp.example.org">
+    <bean parent="RelyingPartyByName" c:relyingPartyIds="https://rp.example.org">
         <property name="profileConfigurations">
             <list>
                 <bean parent="OIDC.SSO" p:signIDTokens="false" />
@@ -19,6 +19,8 @@ The target is to have oidc profile configurations that behave sign and encrypt i
     </bean>
  
 ## Beans
-
+* **shibboleth.oidc.DefaultSecurityConfiguration**, security configuration for oidc sso using JWKs for signing.
 ## Properties
+Properties defined in _idp.properties_ directly related to this configuration area follow:
+* **idp.signing.oidc.key**, Resource containing JWK key for signing, typically a file in the credentials directory
 
