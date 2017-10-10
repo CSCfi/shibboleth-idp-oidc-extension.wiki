@@ -8,12 +8,12 @@ For basic attribute filtering you should refer to Shibboleth IdP 3 [AttributeFil
 The example releases a attribute to all openid rps (and only for those).
 
 
-`<AttributeFilterPolicy id="ALL_OPENID_CLIENTS">
+```<AttributeFilterPolicy id="ALL_OPENID_CLIENTS">
     <PolicyRequirementRule xsi:type="oidcext:OIDCScope" value="openid" />
     <AttributeRule attributeID="eduPersonPrincipalName">
         <PermitValueRule xsi:type="ANY" />
     </AttributeRule>
-</AttributeFilterPolicy>`
+</AttributeFilterPolicy>```
 
 
 The example releases attributes to a specific openid rp if and only if scope value info is set to request.
