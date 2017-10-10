@@ -5,7 +5,8 @@ This page documents oidc extension specific attribute encoders. The information 
 * activationConditionRef is supported
 
 ## AttributeEncoder Plugin Types
-* oidcext:OIDCString Encodes an IdPAttribute with simple string values as a JSON object with string value. 
+* oidcext:OIDCString 
+** Encodes an IdPAttribute with simple string values as a JSON object with string value. 
 * oidcext:OIDCScopedString Encodes an IdPAttribute with scoped values as a JSON object with string value.
 * oidcext:OIDCBase64 Encodes an IdPAttribute with binary values as a  JSON object with Base64 string value.
 * oidcext:OIDCStringArray Encodes an IdPAttribute with simple string values as a JSON object with string array.
