@@ -26,3 +26,7 @@ The only supported comparison type is exact. The weighted map also applies to pr
             </list>
           </property>
     </bean>
+
+##Beans
+* **shibboleth.OIDCAuthnContextClassReference**, parent bean for attaching oidc AuthenticationMethod constants to flows.
+* **shibboleth.OIDCAuthnMethodExact**, for the shibboleth.AuthnComparisonRules map.
