@@ -26,5 +26,5 @@ The target is to have oidc profile configurations that behave sign and encrypt i
 * **shibboleth.oidc.DefaultSecurityConfiguration**, security configuration for oidc sso using JWKs for signing.
 ## Properties
 Properties defined in _idp.properties_ directly related to this configuration area follow:
-* **idp.signing.oidc.key**, Resource containing JWK key for signing, typically a file in the credentials directory
+* **idp.signing.oidc.key**, Resource containing JWK for signing, typically a file in the credentials directory
 
