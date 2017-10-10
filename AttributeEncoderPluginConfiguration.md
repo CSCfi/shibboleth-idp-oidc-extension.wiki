@@ -1,5 +1,8 @@
 This page documents oidc extension specific attribute encoders. The information on this page is additional to [Shibboleth IdP 3 AttributeEncoderPluginConfiguration](https://wiki.shibboleth.net/confluence/display/IDP30/AttributeEncoderPluginConfiguration). 
 
+## Schema Name and Location
+Attribute encoders are specified with the xsi:type attribute in a <AttributeEncoder>, the types defined are in the 
+
 ## Common Attributes
 * encodeType is not supported
 * activationConditionRef is supported
