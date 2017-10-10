@@ -6,6 +6,7 @@ For basic attribute filtering you should refer to Shibboleth IdP 3 [AttributeFil
 
 ## Example
 The example releases a attribute to all openid rps (and only for those).
+
 `
 	<AttributeFilterPolicy id="ALL_OPENID_CLIENTS">
 		<PolicyRequirementRule xsi:type="oidcext:OIDCScope"
@@ -15,7 +16,9 @@ The example releases a attribute to all openid rps (and only for those).
 		</AttributeRule>
 	</AttributeFilterPolicy>
 `
+
 The example releases attributes to a specific openid rp if and only if scope value info is set to request.
+
 `	<AttributeFilterPolicy id="DEMO_RP_SCOPE_INFO">
 		<PolicyRequirementRule xsi:type="AND">
 			<Rule xsi:type="Requester" value="demo_rp" />
