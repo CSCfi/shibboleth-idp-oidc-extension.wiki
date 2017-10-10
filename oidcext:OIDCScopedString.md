@@ -8,4 +8,5 @@ This xsi:type is defined by the org.geant.idpextension.oidc.attribute.encoder sc
 
 ## Example
 `<AttributeEncoder xsi:type="oidcext:OIDCScopedString" name="eppn"/>`
+
 `<AttributeEncoder xsi:type="oidcext:OIDCScopedString" name="eppn" scopeDelimiter="#"/>`
