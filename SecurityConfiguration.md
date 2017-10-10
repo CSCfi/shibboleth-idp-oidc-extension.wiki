@@ -12,12 +12,12 @@ It is of course possible to start using the JWK credentials for signing saml2 re
 
 
 ## Signing Enablement
-The target is to have oidc profile configurations that behave sign and encrypt in conformance to specifications by default. It is however possible to deviate from the default by overriding it in protocol configuration.
+The target is to have oidc profile configurations that behave for signing (and for encryption once implemented) in conformance to specifications by default. It is however possible to deviate from the default by overriding it in protocol configuration.
 
     <bean parent="RelyingPartyByName" c:relyingPartyIds="https://rp.example.org">
         <property name="profileConfigurations">
             <list>
-                <bean parent="OIDC.SSO" p:signIDTokens="false" />
+                <bean parent="OIDC.SSO" p:securityConfiguration-ref="shibboleth.oidc.DefaultSecurityConfiguration" p:signIDTokens="false" />
             </list>
         </property>
     </bean>
