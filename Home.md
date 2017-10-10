@@ -3,6 +3,6 @@ This wiki is the home for shibboleth idp oidc extension configuration documentat
 This wiki has sections of:
 * [[Resolving attributes using oidc encoders|AttributeEncoderPluginConfiguration]]
 * [[Filtering attributes for oidc rps|AttributeFilterConfiguration]]
-* Credentials, JWK support
+* [[Credentials, Signing, JWK support|SecurityConfigurations]]
 * Metadata
 * ...
