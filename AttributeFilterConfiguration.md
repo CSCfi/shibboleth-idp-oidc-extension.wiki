@@ -22,9 +22,6 @@ For basic attribute filtering you should refer to Shibboleth IdP 3 [AttributeFil
 			<Rule xsi:type="Requester" value="demo_rp" />
 			<Rule xsi:type="oidcext:OIDCScope" value="info" />
 		</PolicyRequirementRule>
-		<AttributeRule attributeID="age">
-			<PermitValueRule xsi:type="ANY" />
-		</AttributeRule>
 		<AttributeRule attributeID="eduPersonAffiliation">
 			<PermitValueRule xsi:type="ANY" />
 		</AttributeRule>
