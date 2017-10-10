@@ -2,3 +2,5 @@ For basic attribute filtering you should refer to Shibboleth IdP 3 [AttributeFil
 
 ## OIDC extension RuleTypes for [AttributeFilterPolicyConfiguration](https://wiki.shibboleth.net/confluence/display/IDP30/AttributeFilterPolicyConfiguration)
 
+* [[oidcext:OIDCScope|oidcext:OIDCScope]], PolicyRule for comparing the scope values of the authentication request to a string. 
+
