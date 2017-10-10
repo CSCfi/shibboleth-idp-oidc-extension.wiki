@@ -1,4 +1,4 @@
-## BasicJWKCredentialFactoryBean - org.geant.idpextension.oidc.profile.spring.factory.BasicJWKCredentialFactoryBean
+## BasicJWKCredentialFactoryBean 
 This is a bean factory configured from resources for Credentials based on JWKs. 
 ### Parameters
 * **jWKResource**, resource containing JWK.
