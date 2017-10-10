@@ -5,8 +5,8 @@ For basic attribute filtering you should refer to Shibboleth IdP 3 [AttributeFil
 * [[oidcext:OIDCScope|oidcext:OIDCScope]], PolicyRule for comparing the scope values of the authentication request to a string. 
 
 ## Example
-`<!-- This demonstrates a rule that releases a claim in response to all oidc 
-		authentication requests -->
+The example releases a attribute to all openid rps (and only for those).
+`
 	<AttributeFilterPolicy id="ALL_OPENID_CLIENTS">
 		<PolicyRequirementRule xsi:type="oidcext:OIDCScope"
 			value="openid" />
@@ -14,10 +14,9 @@ For basic attribute filtering you should refer to Shibboleth IdP 3 [AttributeFil
 			<PermitValueRule xsi:type="ANY" />
 		</AttributeRule>
 	</AttributeFilterPolicy>
-
-	<!-- This demonstrates a rule that releases claims in response to oidc authentication 
-		request of demo_rp with requested scope info -->
-	<AttributeFilterPolicy id="DEMO_RP_SCOPE_INFO">
+`
+The example releases attributes to a specific openid rp if and only if scope value info is set to request.
+`	<AttributeFilterPolicy id="DEMO_RP_SCOPE_INFO">
 		<PolicyRequirementRule xsi:type="AND">
 			<Rule xsi:type="Requester" value="demo_rp" />
 			<Rule xsi:type="oidcext:OIDCScope" value="info" />
