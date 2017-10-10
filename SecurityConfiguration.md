@@ -7,7 +7,18 @@ The installation uses separate (from saml2) credential configuration for oidc fl
 
 You may replace the oidc JWK signing key with other shibboleth signing credentials (for instance with default saml2 signing credentials) with following shortcomings: The signing credential key has to be of type RSA or EC. In such cases it is assumed that the intended algorithm type for signing is either RS256 or ES256. If the credential has a key name defined, the first key name located is used as key id for signing operation.
 
-## Signing and Encryption Enablement
+## Signing Enablement
+The target is to have oidc profile configurations that behave sign and encrypt in conformance to specifications by default. It is however possible to deviate from the default by overriding it in protocol configuration.
+
+    <bean parent="RelyingPartyByName" c:relyingPartyIds="https://sp.example.org">
+        <property name="profileConfigurations">
+            <list>
+                <bean parent="OIDC.SSO" p:signIDTokens="false" />
+            </list>
+        </property>
+    </bean>
+ 
 ## Beans
+
 ## Properties
 
