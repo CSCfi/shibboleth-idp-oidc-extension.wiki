@@ -12,6 +12,8 @@ Word of warning, should you want to start using for instance saml2 default crede
 ## Signing Enablement
 The target is to have oidc profile configurations that behave for signing (and for encryption once implemented) in conformance to specifications by default. It is however possible to deviate from the default by overriding it in protocol configuration.
 
+Following example turns off signing of ID Tokens for relying party. 
+
     <bean parent="RelyingPartyByName" c:relyingPartyIds="https://rp.example.org">
         <property name="profileConfigurations">
             <list>
