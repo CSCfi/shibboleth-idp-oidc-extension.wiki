@@ -1,5 +1,5 @@
 ## Overview
-The AttributeInOIDCRequestedClaims type is a matcher which returns attribute values after comparing them to requested claims parameter of oidc authentication request. The default functionality filters out all attribute values that do not have a matching claim in requested claim set's id token or user info sections.
+The AttributeInOIDCRequestedClaims type is a matcher which returns attribute values after comparing them to requested claims parameter of oidc authentication request. The default functionality filters out all attribute values that do not have a matching claim in id token or user info sections of requested claims. The name of the claim is determined of the name of the any oidc encoder attached to attribute.
 
 ## Schema Type and Location
 The type itself is defined within the org.geant.idpextension.oidc.attribute.filter, the schema for which can be located at  https://github.com/CSCfi/shibboleth-idp-oidc-extension/blob/master/idp-oidc-extension-impl/src/main/resources/schema/idp-oidc-extension-afp.xsd. The reference project locates the schema from classpath:/schema/idp-oidc-extension-afp.xsd.
@@ -16,4 +16,5 @@ The type itself is defined within the org.geant.idpextension.oidc.attribute.filt
 * **onlyIfValuesMatch** that is of type string. If the matching claim has values set, all idp attribute values not matching the requested values are filtered out. Default value of the flag is true. **Not implemented yet!**
 
 ## Example
-Example reads "Apply this rule if the authentication request contains scope value mail".
+Example reads "Match (and release) attribute values if the claim is requested as essential".
+    <Rule xsi:type="oidcext:AttributeInOIDCRequestedClaims" onlyIfEssential="true" />
