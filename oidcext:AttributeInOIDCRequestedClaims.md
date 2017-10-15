@@ -16,5 +16,5 @@ The type itself is defined within the org.geant.idpextension.oidc.attribute.filt
 * **onlyIfValuesMatch** that is of type string. If the matching claim has values set, all idp attribute values not matching the requested values are filtered out. Default value of the flag is true. **Not implemented yet!**
 
 ## Example
-Example reads "Match (and release) attribute values if the claim is requested as essential".
+Example reads "Remove values of the attribute if the claim is not essential".
     `<Rule xsi:type="oidcext:AttributeInOIDCRequestedClaims" onlyIfEssential="true" />`
