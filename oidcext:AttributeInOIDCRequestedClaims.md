@@ -17,4 +17,4 @@ The type itself is defined within the org.geant.idpextension.oidc.attribute.filt
 
 ## Example
 Example reads "Match (and release) attribute values if the claim is requested as essential".
-    <Rule xsi:type="oidcext:AttributeInOIDCRequestedClaims" onlyIfEssential="true" />
+    `<Rule xsi:type="oidcext:AttributeInOIDCRequestedClaims" onlyIfEssential="true" />`
