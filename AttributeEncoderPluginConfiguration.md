@@ -4,12 +4,13 @@ This page documents oidc extension specific attribute encoders. Reader is assume
 Attribute encoders are specified with the xsi:type attribute in a \<AttributeEncoder> . The oidc extension encoder types are defined in the org.geant.idpextension.oidc.attribute.encoder schema, which is located at https://github.com/CSCfi/shibboleth-idp-oidc-extension/blob/master/idp-oidc-extension-impl/src/main/resources/schema/idp-oidc-extension-attribute-encoder.xsd and used by the reference installation from classpath:/schema/idp-oidc-extension-attribute-encoder.xsd
 
 ## Common Attributes
-* encodeType is not supported
-* activationConditionRef is supported
+* encodeType is not supported.
+* activationConditionRef is supported.
+* asArray, set values to JSON Array. Default value is false.
+* asInt, set value as JSON integer. Default value is false.
+* stringDelimiter, delimiter used when catenating multiple values to single string. Default is " ". 
 
 ## AttributeEncoder Plugin Types
-* [[oidcext:OIDCString|oidcext:OIDCString]] encodes an IdPAttribute with simple string values as a JSON object with string value. 
-* [[oidcext:OIDCScopedString|oidcext:OIDCScopedString]] encodes an IdPAttribute with scoped values as a JSON object with string value.
-* [[oidcext:OIDCBase64|oidcext:OIDCBase64]] encodes an IdPAttribute with binary values as a  JSON object with Base64 string value.
-* [[oidcext:OIDCStringArray|oidcext:OIDCStringArray]] encodes an IdPAttribute with simple string values as a JSON object with string array.
-* [[oidcext:OIDCStringInteger|oidcext:OIDCStringInteger]] encodes an IdPAttribute with simple string values as a JSON object with integer value.	 
+* [[oidcext:OIDCString|oidcext:OIDCString]] encodes an IdPAttribute with simple string values as a JSON object.
+* [[oidcext:OIDCScopedString|oidcext:OIDCScopedString]] encodes an IdPAttribute with scoped values as a JSON object.
+* [[oidcext:OIDCByte|oidcext:OIDCBase64]] encodes an IdPAttribute with binary values as a JSON object.
