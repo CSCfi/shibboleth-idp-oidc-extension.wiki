@@ -6,6 +6,7 @@ Attribute encoders are specified with the xsi:type attribute in a \<AttributeEnc
 ## Common Attributes
 * encodeType is not supported.
 * activationConditionRef is supported.
+## Attributes common to most JSON encoders
 * asArray, set values to JSON Array. Default value is false.
 * asInt, set value as JSON integer. Default value is false.
 * stringDelimiter, delimiter used when catenating multiple values to single string. Default is " ". 
