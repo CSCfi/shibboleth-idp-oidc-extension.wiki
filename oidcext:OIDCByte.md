@@ -9,5 +9,5 @@ This xsi:type is defined by the org.geant.idpextension.oidc.attribute.encoder sc
 * **stringDelimiter**, delimiter used when catenating multiple values to single string. Default is " ". 
 
 ## Example
-`<AttributeEncoder xsi:type="oidcext:OIDCByte" name="logo"/>`
-`<AttributeEncoder xsi:type="oidcext:OIDCByte" asInt="true" name="buffer"/>`
+    <AttributeEncoder xsi:type="oidcext:OIDCByte" name="logo"/>
+    <AttributeEncoder xsi:type="oidcext:OIDCByte" asInt="true" name="buffer"/>
