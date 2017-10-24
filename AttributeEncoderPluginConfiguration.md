@@ -4,7 +4,7 @@ This page documents oidc extension specific attribute encoders. Reader is assume
 Attribute encoders are specified with the xsi:type attribute in a \<AttributeEncoder> . The oidc extension encoder types are defined in the org.geant.idpextension.oidc.attribute.encoder schema, which is located at https://github.com/CSCfi/shibboleth-idp-oidc-extension/blob/master/idp-oidc-extension-impl/src/main/resources/schema/idp-oidc-extension-attribute-encoder.xsd and used by the reference installation from classpath:/schema/idp-oidc-extension-attribute-encoder.xsd
 
 ## Common Attributes
-* **encodeType**     is not supported.
+* **encodeType** is not supported.
 * **activationConditionRef** is supported.
 
 ## Attributes common to most JSON encoders
