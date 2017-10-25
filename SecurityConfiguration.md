@@ -23,7 +23,7 @@ Following example turns off signing of ID Tokens for relying party.
 ## Beans
 * **shibboleth.oidc.DefaultSecurityConfiguration**, security configuration for oidc sso. 
 * **shibboleth.SigningConfiguration.RS256**, signing configuration for oidc sso. 
-* **shibboleth.oidc.DefaultSigningCredential**, credentails for oidc sso. 
+* **shibboleth.oidc.DefaultSigningCredential**, credentials for oidc sso. 
 ## Properties
 Properties defined in _idp.properties_ directly related to this configuration area follow:
 * **idp.signing.oidc.key**, Resource containing JWK for signing, typically a file in the credentials directory
