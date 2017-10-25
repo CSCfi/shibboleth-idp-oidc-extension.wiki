@@ -1,5 +1,8 @@
 ## BasicJWKCredentialFactoryBean 
 This is a bean factory configured from resources for Credentials based on JWKs. 
+
+Eventhough JWK contains algorithm information it is not applied. Algorithm must be defined in the signature signing configuration of the security configuration, as with any other shibboleth credential. Kid field is applied unless there is key name defined for the credential. In such case key name is used as Kid.
+ 
 ### Parameters
 * **jWKResource**, resource containing JWK.
 ### Example
