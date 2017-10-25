@@ -5,7 +5,7 @@ Here is only a small set of new features to topic what is documented on [Shibbol
 ## Credentials
 The installation uses separate (from saml2) credential configuration for oidc flow. The oidc credentials are not created during ansible installation, so a new set of keys needs to be created unless you are just playing with the installation. There is a property _idp.signing.oidc.key_ in _idp.properties_ that should point to a JWK resource used for signing. The actual bean ([[BasicJWKCredentialFactoryBean|CredentialBeanFactories]]) using the property is defined in _credentials.xml_.
 
-The new JWK credential may be used for signing saml2 responses and other way around, standard shibboleth signing credentials may be used for signing oidc responses. When using standard credential, the algorithm must be of a matching oidc algorithm type. Key name is treated as Kid.  
+The new JWK credential may be used for signing saml2 responses and other way around, standard shibboleth signing credentials may be used for signing oidc responses. When using standard credential, the algorithm must be of a matching oidc algorithm type. Standard credential key name is treated as Kid.  
 
 ## Signing Enablement
 The target is to have oidc profile configurations that behave for signing (and for encryption once implemented) in conformance to specifications by default. It is however possible to deviate from the default by overriding it in protocol configuration.
