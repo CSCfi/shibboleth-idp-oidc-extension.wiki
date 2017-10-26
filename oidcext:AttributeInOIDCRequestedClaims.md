@@ -13,8 +13,6 @@ The type itself is defined within the org.geant.idpextension.oidc.attribute.filt
 
 * **onlyIfEssential** that is of type string. The matching claim has to have essential flag on. Default value of the flag is false. **Not implemented yet!**
 
-* **onlyIfValuesMatch** that is of type string. If the matching claim has values set, all idp attribute values not matching the requested values are filtered out. Default value of the flag is true. **Not implemented yet!**
-
 ## Example
 Example reads "Remove values of the attribute if the claim is not essential".
 
