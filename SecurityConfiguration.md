@@ -22,7 +22,15 @@ Following example turns off signing of ID Tokens for relying party.
  
 ## Beans
 * **shibboleth.oidc.DefaultSecurityConfiguration**, security configuration for oidc sso. 
-* **shibboleth.SigningConfiguration.RS256**, signing configuration for oidc sso. The only one supported for now.. 
+* **shibboleth.SigningConfiguration.RS256**, default signing configuration for oidc sso. 
+* **shibboleth.SigningConfiguration.RS384**, signing configuration for oidc sso. 
+* **shibboleth.SigningConfiguration.RS512**, signing configuration for oidc sso. 
+* **shibboleth.SigningConfiguration.ES256**, signing configuration for oidc sso. 
+* **shibboleth.SigningConfiguration.ES384**, signing configuration for oidc sso. 
+* **shibboleth.SigningConfiguration.ES512**, signing configuration for oidc sso. 
+* **shibboleth.SigningConfiguration.HS256**, signing configuration for oidc sso. 
+* **shibboleth.SigningConfiguration.HS384**, signing configuration for oidc sso. 
+* **shibboleth.SigningConfiguration.HS512**, signing configuration for oidc sso. 
 * **shibboleth.oidc.DefaultSigningCredential**, credentials for oidc sso. 
 ## Properties
 Properties defined in _idp.properties_ directly related to this configuration area follow:
