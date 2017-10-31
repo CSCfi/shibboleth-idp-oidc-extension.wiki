@@ -5,7 +5,7 @@ Here is only a small set of new features to topic what is documented on [Shibbol
 ## Credentials
 The installation uses separate (from saml2) credential configuration for oidc flow. The oidc credentials are not created during ansible installation, so a new set of keys needs to be created unless you are just playing with the installation. There is a property _idp.signing.oidc.key_ in _idp.properties_ that should point to a JWK resource used for signing. The actual bean ([[BasicJWKCredentialFactoryBean|CredentialBeanFactories]]) using the property is defined in _credentials.xml_.
 
-The new JWK credential may be used for signing saml2 responses and other way around, standard shibboleth signing credentials may be used for signing oidc responses. When using any type of credential, the signing configuration in security configuration must be of a type suitable for oidc and the credential - for instance for RSA credential signing configuration shibboleth.SigningConfiguration.RS256. 
+The new JWK credential may be used for signing saml2 responses and other way around, standard shibboleth signing credentials may be used for signing oidc responses. When using any type of credential, the signing configuration in security configuration must be of a type suitable for oidc and the credential - for instance signing configuration shibboleth.SigningConfiguration.RS256 for RSA credential. 
 
 ## Signing Enablement
 The target is to have oidc profile configurations that behave for signing (and for encryption once implemented) in conformance to specifications by default. It is however possible to deviate from the default by overriding it in protocol configuration.
@@ -23,14 +23,14 @@ Following example turns off signing of ID Tokens for relying party.
 ## Beans
 * **shibboleth.oidc.DefaultSecurityConfiguration**, security configuration for oidc sso. 
 * **shibboleth.SigningConfiguration.RS256**, default signing configuration for oidc sso. 
-* **shibboleth.SigningConfiguration.RS384**, signing configuration for oidc sso. 
-* **shibboleth.SigningConfiguration.RS512**, signing configuration for oidc sso. 
-* **shibboleth.SigningConfiguration.ES256**, signing configuration for oidc sso. 
-* **shibboleth.SigningConfiguration.ES384**, signing configuration for oidc sso. 
-* **shibboleth.SigningConfiguration.ES512**, signing configuration for oidc sso. 
-* **shibboleth.SigningConfiguration.HS256**, signing configuration for oidc sso. 
-* **shibboleth.SigningConfiguration.HS384**, signing configuration for oidc sso. 
-* **shibboleth.SigningConfiguration.HS512**, signing configuration for oidc sso. 
+* **shibboleth.SigningConfiguration.RS384**, RSA signing configuration for oidc sso. 
+* **shibboleth.SigningConfiguration.RS512**, RSA signing configuration for oidc sso. 
+* **shibboleth.SigningConfiguration.ES256**, EC signing configuration for oidc sso. 
+* **shibboleth.SigningConfiguration.ES384**, EC signing configuration for oidc sso. 
+* **shibboleth.SigningConfiguration.ES512**, EC signing configuration for oidc sso. 
+* **shibboleth.SigningConfiguration.HS256**, HMAC signing configuration for oidc sso. 
+* **shibboleth.SigningConfiguration.HS384**, HMAC signing configuration for oidc sso. 
+* **shibboleth.SigningConfiguration.HS512**, HMAC signing configuration for oidc sso. 
 * **shibboleth.oidc.DefaultSigningCredential**, credentials for oidc sso. 
 ## Properties
 Properties defined in _idp.properties_ directly related to this configuration area follow:
