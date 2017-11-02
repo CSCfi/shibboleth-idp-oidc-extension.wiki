@@ -22,6 +22,6 @@ This xsi:type is defined by the org.geant.idpextension.oidc.attribute.encoder sc
 
 The last one resulting as address claim:
 
-     `"address":{
+     "address":{
          "formatted":"Street Address P.O. Box 555 Finland"
-      }`
+      }
