@@ -10,7 +10,7 @@ This xsi:type is defined by the org.geant.idpextension.oidc.attribute.encoder sc
 ## JSON Encoder Attributes
 * **asBoolean**, present value as a JSON boolean. Default value is false. 
 * **asInt**, present value as a JSON integer. Default value is false.
-* **asArray**, set values to JSON Array. Default value is false.
+* **asArray**, set value(s) to JSON Array. Default value is false.
 * **asObject**, wrap result to JSON object. Default value is false. 
 * **fieldName**, if result is wrapped to JSON object the field name for the value. Setting this attribute in such case is mandatory.  
 * **stringDelimiter**, delimiter used when catenating multiple values to single string. Default is " ". 
