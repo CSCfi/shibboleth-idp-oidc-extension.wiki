@@ -20,7 +20,7 @@ This xsi:type is defined by the org.geant.idpextension.oidc.attribute.encoder sc
     <AttributeEncoder xsi:type="oidcext:OIDCString" name="age" asInt="true"/>
     <AttributeEncoder xsi:type="oidcext:OIDCString" asObject="true" fieldName="formatted" name="address"/>`
 
-The last one resulting as address claim:
+The last one resulting as a address claim:
 
      "address":{
          "formatted":"Street Address P.O. Box 555 Finland"
