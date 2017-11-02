@@ -20,7 +20,7 @@ Set affiliation value(s) to array instead of single string:
 
     <AttributeEncoder xsi:type="oidcext:OIDCString" name="affiliation" asArray="true"/>
 
-Convert the string value to integer if possible:
+Convert the string value to integer:
 
     <AttributeEncoder xsi:type="oidcext:OIDCString" name="age" asInt="true"/>
 
