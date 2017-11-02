@@ -16,11 +16,19 @@ This xsi:type is defined by the org.geant.idpextension.oidc.attribute.encoder sc
 * **stringDelimiter**, delimiter used when catenating multiple values to single string. Default is " ". 
 
 ## Example
+Set affiliation value(s) to array instead of single string:
+
     <AttributeEncoder xsi:type="oidcext:OIDCString" name="affiliation" asArray="true"/>
+
+Convert the string value to integer if possible:
+
     <AttributeEncoder xsi:type="oidcext:OIDCString" name="age" asInt="true"/>
+
+Wrap the result to JSON object:
+
     <AttributeEncoder xsi:type="oidcext:OIDCString" asObject="true" fieldName="formatted" name="address"/>`
 
-The last one resulting as a address claim:
+Resulting address claim:
 
      "address":{
          "formatted":"Street Address P.O. Box 555 Finland"
