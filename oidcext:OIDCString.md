@@ -28,7 +28,7 @@ Wrap the result to JSON object:
 
     <AttributeEncoder xsi:type="oidcext:OIDCString" asObject="true" fieldName="formatted" name="address"/>`
 
-Resulting address claim:
+Resulting address claim might look like:
 
      "address":{
          "formatted":"Street Address P.O. Box 555 Finland"
