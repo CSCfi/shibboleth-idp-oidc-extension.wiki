@@ -1,13 +1,13 @@
 **Current File(s)**: conf/authn/*
 
-Here are only oidc extension specific additions to [Shibboleth IdP AuthenticationConfiguration](https://wiki.shibboleth.net/confluence/display/IDP30/AuthenticationConfiguration)
+Here are oidc extension specific additions to [Shibboleth IdP AuthenticationConfiguration](https://wiki.shibboleth.net/confluence/display/IDP30/AuthenticationConfiguration)
 
 ### General Configuration
 OIDC extension provides a new oidc specific bean to inherit authentication method principals from. This principal may be set as  _supportedPrincipals_ for authentication flows. For oidc requests and responses only principals inherited from this specific bean are considered as valid.
 
 * shibboleth.OIDCAuthnContextClassReference 
 
-The only supported comparison type is exact. The weighted map also applies to principals inherited from this bean.
+The only supported comparison type is exact. The weighted map applies to principals inherited from this bean.
 
 ## Example
     <bean id="authn/Password" parent="shibboleth.AuthenticationFlow"
