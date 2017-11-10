@@ -35,3 +35,9 @@ The provided oidc-subject.properties contains following properties:
 * **idp.oidc.subject.generator** - Bean ID of a PersistentIdGenerationStrategy, Identifies the strategy plugin for generating subject IDs
 * **idp.oidc.subject.salt** - String. A secret salt for the hash when using computed persistent IDs 
 * **idp.oidc.subject.dataSource** - Bean ID of a JDBC DataSource. Identifies a data source for storage-based strategy for persistent IDs
+
+## Beans
+* **shibboleth.PublicSubjectGenerator** - Generator for creating persistent subject identifier of type public.
+* **shibboleth.PairwiseSubjectGenerator** - Generator for creating persistent subject identifier of type pairwise.
+* **shibboleth.oidc.subject.ComputedPersistentIdGenerator** - Strategy implementation for generating computed identifier.
+* **shibboleth.oidc.subject.StoredPersistentIdGenerato** - Strategy implementation for generating stored identifier.
