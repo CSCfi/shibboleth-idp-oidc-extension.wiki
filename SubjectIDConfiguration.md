@@ -21,3 +21,17 @@ Following example sets pairwise subject to be used for RP in the case registrati
             </list>
         </property>
     </bean>
+
+## Computed and Stored IDs
+The subject identifier generation type is controlled in oidc-subject.properties file. Much of the issues explained on [saml2 persistent id generator](https://wiki.shibboleth.net/confluence/display/IDP30/PersistentNameIDGenerationConfiguration) apply also here.
+The provided oidc-subject.properties contains following properties:
+
+
+**idp.oidc.subject.sourceAttribute** - Comma-delim'd List. List of attributes to search for a value to uniquely identify the subject of a persistent identifier, it MUST be stable, long-lived, and non-reassignable
+**idp.oidc.subject.useUnfilteredAttributes** - Boolean, defaults to	true. Whether or not the previous property has access to unreleased attributes.
+**idp.oidc.subject.algorithm** - String, defaults to SHA. The hash algorithm used when using computed subject IDs
+**idp.oidc.subject.computed** - Bean ID of a ComputedPersistentIdGenerationStrategy, defaults to shibboleth.ComputedPersistentIdGenerator. May be null, Identifies a strategy plugin to use to generate the first subject identifier for each subject, used to migrate from the computed to stored strategies.
+**idp.oidc.subject.store** - Bean ID of a PersistentIdStore. Ientifies the data store plugin for storage-based strategy for persistent IDs
+**idp.oidc.subject.generator** - Bean ID of a PersistentIdGenerationStrategy, Identifies the strategy plugin for generating subject IDs
+**idp.oidc.subject.salt** - String. A secret salt for the hash when using computed persistent IDs 
+**idp.oidc.subject.dataSource** - Bean ID of a JDBC DataSource. Identifies a data source for storage-based strategy for persistent IDs
