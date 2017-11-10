@@ -4,6 +4,7 @@ This wiki has sections of:
 * [[Configuring authentication|AuthenticationConfiguration]]
 * [[Resolving attributes using oidc encoders|AttributeEncoderPluginConfiguration]]
 * [[Filtering attributes for oidc rps|AttributeFilterConfiguration]]
+* [[Configuring subject identifier|SubjectIDConfiguration]]
 * [[Credentials, Signing, JWK support|SecurityConfiguration]]
 * Metadata
 * ...
