@@ -9,7 +9,7 @@ The oidc-subject.xml file is used to control the generation of subject identifie
 
 The subject type (public, pairwise) is selected based on information provided by the client in registration. If client provides no such information default type public is used.  
 
-## Overriding default subject type.
+## Overriding default subject type
 The target is to have oidc profile configurations that behave for subject identifiers in conformance to specifications by default. It is however possible to deviate from the default.
 
 Following example sets pairwise subject to be used for RP in the case registration metadata contains no information of the requested type. 
