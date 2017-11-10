@@ -12,7 +12,7 @@ The subject type (public, pairwise) is selected based on information provided by
 ## Overriding default subject type
 The target is to have oidc profile configurations that behave for subject identifiers in conformance to specifications by default. It is however possible to deviate from the default.
 
-Following example sets pairwise subject to be used for RP in the case registration metadata contains no information of the requested type. 
+Following example sets pairwise subject to be used instead of the default public. This applies only if the RP  registration metadata contains no information of the requested type. 
 
     <bean parent="RelyingPartyByName" c:relyingPartyIds="https://rp.example.org">
         <property name="profileConfigurations">
