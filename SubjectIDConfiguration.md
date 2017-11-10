@@ -22,7 +22,7 @@ Following example sets pairwise subject to be used instead of the default public
         </property>
     </bean>
 
-## Computed and Stored IDs
+## Configuration of source attributes, computed and stored ID strategies.
 The subject identifier generation type is controlled in oidc-subject.properties file. Much of the issues explained on [saml2 persistent id generator](https://wiki.shibboleth.net/confluence/display/IDP30/PersistentNameIDGenerationConfiguration) apply also here.
 The provided oidc-subject.properties contains following properties:
 
