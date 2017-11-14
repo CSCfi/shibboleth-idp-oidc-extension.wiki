@@ -3,7 +3,7 @@ Subject identifier is generated with mechanism closely related to [Shibboleth Na
 **File(s)**: conf/oidc-subject.xml, conf/oidc-subject.properties
 
 ## Overview
-Generation of OIDC Subject Identifier is handled by a specific implementation of NameIdentifierGeneration service. 
+Generation of OIDC Subject Identifier is handled by a dedicated implementation of NameIdentifierGeneration service. 
 
 The oidc-subject.xml file is used to control the generation of subject identifier content. The list contains two predefined generators, one for public subject identifier and one for pairwise. If deployer wants add different generators of same type (for instance rp specific generator) activationconditions must be used to guarantee that exactly one generator of the specific type is activated. 
 
