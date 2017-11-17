@@ -9,7 +9,7 @@ OIDC extension provides a new oidc specific bean to inherit authentication metho
 
 The only supported comparison type is exact. The weighted map applies to principals inherited from this bean.
 
-### OIDC acr vs SAML2
+### Authentication Context Class Reference, OIDC vs SAML2
 OIDC acr differs from it's SAML2 counterpart in one significant way. The requested authentication method may be presented as voluntary or essential. If it is presented as essential the authentication flow has to match to the requested acr. In the voluntary case any flow will do if there is no match for requested acr.
 
 ## Example
