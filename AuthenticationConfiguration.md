@@ -2,6 +2,8 @@
 
 Here is documented oidc extension specific additions to [Shibboleth IdP AuthenticationConfiguration](https://wiki.shibboleth.net/confluence/display/IDP30/AuthenticationConfiguration)
 
+As a general note, OIDC acr differs from it's SAML2 counterpart in one significant way. The requested authentication method may be presented as voluntary or essential. If it is presented as essential the authentication flow has to match to the requested acr. In the voluntary case any flow will do if there is no match for requested acr.
+
 ### General Configuration
 OIDC extension provides a new oidc specific bean to inherit authentication method principals from. This principal may be set as  _supportedPrincipals_ for authentication flows. For oidc requests and responses only principals inherited from this specific bean are considered as valid.
 
