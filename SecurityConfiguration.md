@@ -1,6 +1,6 @@
 Here is only a small set of new features to topic what is documented on [Shibboleth IdP 3 SecurityConfiguration](https://wiki.shibboleth.net/confluence/display/IDP30/SecurityConfiguration).
 
-**File(s)**: conf/credentials.xml, conf/relying-party.xml, conf/idp.properties
+**File(s)**: conf/credentials.xml, conf/oidc-relying-party.xml, conf/idp.properties
 
 ## Credentials
 The installation uses separate (from saml2) credential configuration for oidc flow. The oidc credentials are not created during ansible installation, so a new set of keys needs to be created unless you are just playing with the installation. There is a property _idp.signing.oidc.key_ in _idp.properties_ that should point to a JWK resource used for signing. The actual bean ([[BasicJWKCredentialFactoryBean|CredentialBeanFactories]]) using the property is defined in _credentials.xml_.
