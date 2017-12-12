@@ -12,10 +12,10 @@ The target is to have oidc profile configurations that behave for signing (and f
 
 Following example turns off signing of ID Tokens for relying party. 
 
-    <bean parent="RelyingPartyByName" c:relyingPartyIds="https://rp.example.org">
+    <bean parent="OIDCRelyingPartyByName" c:relyingPartyIds="https://rp.example.org">
         <property name="profileConfigurations">
             <list>
-                <bean parent="OIDC.SSO" p:securityConfiguration-ref="shibboleth.oidc.DefaultSecurityConfiguration" p:signIDTokens="false" />
+                <bean parent="OIDC.SSO" p:signIDTokens="false" />
             </list>
         </property>
     </bean>
