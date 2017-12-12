@@ -8,7 +8,7 @@ The installation uses separate (from saml2) credential configuration for oidc fl
 The new JWK credential may be used for signing saml2 responses and other way around, standard shibboleth signing credentials may be used for signing oidc responses. When using any type of credential, the signing configuration in security configuration must be of a type suitable for oidc and the credential - for instance signing configuration shibboleth.SigningConfiguration.RS256 for RSA credential. 
 
 ## Changing the credential, per-profile example
-Let's assume you need to use EC key instead of the installations default RSA key for given client. 
+Let's assume you need to use EC key instead of the installations default RSA key for given RP. 
 
 First you need to generate the key and then define a new credential for it in credentials.xml
 
@@ -31,6 +31,8 @@ Second step is creating a new security configuration and then applying that for 
             </list>
         </property>
     </bean>
+
+As a result EC key and ES256 algorithm is used for rp https://needy.rp.example.org. 
 
 ## Signing Enablement
 The target is to have oidc profile configurations that behave for signing (and for encryption once implemented) in conformance to specifications by default. It is however possible to deviate from the default by overriding it in protocol configuration.
