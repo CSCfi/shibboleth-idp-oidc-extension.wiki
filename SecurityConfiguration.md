@@ -8,13 +8,13 @@ The installation uses separate (from saml2) credential configuration for oidc fl
 The new JWK credential may be used for signing saml2 responses and other way around, standard shibboleth signing credentials may be used for signing oidc responses. When using any type of credential, the signing configuration in security configuration must be of a type suitable for oidc and the credential - for instance signing configuration shibboleth.SigningConfiguration.RS256 for RSA credential. 
 
 ## Changing the credential, per-profile example
-This example may be used to solve also simpler cases. Let's assume you need to use EC key for given client. First you need to of course generate the key and then make a new credential for it credentials.xml
+Let's assume you need to use EC key for given client. First you need to generate the key and then define a new credential for it in credentials.xml
 
     <bean id="shibboleth.oidc.SpecialSigningCredential"
       class="org.geant.idpextension.oidc.profile.spring.factory.BasicJWKCredentialFactoryBean"
       p:jWKResource="/opt/shibboleth-idp/credentials/my-idp-signing-es256.jwk" />
 
-Second step is creating a new security configuration and then applying thatin oidc-relying-party.xml.
+Second step is creating a new security configuration and then applying that for the client in oidc-relying-party.xml.
 
     <bean id="SpecialSecurityConfig" parent="shibboleth.oidc.DefaultSecurityConfiguration">
     <property name="signatureSigningConfiguration">
