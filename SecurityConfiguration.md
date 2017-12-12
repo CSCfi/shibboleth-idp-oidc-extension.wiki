@@ -32,7 +32,7 @@ Second step is creating a new security configuration and then applying that for 
         </property>
     </bean>
 
-As a result EC key and ES256 algorithm is used for rp https://needy.rp.example.org. 
+As a result EC key and ES256 algorithm is used for rp "needy". 
 
 ## Signing Enablement
 The target is to have oidc profile configurations that behave for signing (and for encryption once implemented) in conformance to specifications by default. It is however possible to deviate from the default by overriding it in protocol configuration.
