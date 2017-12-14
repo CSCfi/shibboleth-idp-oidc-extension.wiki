@@ -7,5 +7,5 @@ This wiki has sections of:
 * [[Configuring subject identifier|SubjectIDConfiguration]]
 * [[Configuring relying party|RelyingPartyConfiguration]]
 * [[Credentials, Signing, JWK support|SecurityConfiguration]]
-* Metadata
+* [[Metadata (trusted clients) configuration|MetadataConfiguration]]
 * ...
