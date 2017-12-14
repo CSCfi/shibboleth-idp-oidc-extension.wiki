@@ -1,0 +1,75 @@
+**Current File(s)**: conf/oidc-metadata-providers.xml
+
+## Overview
+
+In the similar way as with SAML, the trusted OIDC relying parties are configured via metadata or by enabling profiles for unverified RPs.
+
+The trusted metadata sources are configured by adding bean-references to the list named _shibboleth.oidc.ClientInformationResolvers_ inside the _oidc-metadata-providers.xml_ -file. The default configuration contains two resolvers (_ExampleFileResolver_ and _ExampleStorageClientInformationResolver_), see below:
+
+    <util:list id="shibboleth.oidc.ClientInformationResolvers"
+        value-type="org.geant.idpextension.oidc.metadata.resolver.ClientInformationResolver">
+        <ref bean="ExampleFileResolver" />
+        <ref bean="ExampleStorageClientInformationResolver" />
+    </util:list>
+
+## ClientInformationResolver Types
+
+### ChainingClientInformationResolver
+
+The _ChainingClientInformationResolver_ combines multiple client information resolvers.
+
+**Configuration properties**
+
+* _resolvers_: The list of client information resolvers to be included in this chain.
+
+**Example**
+
+An example below defines a _ChainingClientInformationResolver_, chaining two resolvers called _AnotherExampleResolver1_ and _AnotherExampleResolver2_.
+
+    <bean id="ExampleChainingResolver"
+        class="org.geant.idpextension.oidc.metadata.impl.ChainingClientInformationResolver"
+        p:id="ExampleChainResolver1" 
+        p:resolvers-ref="ExampleChainedResolvers1"/>
+
+    <util:list id="ExampleChainedResolvers1"
+        value-type="org.geant.idpextension.oidc.metadata.resolver.ClientInformationResolver">
+        <ref bean="AnotherExampleResolver1" />
+        <ref bean="AnotherExampleResolver2" />
+    </util:list>
+
+### FilesystemClientInformationResolver
+
+The _FilesystemClientInformationResolver_ loads client information from a JSON file located on the file system of the IdP.
+
+**Configuration properties**
+
+TODO
+
+**Example**
+
+An example below defines a _FilesystemClientInformationResolver_, fetching the client information details from a file called _/opt/shibboleth-idp/metadata/oidc-client.json_.
+
+    <bean id="ExampleFileResolver"
+        class="org.geant.idpextension.oidc.metadata.impl.FilesystemClientInformationResolver" p:id="ExampleFileResolver1">
+        <constructor-arg>
+            <bean class="java.io.File" id="ExampleFile">
+                <constructor-arg type="String" value="/opt/shibboleth-idp/metadata/oidc-client.json" />
+            </bean>
+        </constructor-arg>
+    </bean>
+
+### StorageServiceClientInformationResolver
+
+The _StorageServiceClientInformationResolver_ fetches client information from a [StorageService](https://wiki.shibboleth.net/confluence/display/IDP30/StorageConfiguration) configured for the resolver.
+
+**Configuration properties**
+
+* _storageService_: The IdP storage service to be used for fetching the resolvers. The interoperability has been verified with *shibboleth.StorageService* (in-memory) and *shibboleth.JPAStorageService* (RDBMS).
+
+**Example**
+
+An example below defines a _StorageServiceClientInformationResolver_ that exploits database-backed storage service (_shibboleth.JPAStorageService_) for fetching the resolvers.
+
+    <bean id="ExampleStorageClientInformationResolver"
+        class="org.geant.idpextension.oidc.metadata.impl.StorageServiceClientInformationResolver"
+        p:id="ExampleStorageResolver1" p:storageService-ref="shibboleth.JPAStorageService"/>
