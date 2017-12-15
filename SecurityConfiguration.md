@@ -1,6 +1,6 @@
 Here is only a small set of new features to topic what is documented on [Shibboleth IdP 3 SecurityConfiguration](https://wiki.shibboleth.net/confluence/display/IDP30/SecurityConfiguration).
 
-**File(s)**: conf/credentials.xml, conf/oidc-relying-party.xml, conf/idp.properties
+**File(s)**: conf/credentials.xml, conf/relying-party.xml, conf/idp.properties
 
 ## Credentials
 The default configuration uses separate (from saml2) credential configuration for oidc flows. There is a property _idp.signing.oidc.key_ in _idp.properties_ that should point to a JWK resource used for signing. The actual bean ([[BasicJWKCredentialFactoryBean|CredentialBeanFactories]]) using the property is defined in _credentials.xml_.
@@ -39,7 +39,7 @@ The target is to have oidc profile configurations that behave for signing (and f
 
 Following example turns off signing of ID Tokens for relying party. 
 
-    <bean parent="OIDCRelyingPartyByName" c:relyingPartyIds="https://rp.example.org">
+    <bean parent="RelyingPartyByName" c:relyingPartyIds="https://rp.example.org">
         <property name="profileConfigurations">
             <list>
                 <bean parent="OIDC.SSO" p:signIDTokens="false" />
