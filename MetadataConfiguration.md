@@ -43,14 +43,17 @@ The _FilesystemClientInformationResolver_ loads client information from a JSON f
 
 **Configuration properties**
 
-TODO
+* _minRefreshDelay_ ([duration](http://www.w3.org/TR/xmlschema-2/#duration)): Lower bound on the next file refresh from the time calculated based on the previous attempt. This duration is used for the next attempt if the file was not existing or accessible.
+
+* _maxRefreshDelay_ ([duration](http://www.w3.org/TR/xmlschema-2/#duration)): Upper bound on the next file refresh from the time calculated based on the previous attempt.
 
 **Example**
 
 An example below defines a _FilesystemClientInformationResolver_, fetching the client information details from a file called _/opt/shibboleth-idp/metadata/oidc-client.json_.
 
     <bean id="ExampleFileResolver"
-        class="org.geant.idpextension.oidc.metadata.impl.FilesystemClientInformationResolver" p:id="ExampleFileResolver1">
+        class="org.geant.idpextension.oidc.metadata.impl.FilesystemClientInformationResolver"
+        p:id="ExampleFileResolver1" p:maxRefreshDelay="PT4H" p:minRefreshDelay="PT1H">
         <constructor-arg>
             <bean class="java.io.File" id="ExampleFile">
                 <constructor-arg type="String" value="/opt/shibboleth-idp/metadata/oidc-client.json" />
