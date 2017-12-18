@@ -55,6 +55,8 @@ The response
 
 The default installation includes a template _openid-configuration_ -file in the static/.well-known directory. That should be configured to exists in the endpoint consisting of the OP issuer and _/.well-known/openid-configuration_ -postfix (e.g. `https://192.168.0.150/.well-known/openid-configuration`).
 
+Currently the file must be manually updated to correspond to the configuration in other files (_conf/idp.properties_, _conf/attribute-resolver.xml_, etc..). The standard contents of the metadata file is specified [here](https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderMetadata).
+
 ### Servlet Container Configuration
 
 The servlet container should add `Content-Type: application/json` -header when responding with the openid-configuration. In Jetty, this can be achieved for instance by enabling [rewrite handler](http://www.eclipse.org/jetty/documentation/9.3.x/rewrite-handler.html) and configuring _jetty-rewrite.xml_ in the following way:
