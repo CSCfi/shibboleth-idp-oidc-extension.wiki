@@ -43,6 +43,6 @@ The following [standard metadata](https://openid.net/specs/openid-connect-regist
 
 In addition to the standard values, the following is supported.
 
-* _scope_: If present, all the requested scopes are added to the stored client metadata. If not present, then the default scope set is stored. The default scope can be configured with property _idp.oidc.dynreg.defaultScope_ in _conf/idp.properties_.
+* _scope_: If present, all the requested scopes are added to the stored client metadata. If not present, then the default scope set is stored. The default scope (space-separated list of values, e.g. "openid info") can be configured with property _idp.oidc.dynreg.defaultScope_ in _conf/idp.properties_.
 
 All the other (standard or not) values in the request messages are currently ignored. The response message contains all the values that were stored by the OP during the sequence.
