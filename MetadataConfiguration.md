@@ -47,6 +47,37 @@ The _FilesystemClientInformationResolver_ loads client information from a JSON f
 
 * _maxRefreshDelay_ ([duration](http://www.w3.org/TR/xmlschema-2/#duration)): Upper bound on the next file refresh from the time calculated based on the previous attempt.
 
+**File structure**
+
+At minimum, the following objects must be declared in the JSON file:
+
+* _id_: The client ID. An object named 'value' with string value.
+* _metadata_: The metadata elements for the client
+   * _responseTypes_: The accepted response types for the client. An array of arrays with objects named 'value' with string values.
+   * _scope_: The accepted scopes for the client. An array of objects named 'value' with string values.
+   * _redirectURIs_: The accepted redirect URIs for the client. An array of strings.
+
+An example of the JSON file with minimal settings:
+
+    {
+        "id": {
+            "value": "demo_rp"
+        },
+        "metadata": {
+            "responseTypes": [
+                [{
+                    "value": "id_token"
+                }]
+            ],
+            "scope": [{
+                    "value": "openid"
+                }, {
+                    "value": "info"
+                }]
+            "redirectURIs": ["https://192.168.0.150/static"]
+        }
+    }
+
 **Example**
 
 An example below defines a _FilesystemClientInformationResolver_, fetching the client information details from a file called _/opt/shibboleth-idp/metadata/oidc-client.json_.
@@ -67,7 +98,7 @@ The _StorageServiceClientInformationResolver_ fetches client information from a 
 
 **Configuration properties**
 
-* _storageService_: The IdP storage service to be used for fetching the resolvers. The interoperability has been verified with *shibboleth.StorageService* (in-memory) and *shibboleth.JPAStorageService* (RDBMS).
+* _storageService_: The IdP storage service to be used for fetching the resolvers. The interoperability has been verified with *shibboleth.StorageService* (in-memory, not persistent) and *shibboleth.JPAStorageService* (RDBMS).
 
 **Example**
 
