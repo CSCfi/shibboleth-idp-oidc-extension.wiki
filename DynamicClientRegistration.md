@@ -30,3 +30,19 @@ The following example enables this profile with default settings for all clients
 The dynamic client registration implementation exploits a [StorageService](https://wiki.shibboleth.net/confluence/display/IDP30/StorageConfiguration) for storing the dynamically registered clients. The interoperability has been verified with *shibboleth.StorageService* (in-memory) and *shibboleth.JPAStorageService* (RDBMS, default). The expired client informations are automatically cleaned from the storage.
 
 The desired storage service can be configured with the option _idp.oidc.dynreg.StorageService_ in _conf/idp.properties_. Also note that the deployer must configure a [StorageServiceClientInformationResolver](https://github.com/CSCfi/shibboleth-idp-oidc-extension/wiki/MetadataConfiguration#storageserviceclientinformationresolver) exploiting the same storage service where the dynamically registered clients are stored.
+
+## Messaging
+
+The following [standard metadata](https://openid.net/specs/openid-connect-registration-1_0.html#ClientMetadata) values are currently supported:
+
+* _redirect_uris_: Must be defined in the request.
+* _response_types_: Currently always set to _id_token_, which must be one of the values if any values are defined in the request.
+* _grant_types_: Currently always set to _implicit_.
+* _application_type_: The server does the validations defined in the spec.
+* _contacts_:
+
+In addition to the standard values, the following is supported.
+
+* _scope_: If present, all the requested scopes are added to the stored client metadata. If not present, then the default scope set is stored. The default scope can be configured with property _idp.oidc.dynreg.defaultScope_ in _conf/idp.properties_.
+
+All the other (standard or not) values in the request messages are currently ignored. The response message contains all the values that were stored by the OP during the sequence.
