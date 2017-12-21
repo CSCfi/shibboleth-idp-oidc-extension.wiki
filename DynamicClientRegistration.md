@@ -38,8 +38,9 @@ The following [standard metadata](https://openid.net/specs/openid-connect-regist
 * _redirect_uris_: Must be defined in the request.
 * _response_types_: Currently always set to _id_token_, which must be one of the values if any values are defined in the request.
 * _grant_types_: Currently always set to _implicit_.
-* _application_type_: The server does the validations defined in the spec.
+* _application_type_:
 * _contacts_:
+* _subject_type_: The default value can be configured with property _idp.oidc.dynreg.defaultSubjectType_ in _conf/idp.properties_.
 
 In addition to the standard values, the following is supported.
 
