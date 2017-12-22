@@ -51,31 +51,18 @@ The _FilesystemClientInformationResolver_ loads client information from a JSON f
 
 At minimum, the following objects must be declared in the JSON file:
 
-* _id_: The client ID. An object named 'value' with string value.
-* _metadata_: The metadata elements for the client
-   * _responseTypes_: The accepted response types for the client. An array of arrays with objects named 'value' with string values.
-   * _scope_: The accepted scopes for the client. An array of objects named 'value' with string values.
-   * _redirectURIs_: The accepted redirect URIs for the client. An array of strings.
+* _client_id_: The client identifier as string.
+* _response_types_: The accepted response types for the client as array of strings. Should only contain *id_token* for now.
+* _scope_: The accepted scopes for the client. Space-separated list in one string.
+* _redirect_uris_: The accepted redirect URIs for the client. An array of strings.
 
 An example of the JSON file with minimal settings:
 
     {
-        "id": {
-            "value": "demo_rp"
-        },
-        "metadata": {
-            "responseTypes": [
-                [{
-                    "value": "id_token"
-                }]
-            ],
-            "scope": [{
-                    "value": "openid"
-                }, {
-                    "value": "info"
-                }]
-            "redirectURIs": ["https://192.168.0.150/static"]
-        }
+        "scope": "openid info profile email address phone",
+        "redirect_uris": ["https://192.168.0.150/static"],
+        "client_id": "demo_rp",
+        "response_types": ["id_token"]
     }
 
 **Example**
