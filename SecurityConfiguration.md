@@ -24,7 +24,7 @@ Second step is creating a new security configuration and then applying that for 
     </property>
     </bean>
 
-    <bean parent="OIDCRelyingPartyByName" c:relyingPartyIds="https://needy.rp.example.org">
+    <bean parent="RelyingPartyByName" c:relyingPartyIds="https://needy.rp.example.org">
         <property name="profileConfigurations">
             <list>
                 <bean parent="OIDC.SSO"  p:securityConfiguration-ref="SpecialSecurityConfig" />
