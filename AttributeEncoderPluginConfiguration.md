@@ -9,6 +9,6 @@ Attribute encoders are specified with the xsi:type attribute in a \<AttributeEnc
 
 
 ## AttributeEncoder Plugin Types
-* [[oidcext:OIDCString|oidcext:OIDCString]] encodes an IdPAttribute with simple string values as a JSON object.
-* [[oidcext:OIDCScopedString|oidcext:OIDCScopedString]] encodes an IdPAttribute with scoped values as a JSON object.
-* [[oidcext:OIDCByte|oidcext:OIDCByte]] encodes an IdPAttribute with binary values as a JSON object.
+* [[oidcext:OIDCString|oidcext:OIDCString]] encodes an IdPAttribute with simple string values as a claim.
+* [[oidcext:OIDCScopedString|oidcext:OIDCScopedString]] encodes an IdPAttribute with scoped values as a claim.
+* [[oidcext:OIDCByte|oidcext:OIDCByte]] encodes an IdPAttribute with binary values as a claim.
