@@ -17,7 +17,7 @@ Following example sets pairwise subject to be used instead of the default public
     <bean parent="RelyingPartyByName" c:relyingPartyIds="https://rp.example.org">
         <property name="profileConfigurations">
             <list>
-                <bean parent="OIDC.SSO" p:securityConfiguration-ref="shibboleth.oidc.DefaultSecurityConfiguration" p:pairwiseSubject="true" />
+                <bean parent="OIDC.SSO" p:pairwiseSubject="true" />
             </list>
         </property>
     </bean>
