@@ -2,6 +2,7 @@ This wiki is the home for shibboleth idp oidc extension configuration documentat
 
 This wiki has sections of:
 * [[Configuring authentication|AuthenticationConfiguration]]
+* [[Configuring token lifetimes|TokenLifetimeConfiguration]]
 * [[Resolving attributes using oidc encoders|AttributeEncoderPluginConfiguration]]
 * [[Filtering attributes for oidc rps|AttributeFilterConfiguration]]
 * [[Configuring subject identifier|SubjectIDConfiguration]]
