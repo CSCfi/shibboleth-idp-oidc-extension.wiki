@@ -15,7 +15,7 @@ The default values may be overridden by for example defining them per relying pa
     <bean parent="RelyingPartyByName" c:relyingPartyIds="https://rp.example.org">
         <property name="profileConfigurations">
             <list>
-                <bean parent="OIDC.SSO" p:iDTokenLifetime="PT2H}" p:accessTokenLifetime="PT2H}" p:authorizeCodeLifetime="PT10M}" />
+                <bean parent="OIDC.SSO" p:iDTokenLifetime="PT2H" p:accessTokenLifetime="PT2H" p:authorizeCodeLifetime="PT10M" />
             </list>
         </property>
     </bean>
