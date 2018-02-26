@@ -16,7 +16,7 @@ First you need to generate the key and then define a new credential for it in cr
       class="org.geant.idpextension.oidc.profile.spring.factory.BasicJWKCredentialFactoryBean"
       p:jWKResource="/opt/shibboleth-idp/credentials/my-idp-signing-es256.jwk" />
 
-Second step is creating a new security configuration and then applying that for the client in oidc-relying-party.xml.
+Second step is creating a new security configuration and then applying that for the client in relying-party.xml.
 
     <bean id="SpecialSecurityConfig" parent="shibboleth.oidc.DefaultSecurityConfiguration">
     <property name="signatureSigningConfiguration">
