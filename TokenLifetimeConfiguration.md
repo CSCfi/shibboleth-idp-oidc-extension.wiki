@@ -20,3 +20,8 @@ The default values may be overridden by for example defining them per relying pa
         </property>
     </bean>
 
+## Configuring revocation cache
+Authorization Code may be used only once. Reuse is monitored by storing reference values to shibboleth replay cache. Reuse of authorization code invalidates all tokens derived from it. This is handled by a server-side cache, revocation cache.   
+Following revocation cache properties may be changed in _idp.properties_.
+* **idp.oidc.revocationCache.authorizeCode.lifetime**, Lifetime for entries stored to revocation cache. Defaults to 6 hours.
+* **idp.oidc.revocationCache.StorageService**, Storage for revocation cache. Requires server-side storage. Defaults to shibboleth.StorageService
