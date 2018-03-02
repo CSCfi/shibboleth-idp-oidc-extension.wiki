@@ -5,6 +5,8 @@ For basic attribute filtering you should refer to Shibboleth IdP 3 [AttributeFil
 * [[oidcext:OIDCScope|oidcext:OIDCScope]], PolicyRule for comparing the scope values of the authentication request to a string. 
 * [[oidcext:AttributeInOIDCRequestedClaims|oidcext:AttributeInOIDCRequestedClaims]], Matcher for comparing the attribute values to requested claims of oidc authentication request. 
 
+There are few claims that are always part claims sets regardless off attribute filtering, [[Special Claims|SpecialClaims]].
+
 ## Example
 The first example releases a attribute to all openid rps (and only for those).
 
