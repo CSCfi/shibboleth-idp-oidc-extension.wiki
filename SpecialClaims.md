@@ -1,17 +1,17 @@
 Some claims are always returned, regardless of attribute filtering rules. These claims are also such that you should not define a attribute resolver for.
 
-### Mandatory claims for id token
-* **aud**, is always returned in id token.
-* **iss**, is always returned in id token.
-* **sub**, is always returned in id token.
-* **iat**, is always returned in id token.
-* **exp**, is always returned in id token.
-* **nonce**, is always returned in id token if included in authentication request.
+### Mandatory claims always set to id token.
+* **aud**
+* **iss**
+* **sub**
+* **iat**
+* **exp**
+* **nonce**, if included in authentication request.
 
-### Always also included
+### Claims always set to id token.
 ACR and Authentication Time are always set to id token. Specification does not mandate this.
-* **acr**, is always returned in id token.
-* **auth_time**, is always returned in id token.
+* **acr**
+* **auth_time**
 
-### Mandatory claims for userinfo response.
-* **sub**, is always returned in userinfo response.
+### Mandatory claims always set to userinfo response.
+* **sub**
