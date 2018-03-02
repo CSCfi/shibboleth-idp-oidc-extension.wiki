@@ -5,6 +5,7 @@ This wiki has sections of:
 * [[Configuring token lifetimes and revocation cache|TokenLifetimeConfiguration]]
 * [[Resolving attributes using oidc encoders|AttributeEncoderPluginConfiguration]]
 * [[Filtering attributes for oidc rps|AttributeFilterConfiguration]]
+* [[Special Claims|SpecialClaims]]
 * [[Configuring subject identifier|SubjectIDConfiguration]]
 * [[Credentials, Signing, JWK support|SecurityConfiguration]]
 * [[Metadata (trusted clients) configuration|MetadataConfiguration]]
