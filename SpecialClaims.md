@@ -15,4 +15,4 @@ ACR and Authentication Time are always set to id token. Specification does not m
 * **auth_time**, is always returned in id token.
 
 #### Mandatory claims for user info response.
-* **sub**, is always returned is user info response.
+* **sub**, is always returned in user info response.
