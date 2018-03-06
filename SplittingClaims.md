@@ -34,7 +34,9 @@ Now you may refer to that attribute definition in attribute filter.
     </AttributeFilterPolicy>
 
 ### Outcome
-The released claims will end up only to userinfo response, not to a id token. The consent, if configured, is however asked also for this claim in the authorization endpoint, even though it may not be released at that phase.
+The released claims will end up only to userinfo response, not to a id token. The consent, if configured, is however asked also for this claim in the authorization endpoint, even though it may not be released at that phase. 
+
+If (or as you have when splitting) you have several attribute definitions claims having encoder named the same i.e. "name" in this case, it is important that they hold also the same value as in example (otherwise it really would not make any sense). In the case of overlapping filtering rules, which is normal, the value(s) of only one attribute having encode named "name" will end up in the response. 
 
 ## Beans
 * **UserInfoPredicate**, attribute resolver specific bean for activating encoder only for userinfo responses. 
