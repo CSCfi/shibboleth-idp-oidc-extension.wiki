@@ -1,11 +1,14 @@
-For basic attribute filtering you should refer to Shibboleth IdP 3 [AttributeFilterConfiguration](https://wiki.shibboleth.net/confluence/display/IDP30/AttributeFilterConfiguration). Here we document the additional components provided by shibboleth oidc extension.
+For basic attribute filtering you should refer to Shibboleth IdP 3 [AttributeFilterConfiguration](https://wiki.shibboleth.net/confluence/display/IDP30/AttributeFilterConfiguration). Here we document the additional components provided by shibboleth oidc extension. 
+
+There are few special claims/attributes that are always returned regardless off attribute filtering, [[Special Claims|SpecialClaims]].
+In the case userinfo endpoint is in use, there may need to be control over which claims are released in id token and which from userinfo endpoint, that is described in [[Splitting Claims|SplittingClaims]].
+
+
 
 ## OIDC extension RuleTypes for [AttributeFilterPolicyConfiguration](https://wiki.shibboleth.net/confluence/display/IDP30/AttributeFilterPolicyConfiguration)
 
 * [[oidcext:OIDCScope|oidcext:OIDCScope]], PolicyRule for comparing the scope values of the authentication request to a string. 
 * [[oidcext:AttributeInOIDCRequestedClaims|oidcext:AttributeInOIDCRequestedClaims]], Matcher for comparing the attribute values to requested claims of oidc authentication request. 
-
-There are few special claims/attributes that are always returned regardless off attribute filtering, [[Special Claims|SpecialClaims]].
 
 ## Example
 The first example releases a attribute to all openid rps (and only for those).
