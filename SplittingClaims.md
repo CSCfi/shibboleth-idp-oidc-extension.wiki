@@ -3,8 +3,8 @@
 ### Overview
 Claims are released as part of id token or as part of userinfo response. The basic filtering and attribute resolving examples show how a filtered claim ends up always in both (assuming userinfo endpoint is deployed at all). In some cases it is desirable to release a claim in one or the other, id token or in userinfo response, but not in both. This is called splitting claims.
 
-### Attribute resolver
-The splitting happens already in attribute definition phase. Assuming you have a "name" claim already defined
+### Splitting and attribute resolver
+The splitting basically happens already in attribute definition phase. Assuming you have a "name" claim already defined
 
     <!-- standard claim name fetched from static connector -->
     <AttributeDefinition id="name" xsi:type="Simple" sourceAttributeID="name">
@@ -23,7 +23,7 @@ which you may release already for scope "profile" in your attribute filter. If y
 
 Now you may refer to that attribute definition in attribute filter.
 
-### Attribute filter
+### Splitting and attribute filter
 
     <AttributeFilterPolicy id="SPLITTING_CLAIMS">
         <PolicyRequirementRule xsi:type="ANY" />
