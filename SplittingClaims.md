@@ -4,7 +4,7 @@
 Claims are released as part of id token or as part of userinfo response. The basic filtering and attribute resolving examples show how a filtered claim ends up always in both (assuming userinfo endpoint is deployed at all). In some cases it is desirable to release a claim in one or the other, id token or in userinfo response, but not in both. This is called splitting claims.
 
 ### Splitting and attribute resolver
-The splitting basically happens already in attribute definition phase. Assuming you have a "name" claim already defined
+The splitting basically happens already in attribute definition phase. Assuming you have a attribute _name_ for claim "name" already defined
 
     <!-- standard claim name fetched from static connector -->
     <AttributeDefinition id="name" xsi:type="Simple" sourceAttributeID="name">
@@ -12,7 +12,7 @@ The splitting basically happens already in attribute definition phase. Assuming 
         <AttributeEncoder xsi:type="oidcext:OIDCString" name="name" />
     </AttributeDefinition>  
 
-which you may release already for scope "profile" in your attribute filter. If you need a another filtering rule releasing it for instance by a request but only in userinfo response you need to define a second attribute, "name_ui" that holds the same value but a encoder that activates only for userinfo responses.
+which you may release already for scope "profile" in your attribute filter. If you need a another filtering rule releasing claim "name" for instance by a request but only in userinfo response you need to define a second attribute, _name_ui_ that holds the same value but a encoder that activates only for userinfo responses.
 
     <!-- claim that may be encoded only for userinfo response -->
     <AttributeDefinition id="name_ui" xsi:type="Simple">
@@ -34,9 +34,9 @@ Now you may refer to that attribute definition in attribute filter.
     </AttributeFilterPolicy>
 
 ### Outcome
-The released claims will end up only to userinfo response, not to a id token. The consent, if configured, is however asked also for this claim in the authorization endpoint, even though it may not be released at that phase. 
+The released claim will end up only to userinfo response, not to a id token. The consent, if configured, is however asked also for this claim in the authorization endpoint, even though it may not be released at that phase. 
 
-If (or as you have when splitting) you have several attribute definitions claims having encoder named the same i.e. "name" in this case, it is important that they hold also the same value as in example (otherwise it really would not make any sense). In the case of overlapping filtering rules, which is normal, the value(s) of only one attribute having encode named "name" will end up in the response. 
+As you may end up like in this example having different attribute definitions having encoder named the same i.e. "name" in this case, it is important that they hold also the same value as in example - otherwise it really would not make any sense. In the case of overlapping filtering rules releasing different attributes having samely named encoders - attributes _name_ and _name_ui_ in this example case -  which is expected, the value(s) of only one attribute having encoder named "name" will end up in the response. 
 
 ## Beans
 * **UserInfoPredicate**, attribute resolver specific bean for activating encoder only for userinfo responses. 
