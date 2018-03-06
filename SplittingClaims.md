@@ -32,3 +32,6 @@ Now you may refer to that attribute definition in attribute filter.
             <PermitValueRule xsi:type="oidcext:AttributeInOIDCRequestedClaims" matchOnlyUserInfo="true" />
         </AttributeRule>
     </AttributeFilterPolicy>
+
+### Outcome
+The released claims will end up only to userinfo response, not to a id token. The consent, if configured, is however asked also for this claim in the authorization endpoint, even though it may not be released at that phase. 
