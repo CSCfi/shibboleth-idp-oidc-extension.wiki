@@ -34,18 +34,6 @@ Second step is creating a new security configuration and then applying that for 
 
 As a result EC key and ES256 algorithm is used for rp "needy". 
 
-## Signing Enablement
-The target is to have oidc profile configurations that behave for signing (and for encryption once implemented) in conformance to specifications by default. It is however possible to deviate from the default by overriding it in protocol configuration.
-
-Following example turns off signing of ID Tokens for relying party. 
-
-    <bean parent="RelyingPartyByName" c:relyingPartyIds="https://rp.example.org">
-        <property name="profileConfigurations">
-            <list>
-                <bean parent="OIDC.SSO" p:signIDTokens="false" />
-            </list>
-        </property>
-    </bean>
  
 ## Beans
 * **shibboleth.oidc.DefaultSecurityConfiguration**, security configuration for oidc sso. 
