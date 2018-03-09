@@ -12,7 +12,7 @@ The splitting basically happens already in attribute definition phase. Assuming 
         <AttributeEncoder xsi:type="oidcext:OIDCString" name="name" />
     </AttributeDefinition>  
 
-which you may release already for scope "profile" in your attribute filter. If you need a another filtering rule releasing claim "name" for instance by a request but only in userinfo response you need to define a second attribute, _name_ui_ that holds the same value but a encoder that activates only for userinfo responses.
+which you may be releasing already for for instance for scope "profile" in your attribute filter. If you need a another filtering rule releasing claim "name" for instance by a request but only in userinfo response you need to define a second attribute, _name_ui_ that holds the same value but a encoder that activates only for userinfo responses.
 
     <!-- claim that may be encoded only for userinfo response -->
     <AttributeDefinition id="name_ui" xsi:type="Simple">
