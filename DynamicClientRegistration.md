@@ -37,11 +37,16 @@ The desired storage service can be configured with the option _idp.oidc.dynreg.S
 The following [standard metadata](https://openid.net/specs/openid-connect-registration-1_0.html#ClientMetadata) values are currently supported:
 
 * _redirect_uris_: Must be defined in the request.
-* _response_types_: Currently always set to _id_token_, which must be one of the values if any values are defined in the request.
-* _grant_types_: Currently always set to _implicit_.
+* _response_types_: _code_ by default if not defined in the request.
+* _grant_types_: authorization_code, implicit and refresh_token.
 * _application_type_:
 * _contacts_:
 * _subject_type_: The default value can be configured with property _idp.oidc.dynreg.defaultSubjectType_ in _conf/idp.properties_.
+* _jwks_ and _jwks_uri_:
+* _token_endpoint_auth_method_: 
+* _logo_uri_:
+* _policy_uri_:
+* _tos_uri_:
 
 In addition to the standard values, the following is supported.
 
