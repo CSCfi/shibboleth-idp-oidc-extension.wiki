@@ -52,7 +52,7 @@ The _FilesystemClientInformationResolver_ loads client information from a JSON f
 At minimum, the following objects must be declared in the JSON file:
 
 * _client_id_: The client identifier as string.
-* _response_types_: The accepted response types for the client as array of strings. Should only contain *id_token* for now.
+* _response_types_: The accepted response types for the client as array of strings.
 * _scope_: The accepted scopes for the client. Space-separated list in one string.
 * _redirect_uris_: The accepted redirect URIs for the client. An array of strings.
 
