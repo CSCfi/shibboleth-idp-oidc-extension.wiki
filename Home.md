@@ -9,4 +9,5 @@ This wiki has sections of:
 * [[Configuring subject identifier|SubjectIDConfiguration]]
 * [[Credentials, Signing, JWK support|SecurityConfiguration]]
 * [[Metadata (trusted clients) configuration|MetadataConfiguration]]
-* ...
+* [[Profile Configurations|ProfileConfigurations]]
+
