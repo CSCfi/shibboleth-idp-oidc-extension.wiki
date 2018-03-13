@@ -8,7 +8,7 @@ The **OIDC.Registration** profile configuration bean enables support for the [Op
 
 ## Profile configuration
 
-The following configuration options can be used for the profile configuration:
+In addition to the options defined for[CommonOIDCProfileConfiguration](https://github.com/CSCfi/shibboleth-idp-oidc-extension/wiki/CommonOIDCProfileConfiguration), the following configuration options can be used for the profile configuration:
 
 * _securityConfiguration_: An object containing all of the default security-related objects. Currently only client ID generation (through Security Configuration’s idGenerator -property). Default: reference to _shibboleth.oidc.DefaultSecurityConfiguration_.
 * _registrationValidityPeriod_: The period how long the dynamic registration should stay valid. Default PT24H, can be configured with _idp.oidc.dynreg.defaultRegistrationValidity_ -property in _conf/idp.properties_.
