@@ -92,23 +92,39 @@ The servlet container should add `Content-Type: application/json` -header when r
 
 ### Example openid-configuration
 
+The example configuration below describes the default configuration.
+
     {
      "issuer": "https://192.168.0.150",
      "authorization_endpoint": "https://192.168.0.150/idp/profile/oidc/authorize",
      "registration_endpoint": "https://192.168.0.150/idp/profile/oidc/register",
+     "token_endpoint": "https://192.168.0.150/idp/profile/oidc/token",
+     "userinfo_endpoint": "https://192.168.0.150/idp/profile/oidc/userinfo",
      "jwks_uri": "https://192.168.0.150/oidc/keyset.jwk",
      "response_types_supported": [
-      "id_token"
+      "code",
+      "id_token",
+      "token id_token",
+      "code id_token",
+      "code token",
+      "code token id_token"
      ],
      "subject_types_supported": [
       "public",
       "pairwise"
      ],
      "grant_types_supported": [
+      "authorization_code",
       "implicit"
      ],
      "id_token_signing_alg_values_supported": [
       "RS256"
+     ],
+     "token_endpoint_auth_methods_supported": [
+      "client_secret_basic",
+      "client_secret_post",
+      "client_secret_jwt",
+      "private_key_jwt"
      ],
      "request_parameter_supported": false,
      "request_uri_parameter_supported": false,
