@@ -23,7 +23,7 @@ The **OIDC.SSO** [[profile configuration|ProfileConfigurations]] bean enables su
 
 * **tokenEndpointAuthMethods** (Collection&lt;String&gt;): The list of supported _token_endpoint_auth_method_s for this profile. Default: _client_secret_basic_, _client_secret_post_, _client_secret_jwt_ and _private_key_jwt_.
 
-### OIDC.SSP Configuration
+### OIDC.SSO Configuration
 
 * **pairwiseSubject** of type Predicate&lt;ProfileRequestContext&gt; defaulting to false. Used to determine if default subject should be pairwise if type is not set in registration information.
 
