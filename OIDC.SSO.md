@@ -21,7 +21,7 @@ The **OIDC.SSO** [[profile configuration|ProfileConfigurations]] bean enables su
 
 * **refreshTokensEnabled** Predicate&lt;ProfileRequestContext&gt;: defaulting to true. Whether to enable refresh tokens support. **Not supported yet.**
 
-* **tokenEndpointAuthMethods** (Collection&lt;String&gt;): The list of supported _token_endpoint_auth_method_s for this profile. Default: _client_secret_basic_, _client_secret_post_, _client_secret_jwt_ and _private_key_jwt_.
+* **tokenEndpointAuthMethods** (Collection&lt;String&gt;): The list of supported _token_endpoint_auth_method_s_ for this profile. Default: _client_secret_basic_, _client_secret_post_, _client_secret_jwt_ and _private_key_jwt_.
 
 ### OIDC.SSO Configuration
 
