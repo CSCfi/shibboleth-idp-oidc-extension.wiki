@@ -1,5 +1,5 @@
 ### Overview
-The **OIDC.SSO** profile configuration bean enables support for oidc authorization and token endpoints.
+The **OIDC.SSO** [[profile configuration|ProfileConfiguration]] bean enables support for oidc authorization and token endpoints.
 
 **File(s)**: conf/relying-party.xml
 
