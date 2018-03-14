@@ -4,7 +4,7 @@ Here is only a small set of new features to topic what is documented on [Shibbol
 
 ### Profile Configurations
 There are three new profile configurations provided by the oidc extensions. 
-* **[[OIDC.Registration|OIDC.Registration]]** for dynamic registration.
+* **[[OIDC.Registration|DynamicClientRegistration]]** for dynamic registration.
 * **[[OIDC.SSO|OIDC.SSO]]** for authorization and token endpoints.
 * **[[OIDC.UserInfo|OIDC.UserInfo]]** for userinfo endpoint.
 
