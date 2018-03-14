@@ -13,3 +13,9 @@ The **OIDC.SSO** profile configuration bean enables support for oidc authorizati
 
 * **pairwiseSubject** of type Predicate<ProfileRequestContext> defaulting to false. Used to determine if default subject should be pairwise if type is not informed in registration information.
 
+* **authorizeCodeLifetime** of type Duration. Defaults to PT5M.
+
+* **accessTokenLifetime** of type Duration. Defaults to PT60M.
+
+* **IDTokenLifetime** of type Duration. Defaults to PT60M.
+
