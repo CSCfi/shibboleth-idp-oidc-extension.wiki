@@ -21,3 +21,13 @@ The **OIDC.SSO** [[profile configuration|ProfileConfigurations]] bean enables su
 
 * **IDTokenLifetime** of type Duration. Defaults to PT60M.
 
+* **authorizationCodeFlowEnabled** of type Predicate&lt;ProfileRequestContext&gt; defaulting to true. Whether to enable authorization code flow. **Not supported yet.**
+
+* **hybridFlowEnabled** of type Predicate&lt;ProfileRequestContext&gt; defaulting to true. Whether to enable hybrid flow. **Not supported yet.**
+
+* **implicitFlowEnabled** of type Predicate&lt;ProfileRequestContext&gt; defaulting to true. Whether to enable implicit flow.  **Not supported yet.**
+
+* **refreshTokensEnabled** Predicate&lt;ProfileRequestContext&gt;: defaulting to true. Whether to enable refresh tokens support. **Not supported yet.**
+
+* _tokenEndpointAuthMethods_ (Collection&lt;String&gt;): The list of supported _token_endpoint_auth_method_s for this profile. Default: _client_secret_basic_, _client_secret_post_, _client_secret_jwt_ and _private_key_jwt_.
+
