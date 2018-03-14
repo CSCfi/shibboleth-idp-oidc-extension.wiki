@@ -2,6 +2,7 @@ This wiki is the home for shibboleth idp oidc extension configuration documentat
 
 This wiki has sections of:
 
+* [[Dynamic Client Registration|DynamicClientRegistration]]
 * [[Metadata (trusted clients) Configuration|MetadataConfiguration]]
 * [[Configuring Authentication|AuthenticationConfiguration]]
 * [[Resolving Attributes Using OIDC Encoders|AttributeEncoderPluginConfiguration]]
