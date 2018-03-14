@@ -11,3 +11,5 @@ The **OIDC.SSO** profile configuration bean enables support for oidc authorizati
 
 * **defaultAuthenticationMethods** of type List<Principal>. Ordered list of Java Principals to be used to select appropriate login flow(s) to attempt, in the event that a relying party does not signal a preference. **Not supported yet.**
 
+* **pairwiseSubject** of type Predicate<ProfileRequestContext> defaulting to false. Used to determine if default subject should be pairwise if type is not informed in registration information.
+
