@@ -11,15 +11,7 @@ The **OIDC.SSO** [[profile configuration|ProfileConfigurations]] bean enables su
 
 * **defaultAuthenticationMethods** of type List&lt;Principal&gt;. Ordered list of Java Principals to be used to select appropriate login flow(s) to attempt, in the event that a relying party does not signal a preference. **Not supported yet.**
 
-### OIDC Configuration
-
-* **pairwiseSubject** of type Predicate&lt;ProfileRequestContext&gt; defaulting to false. Used to determine if default subject should be pairwise if type is not set in registration information.
-
-* **authorizeCodeLifetime** of type Duration. Defaults to PT5M.
-
-* **accessTokenLifetime** of type Duration. Defaults to PT60M.
-
-* **IDTokenLifetime** of type Duration. Defaults to PT60M.
+### [[Common OIDC Configuration|CommonOIDCProfileConfiguration]]
 
 * **authorizationCodeFlowEnabled** of type Predicate&lt;ProfileRequestContext&gt; defaulting to true. Whether to enable authorization code flow. **Not supported yet.**
 
@@ -31,3 +23,12 @@ The **OIDC.SSO** [[profile configuration|ProfileConfigurations]] bean enables su
 
 * **tokenEndpointAuthMethods** (Collection&lt;String&gt;): The list of supported _token_endpoint_auth_method_s for this profile. Default: _client_secret_basic_, _client_secret_post_, _client_secret_jwt_ and _private_key_jwt_.
 
+### OIDC.SSP Configuration
+
+* **pairwiseSubject** of type Predicate&lt;ProfileRequestContext&gt; defaulting to false. Used to determine if default subject should be pairwise if type is not set in registration information.
+
+* **authorizeCodeLifetime** of type Duration. Defaults to PT5M.
+
+* **accessTokenLifetime** of type Duration. Defaults to PT60M.
+
+* **IDTokenLifetime** of type Duration. Defaults to PT60M.
