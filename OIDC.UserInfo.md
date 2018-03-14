@@ -1,5 +1,5 @@
 ### Overview
-The **OIDC.UserInfo** [[profile configuration|ProfileConfiguration]] bean enables support for oidc userinfo endpoint.
+The **OIDC.UserInfo** [[profile configuration|ProfileConfigurations]] bean enables support for oidc userinfo endpoint.
 
 **File(s)**: conf/relying-party.xml
 
