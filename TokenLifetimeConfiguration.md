@@ -10,7 +10,7 @@ Default values for id token, access token and authorization code expiration may 
 
 
 ## Overriding default values in relying-party.xml
-The default values may be overridden by for example defining them per relying party. 
+The default values may be overridden by for example defining them per relying party in [OIDC.SSO](OIDC.SSO) profile configuration. 
 
     <bean parent="RelyingPartyByName" c:relyingPartyIds="https://rp.example.org">
         <property name="profileConfigurations">
