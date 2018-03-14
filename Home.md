@@ -4,10 +4,10 @@ This wiki has sections of:
 
 * [[Metadata (trusted clients) Configuration|MetadataConfiguration]]
 * [[Configuring Authentication|AuthenticationConfiguration]]
-* [[Configuring Token Lifetimes And Revocation Cache|TokenLifetimeConfiguration]]
 * [[Resolving Attributes Using OIDC Encoders|AttributeEncoderPluginConfiguration]]
 * [[Filtering Attributes For OIDC RPs|AttributeFilterConfiguration]]
 * [[Configuring Subject Identifier|SubjectIDConfiguration]]
 * [[Credentials, Signing, JWK Support|SecurityConfiguration]]
+* [[Configuring Token Lifetimes And Revocation Cache|TokenLifetimeConfiguration]]
 * [[Profile Configurations|ProfileConfigurations]]
 * [[Discovery And OP Configuration|DiscoveryAndOPConfiguration]]
