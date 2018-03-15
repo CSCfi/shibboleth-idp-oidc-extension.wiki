@@ -8,7 +8,7 @@ There are three new profile configurations provided by the oidc extensions.
 * **[[OIDC.SSO|OIDC.SSO]]** for authorization and token endpoints.
 * **[[OIDC.UserInfo|OIDC.UserInfo]]** for userinfo endpoint.
 
-Registration profile is included in **shibboleth.UnverifiedRelyingParty** bean and two other are included in **shibboleth.DefaultRelyingParty** bean. The profiles are therefore active by default. You may turn them off by deleting them from the respective bean.
+Registration profile is included in **shibboleth.UnverifiedRelyingParty** bean and two other are included in **shibboleth.DefaultRelyingParty** bean. The profiles are therefore active by default. You may turn them off by deleting them from the relying party beans.
 
 ### Example, disable dynamic registration
 
