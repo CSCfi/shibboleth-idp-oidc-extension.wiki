@@ -14,7 +14,7 @@ This xsi:type is defined by the org.geant.idpextension.oidc.attribute.encoder sc
 * **asObject**, wrap result to JSON object. Default value is false. 
 * **fieldName**, if result is wrapped to JSON object the field name for the value. Setting this attribute in such case is mandatory.  
 * **stringDelimiter**, delimiter used when catenating multiple values to single string. Default is " ".
-* **setToToken**, Default is "false". If set to true the value is to encoded to Authorization Code or to Access Token to ensure availability in token and userinfo endpoints. 
+* **setToToken**, Default is "false". If set to true the value is to encoded to Authorization Code or to Access Token to ensure availability in Token and Userinfo endpoints. 
  
 
 ## Example
