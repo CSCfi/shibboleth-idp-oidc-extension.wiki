@@ -1,5 +1,8 @@
 This page documents oidc extension specific attribute encoders. Reader is assumed to be familiar with [Shibboleth IdP 3 AttributeEncoderPluginConfiguration](https://wiki.shibboleth.net/confluence/display/IDP30/AttributeEncoderPluginConfiguration). 
 
+## Endpoint Attribute Resolving Principle
+Authorize, Token and Userinfo endpoint all go trough attribute resolution and filtering phases. The reasoning behind this has been to create as stateless as possible OIDC implementation. Each endpoint is able to resolve attributes independently and information of the attributes to be released needs not to store to server side.  
+ 
 ## Schema Name and Location
 Attribute encoders are specified with the xsi:type attribute in a \<AttributeEncoder> . The oidc extension encoder types are defined in the org.geant.idpextension.oidc.attribute.encoder schema, which is located at https://github.com/CSCfi/shibboleth-idp-oidc-extension/blob/master/idp-oidc-extension-impl/src/main/resources/schema/idp-oidc-extension-attribute-encoder.xsd and used by the reference installation from classpath:/schema/idp-oidc-extension-attribute-encoder.xsd
 
