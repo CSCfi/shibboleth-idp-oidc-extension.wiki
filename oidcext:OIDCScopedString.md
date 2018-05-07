@@ -6,7 +6,9 @@ This xsi:type is defined by the org.geant.idpextension.oidc.attribute.encoder sc
 ## JSON Encoder Attributes 
 * **scopeDelimiter**, can be used to replace the default scope delimeter '@'.
 * **asArray**, set values to JSON Array. Default value is false.
-* **stringDelimiter**, delimiter used when catenating multiple values to single string. Default is " ". 
+* **stringDelimiter**, delimiter used when catenating multiple values to single string. Default is " ".
+* **setToToken**, Default is "false". If set to true the value is to encoded to authorization code or to access token to ensure availability in token and userinfo endpoints. 
+ 
 
 ## Example
 `<AttributeEncoder xsi:type="oidcext:OIDCScopedString" name="eppn"/>`
