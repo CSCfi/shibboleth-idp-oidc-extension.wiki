@@ -4,7 +4,10 @@ This page documents oidc extension specific attribute encoders. Reader is assume
 Attribute encoders are specified with the xsi:type attribute in a \<AttributeEncoder> . The oidc extension encoder types are defined in the org.geant.idpextension.oidc.attribute.encoder schema, which is located at https://github.com/CSCfi/shibboleth-idp-oidc-extension/blob/master/idp-oidc-extension-impl/src/main/resources/schema/idp-oidc-extension-attribute-encoder.xsd and used by the reference installation from classpath:/schema/idp-oidc-extension-attribute-encoder.xsd
 
 ## Common Attributes to all oidc encoders
-* **activationConditionRef** 
+* **activationConditionRef**
+* **asArray**, set values to JSON Array. Default value is false.
+* **stringDelimiter**, delimiter used when catenating multiple values to single string. Default is " ". 
+* **setToToken**, Default is "false". If set to true the value is to encoded to authorization code or to access token to ensure availability in token and userinfo endpoints, 
 
 
 ## AttributeEncoder Plugin Types
