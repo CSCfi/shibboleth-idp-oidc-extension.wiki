@@ -65,6 +65,24 @@ An example of the JSON file with minimal settings:
         "response_types": ["id_token"]
     }
 
+Multiple RPs can also be configured in a single file. They must be included inside a JSON array in the following way:
+
+    [
+        {
+            "scope": "openid info profile email address phone",
+            "redirect_uris": ["https://192.168.0.150/static1"],
+            "client_id": "demo_rp1",
+            "response_types": ["id_token"]
+        },
+        {
+            "scope": "openid info profile email address phone",
+            "redirect_uris": ["https://192.168.0.150/static2"],
+            "client_id": "demo_rp2",
+            "response_types": ["id_token"]
+        }
+    ]
+ 
+
 **Example**
 
 An example below defines a _FilesystemClientInformationResolver_, fetching the client information details from a file called _/opt/shibboleth-idp/metadata/oidc-client.json_.
