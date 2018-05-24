@@ -5,8 +5,9 @@ OIDC tokens have a lifetime. The sensible values for the lifetimes depends on th
 ## Configuring default values in idp.properties
 Default values for id token, access token and authorization code expiration may be changed in _idp.properties_.
 * **idp.oidc.authorizeCode.defaultLifetime**, Default lifetime for authorize code, defaults to 5 minutes.
-* **idp.oidc.accessToken.defaultLifetime**, Default lifetime for access token, defaults to 60 minutes.
+* **idp.oidc.accessToken.defaultLifetime**, Default lifetime for access token, defaults to 10 minutes.
 * **idp.oidc.idToken.defaultLifetime**, Default lifetime for id token, defaults to 60 minutes.
+* **idp.oidc.refreshToken.defaultLifetime**, Default lifetime for access token, defaults to 120 minutes.
 
 
 ## Overriding default values in relying-party.xml
