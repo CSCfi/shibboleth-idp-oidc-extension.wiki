@@ -12,7 +12,7 @@ The splitting is often combination of attribute filtering rules and attribute de
         <AttributeEncoder xsi:type="oidcext:OIDCString" name="name" />
     </AttributeDefinition>  
 
-which you may be releasing already for instance for scope "profile" in your attribute filter following the standard behaviour. If you need a another filtering rule releasing claim "name" for instance by a request but only in id token you need to define a second attribute, _name_idtoken_ that holds the same value but a encoder option placing it to id token and denying it from userinfo response.
+which you may be releasing already for instance for scope "profile" in your attribute filter following the standard behaviour. If you need a another filtering rule releasing claim "name" for instance by a request but only in id token you need to define a second attribute, _name_idtoken_ that holds the same value and a additional encoder options placing it to id token and denying it from userinfo response.
 
     <!-- claim that may be encoded only for userinfo response -->
     <AttributeDefinition id="name_idtoken" xsi:type="Simple">
