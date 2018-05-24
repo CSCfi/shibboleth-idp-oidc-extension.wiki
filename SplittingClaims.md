@@ -4,7 +4,7 @@
 Claims are released by default in userinfo response unless response type is "id_token". You may and most likely will have a need to release claims also in id token regardless of the response type. Client may be specifically requesting claims to be returned in id token or you may have agreed of it offline. One reason for splitting the claims might be setting more sensitive claims to id token and less sensitive one's to userinfo response to be accessed by someone else than the client itself.
 
 ### Splitting and attribute resolver by example
-The splitting basically happens already in attribute definition phase. Assuming you have a attribute _name_ for claim "name" already defined
+The splitting is often combination of attribute filtering rules and attribute definitions. Attribute encoders control the target, id token or userinfo response to which the attribute may be encoded to. Assuming you have a attribute _name_ for claim "name" already defined, 
 
     <!-- standard claim name fetched from static connector -->
     <AttributeDefinition id="name" xsi:type="Simple" sourceAttributeID="name">
@@ -12,7 +12,7 @@ The splitting basically happens already in attribute definition phase. Assuming 
         <AttributeEncoder xsi:type="oidcext:OIDCString" name="name" />
     </AttributeDefinition>  
 
-which you may be releasing already for instance for scope "profile" in your attribute filter. If you need a another filtering rule releasing claim "name" for instance by a request but only in id token you need to define a second attribute, _name_idtoken_ that holds the same value but a encoder option placing it to id token and denying it from userinfo response.
+which you may be releasing already for instance for scope "profile" in your attribute filter following the standard behaviour. If you need a another filtering rule releasing claim "name" for instance by a request but only in id token you need to define a second attribute, _name_idtoken_ that holds the same value but a encoder option placing it to id token and denying it from userinfo response.
 
     <!-- claim that may be encoded only for userinfo response -->
     <AttributeDefinition id="name_idtoken" xsi:type="Simple">
