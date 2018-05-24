@@ -32,6 +32,8 @@ Eventhough the following options are not (yet) supported by OIDC.SSO the registr
 
 * **authorizeCodeLifetime** of type Duration. Defaults to PT5M.
 
-* **accessTokenLifetime** of type Duration. Defaults to PT60M.
+* **accessTokenLifetime** of type Duration. Defaults to PT10M.
 
-* **IDTokenLifetime** of type Duration. Defaults to PT60M.
+* **iDTokenLifetime** of type Duration. Defaults to PT1H.
+
+* **refreshTokenLifetime** of type Duration. Defaults to PT2H.
