@@ -1,7 +1,7 @@
 **Current File(s)**: conf/attribute-resolver.xml, conf/attribute-filter.xml
  
 ### Overview
-Claims are released by default in userinfo response unless response type is "id_token". You may and most likely will have a need to release claims also in id token regardless of the response type. Client may be specifically requesting claims to be returned in id token or you may have agreed of it offline. One reason for splitting the claims might be setting more sensitive claims to id token and less sensitive one's to userinfo response to be accessed using by someone else than the client.
+Claims are released by default in userinfo response unless response type is "id_token". You may and most likely will have a need to release claims also in id token regardless of the response type. Client may be specifically requesting claims to be returned in id token or you may have agreed of it offline. One reason for splitting the claims might be setting more sensitive claims to id token and less sensitive one's to userinfo response to be accessed by someone else than the client itself.
 
 ### Splitting and attribute resolver by example
 The splitting basically happens already in attribute definition phase. Assuming you have a attribute _name_ for claim "name" already defined
