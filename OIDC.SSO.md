@@ -13,6 +13,8 @@ The **OIDC.SSO** [[profile configuration|ProfileConfigurations]] bean enables su
 
 ### [[Common OIDC Configuration|CommonOIDCProfileConfiguration]]
 
+Eventhough the following options are not (yet) supported by OIDC.SSO the registration data is respected i.e. by not having corresponding response or grant types enabled in registration also the available options for running successfullu OIDC.SSO is limited.
+ 
 * **authorizationCodeFlowEnabled** of type Predicate&lt;ProfileRequestContext&gt; defaulting to true. Whether to enable authorization code flow. **Not supported yet.**
 
 * **hybridFlowEnabled** of type Predicate&lt;ProfileRequestContext&gt; defaulting to true. Whether to enable hybrid flow. **Not supported yet.**
