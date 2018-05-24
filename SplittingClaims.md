@@ -1,7 +1,7 @@
 **Current File(s)**: conf/attribute-resolver.xml, conf/attribute-filter.xml
  
 ### Overview
-Claims are released as part of id token or as part of userinfo response. The basic filtering and attribute resolving examples show how a filtered claim ends up always in both (assuming userinfo endpoint is deployed at all). In some cases it is desirable to release a claim in one or the other, id token or in userinfo response, but not in both. This is called splitting claims.
+Claims are released by default in userinfo response unless response type is "id_token". You may and most likely will have a need to release claims also in id token regardless of the response type. Client may be specifically requesting claims to be returned in id token or you may have agreed of it offline. One reason for splitting the claims might be setting more sensitive claims to id token and less sensitive one's to userinfo response to be accessed using by someone else than the client.
 
 ### Splitting and attribute resolver by example
 The splitting basically happens already in attribute definition phase. Assuming you have a attribute _name_ for claim "name" already defined
@@ -12,12 +12,12 @@ The splitting basically happens already in attribute definition phase. Assuming 
         <AttributeEncoder xsi:type="oidcext:OIDCString" name="name" />
     </AttributeDefinition>  
 
-which you may be releasing already for instance for scope "profile" in your attribute filter. If you need a another filtering rule releasing claim "name" for instance by a request but only in userinfo response you need to define a second attribute, _name_ui_ that holds the same value but a encoder that activates only for userinfo responses.
+which you may be releasing already for instance for scope "profile" in your attribute filter. If you need a another filtering rule releasing claim "name" for instance by a request but only in id token you need to define a second attribute, _name_idtoken_ that holds the same value but a encoder option placing it to id token and denying it from userinfo response.
 
     <!-- claim that may be encoded only for userinfo response -->
-    <AttributeDefinition id="name_ui" xsi:type="Simple">
+    <AttributeDefinition id="name_idtoken" xsi:type="Simple">
         <Dependency ref="name" />
-        <AttributeEncoder xsi:type="oidcext:OIDCString" activationConditionRef="UserInfoPredicate"
+        <AttributeEncoder xsi:type="oidcext:OIDCString" placeToIDToken="true" denyUserinfo="true"
             name="name" />
     </AttributeDefinition>
 
@@ -27,17 +27,11 @@ Now you may refer to that attribute definition in attribute filter.
 
     <AttributeFilterPolicy id="SPLITTING_CLAIMS">
         <PolicyRequirementRule xsi:type="ANY" />
-        <!-- Release name in userinfo if specifically asked to be released for userinfo -->
-        <AttributeRule attributeID="name_ui">
-            <PermitValueRule xsi:type="oidcext:AttributeInOIDCRequestedClaims" matchOnlyUserInfo="true" />
+        <!-- Release name in id token if specifically asked to be released for id token -->
+        <AttributeRule attributeID="name_idtoken">
+            <PermitValueRule xsi:type="oidcext:AttributeInOIDCRequestedClaims" matchOnlyIDToken="true" />
         </AttributeRule>
     </AttributeFilterPolicy>
 
 ### Outcome
-The released claim will end up only to userinfo response, not to a id token. The consent, if configured, is however asked also for this claim in the authorization endpoint, even though it may not be released at that phase. 
-
-As you may end up like in this example having different attribute definitions having encoders named the same i.e. "name" in this case, it is important that they hold also the same value as in example - otherwise it really would not make any sense. In the case of overlapping filtering rules releasing different attributes having samely named encoders - attributes _name_ and _name_ui_ in this example case - the value(s) of only one attribute having encoder named "name" will end up in the response. 
-
-## Beans
-* **UserInfoPredicate**, attribute resolver specific bean for activating encoder only for userinfo responses. 
-* **IDTokenPredicate**, attribute resolver specific bean for activating encoder for setting the claim only to id token. 
+The released claim will end up only to id token regardless of response type. 
