@@ -13,6 +13,8 @@ The **OIDC.SSO** [[profile configuration|ProfileConfigurations]] bean enables su
 
 ### [[Common OIDC Configuration|CommonOIDCProfileConfiguration]]
 
+* **tokenEndpointAuthMethods** of type Collection&lt;String&gt;: The comma-separated list of supported _token_endpoint_auth_method_s_ for this profile. Default: _client_secret_basic_,_client_secret_post_,_client_secret_jwt_,_private_key_jwt_. Can be configured with _idp.oidc.tokenEndpointAuthMethods_ -propertiy in _conf/idp.properties_.
+
 Eventhough the following options are not (yet) supported by OIDC.SSO the registration data is respected i.e. by not having corresponding response or grant types enabled in registration also the available options for running successfullu OIDC.SSO is limited.
  
 * **authorizationCodeFlowEnabled** of type Predicate&lt;ProfileRequestContext&gt; defaulting to true. Whether to enable authorization code flow. **Not supported yet.**
@@ -23,7 +25,6 @@ Eventhough the following options are not (yet) supported by OIDC.SSO the registr
 
 * **refreshTokensEnabled** of type Predicate&lt;ProfileRequestContext&gt;: defaulting to true. Whether to enable refresh tokens support. **Not supported yet.**
 
-* **tokenEndpointAuthMethods** of type Collection&lt;String&gt;: The comma-separated list of supported _token_endpoint_auth_method_s_ for this profile. Default: _client_secret_basic_,_client_secret_post_,_client_secret_jwt_,_private_key_jwt_. Can be configured with _idp.oidc.tokenEndpointAuthMethods_ -propertiy in _conf/idp.properties_.
 
 ### OIDC.SSO Configuration
 
