@@ -7,7 +7,9 @@ This xsi:type is defined by the org.geant.idpextension.oidc.attribute.encoder sc
 * **scopeDelimiter**, can be used to replace the default scope delimeter '@'.
 * **asArray**, set values to JSON Array. Default value is false.
 * **stringDelimiter**, delimiter used when catenating multiple values to single string. Default is " ".
-* **setToToken**, Default is "false". If set to true the value is to encoded to Authorization Code or to Access Token to ensure availability in Token and Userinfo endpoints. 
+* **setToToken**, Default is "false". If set to true the value is to encoded to Authorization Code or to Access Token to ensure availability in Token and Userinfo endpoints.
+* **placeToIDToken**, Default is "false". By default attributes are delivered in userinfo response unless response type is "id_token". Setting the flag true will include attribute in id token regardless of response type.
+* **denyUserinfo**, Default is "false". By default attributes are delivered in userinfo response unless response type is "id_token". Setting the flag true excludes attribute from userinfo response. 
  
 
 ## Example
