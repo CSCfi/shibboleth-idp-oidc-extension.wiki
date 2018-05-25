@@ -7,7 +7,7 @@ Default values for id token, access token and authorization code expiration may 
 * **idp.oidc.authorizeCode.defaultLifetime**, Default lifetime for authorize code, defaults to 5 minutes.
 * **idp.oidc.accessToken.defaultLifetime**, Default lifetime for access token, defaults to 10 minutes.
 * **idp.oidc.idToken.defaultLifetime**, Default lifetime for id token, defaults to 60 minutes.
-* **idp.oidc.refreshToken.defaultLifetime**, Default lifetime for access token, defaults to 120 minutes.
+* **idp.oidc.refreshToken.defaultLifetime**, Default lifetime for refresh token, defaults to 120 minutes.
 
 
 ## Overriding default values in relying-party.xml
