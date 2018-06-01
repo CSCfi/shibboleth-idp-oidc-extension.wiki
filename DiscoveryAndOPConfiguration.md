@@ -57,7 +57,9 @@ The default installation includes a template _openid-configuration_ -file in the
 
 Currently the file must be manually updated to correspond to the configuration in other files (_conf/idp.properties_, _conf/attribute-resolver.xml_, etc..). The standard contents of the metadata file is specified [here](https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderMetadata).
 
-### Servlet Container Configuration
+There are two ways to publish the OP metadata. Either statically from the file (default), or partially dynamically using the discovery flow.
+
+### Static OP configuration response
 
 The servlet container should add `Content-Type: application/json` -header when responding with the openid-configuration. In Jetty, this can be achieved for instance by enabling [rewrite handler](http://www.eclipse.org/jetty/documentation/9.3.x/rewrite-handler.html) and configuring _jetty-rewrite.xml_ in the following way:
 
@@ -67,7 +69,6 @@ The servlet container should add `Content-Type: application/json` -header when r
 <!-- =============================================================== -->
 <!-- Mixin the RewriteHandler                                        -->
 <!-- =============================================================== -->
-
 
     <Configure id="Server" class="org.eclipse.jetty.server.Server">
         <Get id="oldhandler" name="handler"/>
@@ -89,6 +90,99 @@ The servlet container should add `Content-Type: application/json` -header when r
          </New>
         </Set>
     </Configure>
+
+### Dynamic OP configuration response
+
+Note, this is still a work in progress, both documentation and implementation wise.
+
+The servlet container must be configured to route _/.well-known/openid-configuration_ -requests to the _/idp/profile/oidc/discovery_ endpoint.
+
+In Jetty, this can be achieved for instance by enabling the [rewrite handler](http://www.eclipse.org/jetty/documentation/9.3.x/rewrite-handler.html) and configuring _jetty-rewrite.xml_ in the following way:
+
+    <Configure id="Server" class="org.eclipse.jetty.server.Server">
+        <Get id="oldhandler" name="handler"/>
+        <Set name="handler">
+         <New id="Rewrite" class="org.eclipse.jetty.rewrite.handler.RewriteHandler">
+          <Set name="handler"><Ref id="oldhandler"/></Set>
+          <Set name="rewriteRequestURI">true</Set>
+          <Set name="rewritePathInfo">false</Set>
+          <Set name="originalPathAttribute">requestedPath</Set>
+          <Call name="addRule">
+            <Arg>
+              <New class="org.eclipse.jetty.rewrite.handler.RewritePatternRule">
+                <Set name="pattern">/.well-known/openid-configuration</Set>
+                <Set name="replacement">/idp/profile/oidc/discovery</Set>
+              </New>
+            </Arg>
+          </Call>
+         </New>
+        </Set>
+    </Configure>
+
+#### The discovery-flow configuration
+
+After the servlet container has been configured to route the openid-configuration traffic to the discovery flow, the dynamic response claims can be configured in _/opt/shibboleth-idp/flows/oidc/discovery/discovery-beans.xml_ file.
+
+The bean called *shibboleth.oidc.OpenIdConfigurationResolver* is the main configuration bean. For it's constructor, a file that will be used as a skeleton for the openid-configuration must be provided. The property called _dynamicValueResolvers_ contains a map of dynamic configuration claims. The map contains 1..n entries, _key_ referring to the name of the claim, and _value_ to the _MetadataValueResolver_.
+
+Currently the following _MetadataValueResolver_ implementations are provided.
+
+##### ArrayMetadataValueResolver
+
+class: org.geant.idpextension.oidc.metadata.impl.ArrayMetadataValueResolver
+
+Contains an array of other _MetadataValueResolver_s set in a property called _embeddedResolvers_. The claim name can also be optionally defined in a property called _objectName_.
+
+##### CredentialMetadataValueResolver
+
+class: org.geant.idpextension.oidc.metadata.impl.CredentialMetadataValueResolver
+
+Publishes the public key information from the given Shibboleth IdP credential. It is set with a property called _credential_.
+
+##### FilesystemMetadataValueResolver
+
+class: org.geant.idpextension.oidc.metadata.impl.FilesystemMetadataValueResolver
+
+Publishes the contents of the JSON file given in the constructor of the class. Optionally a Timer can also be given in the constructor for timing the refresh of the contents of the file.
+
+##### Example configuration
+
+The example configuration below uses a file from _/opt/shibboleth-idp/static/.well-known/openid-configuration_ as a skeleton for the OP configuration and adds a claim called _signing-keys_ with a value from a single credential in an array.
+
+    <bean id="shibboleth.oidc.OpenIdConfigurationResolver" class="org.geant.idpextension.oidc.metadata.impl.DynamicFilesystemProviderMetadataResolver">
+        <property name="dynamicValueResolvers">
+            <map value-type="org.geant.idpextension.oidc.metadata.resolver.MetadataValueResolver">
+                <entry key="signing-keys" value-ref="ArrayResolverExample" />
+            </map>
+        </property>
+        <constructor-arg type="java.io.File"
+            value="/opt/shibboleth-idp/static/.well-known/openid-configuration" />
+    </bean>
+
+    <bean id="shibboleth.oidc.DefaultSigningCredential"
+        class="org.geant.idpextension.oidc.profile.spring.factory.BasicJWKCredentialFactoryBean">
+        <property name="jWKResource">
+            <bean class="org.springframework.core.io.FileSystemResource">
+                <constructor-arg type="java.lang.String"
+                    value="%{idp.signing.oidc.key}" />
+            </bean>
+        </property>
+    </bean>
+
+    <bean id="ArrayResolverExample"
+        class="org.geant.idpextension.oidc.metadata.impl.ArrayMetadataValueResolver"
+        p:objectName="keys">
+        <property name="embeddedResolvers">
+            <list
+                value-type="org.geant.idpextension.oidc.metadata.resolver.MetadataValueResolver">
+                <ref bean="CredentialResolver" />
+            </list>
+        </property>
+    </bean>
+
+    <bean id="CredentialResolver"
+        class="org.geant.idpextension.oidc.metadata.impl.CredentialMetadataValueResolver"
+        p:credential-ref="shibboleth.oidc.DefaultSigningCredential" />
 
 ### Example openid-configuration
 
