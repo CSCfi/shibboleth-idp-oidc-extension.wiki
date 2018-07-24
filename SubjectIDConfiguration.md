@@ -14,9 +14,12 @@ Some deployment may want to use for instance non opaque subject value. As the sa
 
 Updated oidc-subject.xml. 
 
+    ...    
     <!-- OIDC Subject Generation -->
     <util:list id="shibboleth.SubjectGenerators">
-    <!-- If you want to have several different public or pairwise generators active you need to have a such activationconditions that only of the each type is active per request 
+    <!-- If you want to have several different public or pairwise
+         generators active you need to have a such activationconditions 
+         that only one of the each type is active per request 
         <ref bean="shibboleth.PublicSubjectGenerator"/> 
     -->
         <ref bean="shibboleth.PublicSubjectGenerator.Email" />
@@ -25,6 +28,7 @@ Updated oidc-subject.xml.
 
     <!-- set email as subject -->
     <bean id="shibboleth.PublicSubjectGenerator.Email" class="net.shibboleth.idp.saml.nameid.impl.AttributeSourcedSAML2NameIDGenerator" p:format="public" p:attributeSourceIds="#{ {'email'} }" />
+    ...
 
 ## Configuration of source attributes, computed and stored ID strategies.
 The subject identifier generation type is controlled in oidc-subject.properties file. Much of the issues explained on [saml2 persistent id generator](https://wiki.shibboleth.net/confluence/display/IDP30/PersistentNameIDGenerationConfiguration) apply also here.
