@@ -9,18 +9,22 @@ The oidc-subject.xml file is used to control the generation of subject identifie
 
 The subject type (public, pairwise) is selected based on information provided by the client in registration. If client provides no such information default type public is used.  
 
-## Overriding default subject type
-The target is to have oidc profile configurations that behave for subject identifiers in conformance to specifications by default. It is however possible to deviate from the default.
+## Changing the way subject is generated
+Some deployment may want to use for instance non opaque subject value. As the same principles apply here as to persistent saml2 identifier generation it is possible to modify the method subject is generated. In this example we have edited oidc-subject.xml to generate subject based on email attribute (and this is not endorsement to use email, pick your own attribute that matches the criteria).
 
-Following example sets pairwise subject to be used instead of the default public. This applies only if the RP  registration metadata contains no information of the requested type. 
+Updated oidc-subject.xml. 
 
-    <bean parent="RelyingPartyByName" c:relyingPartyIds="https://rp.example.org">
-        <property name="profileConfigurations">
-            <list>
-                <bean parent="OIDC.SSO" p:pairwiseSubject="true" />
-            </list>
-        </property>
-    </bean>
+    <!-- OIDC Subject Generation -->
+    <util:list id="shibboleth.SubjectGenerators">
+    <!-- If you want to have several different public or pairwise generators active you need to have a such activationconditions that only of the each type is active per request 
+        <ref bean="shibboleth.PublicSubjectGenerator"/> 
+    -->
+        <ref bean="shibboleth.PublicSubjectGenerator.Email" />
+        <ref bean="shibboleth.PairwiseSubjectGenerator" />
+    </util:list>
+
+    <!-- set email as subject -->
+    <bean id="shibboleth.PublicSubjectGenerator.Email" class="net.shibboleth.idp.saml.nameid.impl.AttributeSourcedSAML2NameIDGenerator" p:format="public" p:attributeSourceIds="#{ {'email'} }" />
 
 ## Configuration of source attributes, computed and stored ID strategies.
 The subject identifier generation type is controlled in oidc-subject.properties file. Much of the issues explained on [saml2 persistent id generator](https://wiki.shibboleth.net/confluence/display/IDP30/PersistentNameIDGenerationConfiguration) apply also here.
