@@ -2,7 +2,7 @@ Default functionality of OIDCString encoder is to encode an IdPAttribute with si
 
 Multiple values may be encoded also as JSON array instead of catenating all to a single string. Options allow also presenting values as a JSON integer or as a JSON boolean. When presenting values as a integer, nonparsable values are discarded. If output is set to be presented as a JSON array, all parsable values are placed to array. If array is not used, the first parsable value is treated as the result. When presenting values as boolean all strings matching 'true' (ignoring the case) are considered to be **true**, others **false**.  If output is set to be presented as a JSON array, all boolean values are placed to array. If array is not used, the first value is treated as the result. 
 
-Options allow also wrapping the result to JSON Object (for instance to form address claim).   
+Finally there is also option to parse the string to JSON Object (for instance to form address claim). This option cannot be combined with other formulating options.  
 
 ## Schema Name and Location
 This xsi:type is defined by the org.geant.idpextension.oidc.attribute.encoder schema, which is located at https://github.com/CSCfi/shibboleth-idp-oidc-extension/blob/master/idp-oidc-extension-impl/src/main/resources/schema/idp-oidc-extension-attribute-encoder.xsd and used by the reference installation from classpath:/schema/idp-oidc-extension-attribute-encoder.xsd
@@ -11,8 +11,7 @@ This xsi:type is defined by the org.geant.idpextension.oidc.attribute.encoder sc
 * **asBoolean**, present value(s) as a JSON boolean. Default value is "false". 
 * **asInt**, present value(s) as a JSON integer. Default value is "false".
 * **asArray**, set value(s) to JSON Array. Default value is "false".
-* **asObject**, wrap result to JSON object. Default value is "false". 
-* **fieldName**, if result is wrapped to JSON object the field name for the value. Setting this attribute in such case is mandatory.  
+* **asObject**, parse value to JSON object. Default value is "false". 
 * **stringDelimiter**, delimiter used when catenating multiple values to single string. Default is " ".
 * **setToToken**, Default is "false". If set to true the value is to encoded to Authorization Code or to Access Token to ensure availability in Token and Userinfo endpoints. 
 * **placeToIDToken**, Default is "false". By default attributes are delivered in userinfo response unless response type is "id_token". Setting the flag true will include attribute in id token regardless of response type.
@@ -30,10 +29,22 @@ Convert the string value to integer:
 
 Wrap the result to JSON object:
 
-    <AttributeEncoder xsi:type="oidcext:OIDCString" asObject="true" fieldName="formatted" name="address"/>`
+     <AttributeDefinition id="address" xsi:type="ScriptedAttribute">
+        <Dependency ref="staticAttributes" />
+        <Script><![CDATA[address.addValue("{\"street_address\":\""+street_address.getValues().get(0) + "\","
+            +"\"locality\":\""+locality.getValues().get(0) + "\","
+            +"\"region\":\""+region.getValues().get(0) + "\","
+            +"\"postal_code\":\""+postal_code.getValues().get(0) + "\","
+            +"\"country\":\""+country.getValues().get(0) + "\"}");]]></Script>
+        <AttributeEncoder xsi:type="oidcext:OIDCString" asObject="true" name="address" />
+    </AttributeDefinition>
 
 Resulting address claim might look like:
 
      "address":{
-         "formatted":"Street Address P.O. Box 555 Finland"
-      }
+        "street_address":"234 Hollywood Blvd.",
+        "country":"US",
+        "locality":"Los Angeles",
+        "region":"CA",
+        "postal_code":"90210"
+     }
