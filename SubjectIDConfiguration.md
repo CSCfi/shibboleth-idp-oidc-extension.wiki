@@ -23,6 +23,12 @@ The provided oidc-subject.properties contains following properties:
 * **idp.oidc.subject.salt** - String. A secret salt for the hash when using computed persistent IDs 
 * **idp.oidc.subject.dataSource** - Bean ID of a JDBC DataSource. Identifies a data source for storage-based strategy for persistent IDs
 
+## Beans
+* **shibboleth.PublicSubjectGenerator** - Generator for creating persistent subject identifier of type public.
+* **shibboleth.PairwiseSubjectGenerator** - Generator for creating persistent subject identifier of type pairwise.
+* **shibboleth.oidc.subject.ComputedPersistentIdGenerator** - Strategy implementation for generating computed identifier.
+* **shibboleth.oidc.subject.StoredPersistentIdGenerato** - Strategy implementation for generating stored identifier.
+
 ## Changing the way subject is generated
 Some deployment may want to use for instance non-opaque subject value. As the same principles apply here as to persistent saml2 identifier generation it is possible to modify the method subject is generated with. In this example we have edited oidc-subject.xml to generate subject based on email attribute - and this is not endorsement to use email, pick your own attribute that matches the criteria for subject.
 
@@ -48,9 +54,3 @@ Updated oidc-subject.xml.
     ...
 
 
-
-## Beans
-* **shibboleth.PublicSubjectGenerator** - Generator for creating persistent subject identifier of type public.
-* **shibboleth.PairwiseSubjectGenerator** - Generator for creating persistent subject identifier of type pairwise.
-* **shibboleth.oidc.subject.ComputedPersistentIdGenerator** - Strategy implementation for generating computed identifier.
-* **shibboleth.oidc.subject.StoredPersistentIdGenerato** - Strategy implementation for generating stored identifier.
