@@ -27,7 +27,7 @@ Convert the string value to integer:
 
     <AttributeEncoder xsi:type="oidcext:OIDCString" name="age" asInt="true"/>
 
-Wrap the result to JSON object:
+Combine 5 attributes to JSON string and parse the result as JSON object:
 
      <AttributeDefinition id="address" xsi:type="ScriptedAttribute">
         <Dependency ref="staticAttributes" />
