@@ -10,7 +10,7 @@ The oidc-subject.xml file is used to control the generation of subject identifie
 The subject type (public, pairwise) is selected based on information provided by the client in registration. If client provides no such information default type public is used.  
 
 ## Changing the way subject is generated
-Some deployment may want to use for instance non-opaque subject value. As the same principles apply here as to persistent saml2 identifier generation it is possible to modify the method subject is generated. In this example we have edited oidc-subject.xml to generate subject based on email attribute - and this is not endorsement to use email, pick your own attribute that matches the criteria for subject.
+Some deployment may want to use for instance non-opaque subject value. As the same principles apply here as to persistent saml2 identifier generation it is possible to modify the method subject is generated with. In this example we have edited oidc-subject.xml to generate subject based on email attribute - and this is not endorsement to use email, pick your own attribute that matches the criteria for subject.
 
 Updated oidc-subject.xml. 
 
