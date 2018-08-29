@@ -11,8 +11,7 @@ The type itself is defined within the org.geant.idpextension.oidc.attribute.filt
 
 * **matchOnlyIDToken** that is of type string. The matching claim has to exist in id token section of requested claims set. Default value of the flag is false.
 
-* **onlyIfEssential** that is of type string. The matching claim has to have essential flag on. Default value of the flag is false. **Not implemented yet!**
-
+* **onlyIfEssential** that is of type string. The matching claim has to be requested as essential claim. Default value of the flag is false. 
 ## Example
 Example reads "Remove values of the attribute if the claim is not essential".
 
