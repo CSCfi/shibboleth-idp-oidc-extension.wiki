@@ -1,9 +1,27 @@
 # Subject in first beta release
 ## Overview
-- it is a attribute
+Subject Identifier is a locally unique and never reassigned identifier for the user. It differs from other user claims by the fact that it's presence is always required in id token and userinfo responses. There are two types of subject identifiers, public and and pairwise. If the OP is able to generate both kind of identifiers, client may select the type in registration phase. 
+
+Public Subject Identifier is same for each client. It is a case sensitive string of less than 256 ASCII characters. It may be opaque "AItOawmwtWwcT0k51BayewNvutrJUqsvl6qs7A4" or have plain text form like "tedtester".
+
+Pairwise Subject Identifier is different to each client or to group of clients. It must not be reversible to any actual user. 
+
 ## Configuration
-- there should be only one attribute
-- list the actication conditions in beans
+Subject Identifier value is any value of any attribute that will be encoded as claim "sub". There must always be exactly one such attribute remaining after filtering phase. The provided example configuration has attribute and data connector defined to serve both public and pairwise subject identifiers for the clients. 
+
+    <AttributeDefinition id="subject" xsi:type="Simple" activationConditionRef="SubjectRequired">
+        <InputDataConnector ref="computedSubjectId" attributeNames="subjectId"/>
+        <AttributeEncoder xsi:type="oidcext:OIDCString" name="sub" />
+    </AttributeDefinition>
+
+    <DataConnector id="computedSubjectId" xsi:type="ComputedId"
+            generatedAttributeID="subjectId"
+            sourceAttributeID="%{idp.oidc.subject.sourceAttribute}"
+            salt="%{idp.oidc.subject.salt}"
+            algorithm="%{idp.oidc.subject.algorithm:SHA}"
+            encoding="%{idp.oidc.subject.encoding:BASE32}">
+            <Dependency ref="%{idp.oidc.subject.sourceAttribute}"/>
+    </DataConnector>
 ### Changing the way subject is generated
 ## Beans
 
