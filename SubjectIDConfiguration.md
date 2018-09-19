@@ -7,7 +7,7 @@ Public Subject Identifier is same for each client. It is a case sensitive string
 Pairwise Subject Identifier is different to each client or to group of clients. It must not be reversible to any actual user. 
 
 ## Configuration
-Subject Identifier value is any value of any attribute that will be encoded as claim "sub". There must always be exactly one such attribute remaining after filtering phase. The provided example configuration has attribute and data connector defined to generate both public and pairwise subject identifiers for the clients. 
+Subject Identifier value is any value of any attribute that will be encoded as claim "sub". There must always be exactly one such attribute remaining after filtering phase in authentication endpoint. The provided example configuration has attribute and data connector defined to generate both public and pairwise subject identifiers for the clients. 
 
     <AttributeDefinition id="subject" xsi:type="Simple" activationConditionRef="SubjectRequired">
         <InputDataConnector ref="computedSubjectId" attributeNames="subjectId"/>
