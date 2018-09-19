@@ -37,9 +37,20 @@ Note the activation condition in the attribute definition. The purpose of the ac
 * **PublicRequired** - Activation Condition that returns true if client has registered public subject and subject is not already populated in oidc response context
 * **PairwiseRequired** - Activation Condition that returns true if client has registered pairwise subject and subject is not already populated in oidc response context
 
-### Changing the way subject is generated
+## Changing the way subject is generated
+Subject Identifier is value of any attribute that will be encoded as claim "sub". This means that it may also be quite freely configured for as long as the requirement of having exactly one such attribute remaining after filtering phase in authentication endpoint is fulfilled.
 
+    <AttributeDefinition id="subject-public" xsi:type="Simple" sourceAttributeID="uid" activationConditionRef="PublicRequired">
+        <Dependency ref="uid" />
+        <AttributeEncoder xsi:type="oidcext:OIDCString" name="sub" />
+    </AttributeDefinition>
 
+    <AttributeDefinition id="subject-pairwise" xsi:type="Simple" activationConditionRef="PairwiseRequired">
+        <InputDataConnector ref="computedSubjectId" attributeNames="subjectId"/>
+        <AttributeEncoder xsi:type="oidcext:OIDCString" name="sub" />
+    </AttributeDefinition> 
+
+This example definition creates a non-opaque public type of subject and uses the provided data connector to generate pairwise type of subject. Note the use of activation conditions to select always one or the other per client's registration data.  
 
 # Subject in alpha releases
 Subject identifier is generated with mechanism closely related to [Shibboleth Name ID](https://wiki.shibboleth.net/confluence/display/IDP30/NameIDGenerationConfiguration) generation. The subject identifier generation uses [saml2 persistent id generator](https://wiki.shibboleth.net/confluence/display/IDP30/PersistentNameIDGenerationConfiguration) to produce the actual value. Many of the concerns related to generating persistent saml2 identifier applies also to generating oidc subject identifier. Deployer is instructed to read Shibboleth wiki on the matter.
