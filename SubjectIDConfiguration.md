@@ -1,4 +1,12 @@
 # Subject in first beta release
+## Overview
+- it is a attribute
+## Configuration
+- there should be only one attribute
+- list the actication conditions in beans
+## Changing the way subject is generated
+## Beans
+
 # Subject in alpha releases
 Subject identifier is generated with mechanism closely related to [Shibboleth Name ID](https://wiki.shibboleth.net/confluence/display/IDP30/NameIDGenerationConfiguration) generation. The subject identifier generation uses [saml2 persistent id generator](https://wiki.shibboleth.net/confluence/display/IDP30/PersistentNameIDGenerationConfiguration) to produce the actual value. Many of the concerns related to generating persistent saml2 identifier applies also to generating oidc subject identifier. Deployer is instructed to read Shibboleth wiki on the matter.
 
