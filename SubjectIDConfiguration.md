@@ -1,4 +1,4 @@
-# Subject in first beta release
+# Subject in first beta release (see alpha below)
 ## Overview
 Subject Identifier is a locally unique and never reassigned identifier for the user. It differs from other user claims by the fact that it's presence is always required in id token and userinfo responses. There are two types of subject identifiers, public and and pairwise. If the OP is able to generate both kind of identifiers, client may select the type in registration phase. 
 
