@@ -4,7 +4,7 @@ Subject Identifier is a locally unique and never reassigned identifier for the u
 
 Public Subject Identifier is same for each client. It is a case sensitive string of less than 256 ASCII characters. It may be opaque like "AItOawmwtWwcT0k51BayewNvutrJUqsvl6qs7A4" or have plain text form like "tedtester".
 
-Pairwise Subject Identifier is different to each client or to group of clients. It must not be reversible to any actual user. 
+Pairwise Subject Identifier is also case sensitive string of less than 256 ASCII but it is different to each client or to group of clients. It must not be reversible to any actual user. 
 
 ## Configuration
 Subject Identifier value is any value of any attribute that will be encoded as claim "sub". There must always be exactly one such attribute remaining after filtering phase in authentication endpoint. The provided example configuration has attribute and data connector defined to generate both public and pairwise subject identifiers for the clients. 
