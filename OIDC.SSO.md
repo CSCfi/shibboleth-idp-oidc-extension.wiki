@@ -37,3 +37,5 @@ Eventhough the following options are not (yet) supported by OIDC.SSO the registr
 * **iDTokenLifetime** of type Duration. Defaults to PT1H.
 
 * **refreshTokenLifetime** of type Duration. Defaults to PT2H.
+
+* **additionalAudiencesForIdToken** of type Collection&lt;String&gt;: The comma-separated list of strings. Empty by default.
