@@ -5,7 +5,9 @@ Install the archive
     bin/build.sh
 
 Import global-oidc.xml to global.xml. You may also choose to just copy the beans.
-    
+    nano /opt/shibboleth-idp/conf/global.xml
+
+Add following:
     <!-- oidc extension global bean definitions -->
     <import resource="global-oidc.xml" />
     
