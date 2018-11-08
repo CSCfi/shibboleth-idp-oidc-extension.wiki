@@ -43,6 +43,6 @@ You may also decide to just copy the beans.
 
 Modify following in idp.properties:
 
-    idp.additionalProperties=/conf/ldap.properties, /conf/saml-nameid.properties, /conf/services.properties,/conf/authn/duo.properties**, /conf/oidc-subject.properties, /conf/idp-oidc.properties**
+    idp.additionalProperties=/conf/ldap.properties, /conf/saml-nameid.properties, /conf/services.properties,/conf/authn/duo.properties, /conf/oidc-subject.properties, /conf/idp-oidc.properties
 
     
