@@ -46,7 +46,7 @@ Modify following in idp.properties:
     idp.additionalProperties=/conf/ldap.properties, /conf/saml-nameid.properties, /conf/services.properties,/conf/authn/duo.properties, /conf/oidc-subject.properties, /conf/idp-oidc.properties
 
 ## Generate and set default keys
-The default configuration expects to keys that we need to generate.
+The default configuration expects to have two keys that we need to generate.
 
 Generate keys to temporay files:    
 
