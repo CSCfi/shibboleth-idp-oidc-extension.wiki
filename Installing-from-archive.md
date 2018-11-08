@@ -14,4 +14,16 @@ Add following to global.xml:
     <import resource="global-oidc.xml" />
 
 You may also decide to just copy the beans.
+
+## Import credentials-oidc.xml to credentials.xml
+
+    nano /opt/shibboleth-idp/conf/credentials.xml
+
+Add following to credentials.xml:
+
+    <!-- oidc extension default credential definitions -->
+    <import resource="credentials-oidc.xml" />
+
+You may also decide to just copy the beans.
+
     
