@@ -6,7 +6,7 @@
 
 ## Import global-oidc.xml to global.xml
   
-   nano /opt/shibboleth-idp/conf/global.xml
+    nano /opt/shibboleth-idp/conf/global.xml
 
 Add following to global.xml:
     
