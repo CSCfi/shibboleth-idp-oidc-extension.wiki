@@ -47,4 +47,8 @@ Modify following in idp.properties:
 
 ## Generate and set default keys
 The default configuration expects to keys that we need to generate.
-### RSA key    
+
+Generate keys to temporay files:    
+
+    java -jar /opt/shibboleth-idp/bin/json-web-key-generator.jar -t RSA -s 2048  -i defaultRSA -p > tmpRSA
+    java -jar /opt/shibboleth-idp/bin/json-web-key-generator.jar -t EC -c P-256  -i defaultEC -p > tmpEC
