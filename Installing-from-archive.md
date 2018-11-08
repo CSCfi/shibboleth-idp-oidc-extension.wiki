@@ -26,4 +26,23 @@ Add following to credentials.xml:
 
 You may also decide to just copy the beans.
 
+## Import services-oidc.xml to services.xml
+
+    nano /opt/shibboleth-idp/conf/services.xml
+
+Add following to services.xml:
+
+    <!-- oidc extension services definitions -->
+    <import resource="services-oidc.xml" />
+
+You may also decide to just copy the beans.
+
+## Add oidc-subject.properties and idp-oidc.properties to be included confs in idp.properties
+
+    nano /opt/shibboleth-idp/conf/idp.properties
+
+Modify following in idp.properties:
+
+    idp.additionalProperties=/conf/ldap.properties, /conf/saml-nameid.properties, /conf/services.properties,/conf/authn/duo.properties**, /conf/oidc-subject.properties, /conf/idp-oidc.properties**
+
     
