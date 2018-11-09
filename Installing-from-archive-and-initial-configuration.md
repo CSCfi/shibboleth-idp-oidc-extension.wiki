@@ -179,4 +179,10 @@ Add a file metadaresolver by enabling the commented out example from oidc-metada
         </constructor-arg>
     </bean>
 
-Add finally the 
+Add finally the client registration data
+
+    nano /opt/shibboleth-idp/metadata/oidc-client.json
+
+    [
+    {"scope":"openid phone","redirect_uris":["https://demorp.example.com/redirect_uri"],"client_id":"demo_rp","client_secret":"secret","response_types":["code"],"grant_types":["authorization_code"]}
+    ]
