@@ -52,3 +52,7 @@ Generate keys to temporay files:
 
     java -jar /opt/shibboleth-idp/bin/json-web-key-generator.jar -t RSA -s 2048  -i defaultRSA -p > tmpRSA
     java -jar /opt/shibboleth-idp/bin/json-web-key-generator.jar -t EC -c P-256  -i defaultEC -p > tmpEC
+
+Set RSA privatekey key to from tmpRSA to.
+
+    nano /opt/shibboleth-idp/credentials/idp-signing-rs.jwk
