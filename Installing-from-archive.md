@@ -84,5 +84,34 @@ Set generated EC keypair, section named as "Full key", from tmpEC to idp-signing
 ### Restart
 Now you should be able to restart shibboleth idp without any errors. 
 
-### Publish keyset and openid configuration 
-Folder 
+### Issuer, keyset and openid configuration
+Set your issuer value to idp-oidc.properties
+
+    # Set the Open ID Connect Issuer value
+    idp.oidc.issuer = https://your.issuer.example.com
+
+The value must be URL using the https scheme that contains scheme, host, and optionally, port number and path components and no query or fragment components. And it must resolve to the deployment in question. 
+ 
+Common way for rp to locate information of openid connect provider is by using issuer discovery defined in specification https://openid.net/specs/openid-connect-discovery-1_0.html. Template for the file is located in
+
+    /opt/shibboleth-idp/static/.well-known/openid-configuration
+
+You should update it to match your configuration . At minimum this means replacing {{ service_name }} with host part your issuer. For rp to locate the file you must configure your container to publish it in location:
+
+    https://your.issuer.example.com/.well-known/openid-configuration   
+
+The openid configuration template references a key set file "jwks_uri":"https://{{ service_name }}/oidc/keyset.jwk". In the defined location you need to publish the public parts of your ec and rsa keys. Copy the public parts from files tmpEC and tmpRSA to following structure.
+
+    {
+      "keys": [
+      {
+        "kty": "RSA",
+        ...
+      },
+      {
+        "kty": "EC",
+        ...
+      }
+      ]
+    }
+
