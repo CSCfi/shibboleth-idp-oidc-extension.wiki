@@ -1,13 +1,13 @@
 This topic handles the case of installing the shibboleth oidc extension from archive for the first time on top of existing shibboleth idp installation.
 
-## Install the archive
+### Install the archive
 
     cd /opt/shibboleth-idp
     tar -xf path/to/idp-oidc-extension-distribution-0.8.0-bin.tar.gz --strip-components=1
     bin/build.sh
 
 
-## Include oidc extension configurations
+### Include oidc extension configurations
 The instruction show which files you need to import to the existing shibboleth idp configuration files but you may also decide to just copy the beans.
  
 #### Import global-oidc.xml to global.xml
