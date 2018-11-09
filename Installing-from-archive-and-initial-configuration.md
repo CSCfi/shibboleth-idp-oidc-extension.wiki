@@ -41,7 +41,7 @@ Add following to services.xml:
 
     nano /opt/shibboleth-idp/conf/idp.properties
 
-Modify following in idp.properties:
+Modify idp.additionalProperties to include oidc-subject.properties and idp-oidc.properties:
 
     idp.additionalProperties=/conf/ldap.properties, /conf/saml-nameid.properties, /conf/services.properties,/conf/authn/duo.properties, /conf/oidc-subject.properties, /conf/idp-oidc.properties
 
