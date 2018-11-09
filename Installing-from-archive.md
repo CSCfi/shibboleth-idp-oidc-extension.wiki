@@ -50,8 +50,8 @@ The default configuration expects to have two keys that we need to generate.
 
 Generate keys to temporay files:    
 
-    java -jar /opt/shibboleth-idp/bin/json-web-key-generator.jar -t RSA -s 2048  -i defaultRSA -p > tmpRSA
-    java -jar /opt/shibboleth-idp/bin/json-web-key-generator.jar -t EC -c P-256  -i defaultEC -p > tmpEC
+    java -jar /opt/shibboleth-idp/bin/json-web-key-generator.jar -t RSA -s 2048 -u sig -i defaultRSA -p > tmpRSA
+    java -jar /opt/shibboleth-idp/bin/json-web-key-generator.jar -t EC -c P-256 -u sig -i defaultEC -p > tmpEC
 
 Set generated RSA keypair from tmpRSA to idp-signing-rs.jwk. 
 
