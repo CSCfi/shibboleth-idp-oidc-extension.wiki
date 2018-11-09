@@ -100,7 +100,7 @@ You should update it to match your configuration . At minimum this means replaci
 
     https://your.issuer.example.com/.well-known/openid-configuration   
 
-The openid configuration template references a key set file "jwks_uri":"https://{{ service_name }}/oidc/keyset.jwk". In the defined location you need to publish the public parts of your ec and rsa keys. Copy the public parts from files tmpEC and tmpRSA to following structure.
+The openid configuration template references a key set file "jwks_uri":"https://{{ service_name }}/oidc/keyset.jwk". In the defined location you need to publish the public parts of your ec and rsa keys. Copy the public parts from files tmpEC and tmpRSA to following structure. The temporary files may now be deleted.
 
     {
       "keys": [
@@ -115,3 +115,4 @@ The openid configuration template references a key set file "jwks_uri":"https://
       ]
     }
 
+Now, if both openid configuration and keyset are published you are ready to onboard your first relying party.
