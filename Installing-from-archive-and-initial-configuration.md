@@ -120,3 +120,28 @@ If you followed the openid configuration template the keyset should be available
     https://your.issuer.example.com/oidc/keyset.jwk
 
 Now, if you have both openid configuration and keyset published you are ready to onboard your first relying party.
+
+
+### Add first relying party
+
+#### Profile Configurations
+We need to enable 
+
+    <bean id="shibboleth.DefaultRelyingParty" p:responderIdLookupStrategy-ref="profileResponderIdLookupFunction"   parent="RelyingParty">
+        <property name="profileConfigurations">
+            <list>
+                <bean parent="Shibboleth.SSO" p:postAuthenticationFlows="attribute-release" />
+                <ref bean="SAML1.AttributeQuery" />
+                <ref bean="SAML1.ArtifactResolution" />
+                <bean parent="SAML2.SSO" p:postAuthenticationFlows="attribute-release" />
+                <ref bean="SAML2.ECP" />
+                <ref bean="SAML2.Logout" />
+                <ref bean="SAML2.AttributeQuery" />
+                <ref bean="SAML2.ArtifactResolution" />
+                <ref bean="Liberty.SSOS" />
+                <bean parent="OIDC.SSO" p:postAuthenticationFlows="attribute-release" />
+                <bean parent="OIDC.UserInfo"/>
+                <bean parent="OAUTH2.Revocation"/>
+            </list>
+        </property>
+    </bean>
