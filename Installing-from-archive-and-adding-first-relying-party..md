@@ -241,7 +241,7 @@ Add finally the client registration data
       {"scope":"openid phone","redirect_uris":["https://demorp.example.com/redirect_uri"],"client_id":"demo_rp","client_secret":"secret","response_types":["code"],"grant_types":["authorization_code"]}
     ]
 
-You will have to of course set the data to match the client you are using. This wiki should help you in details.
+You will have to of course set the data to match the client you are using. This is example of registrating a client with single redirect uri to perform code flow and having possibility to request for scope 'phone'.
 
 ### Restart
 You should now be able to authenticate with the client. Happy configuring!
