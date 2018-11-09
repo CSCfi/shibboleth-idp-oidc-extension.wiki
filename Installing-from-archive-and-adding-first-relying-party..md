@@ -243,6 +243,6 @@ Add finally the client registration data
 
 You will have to of course set the data to match the client you are using. This wiki should help you in details.
 
-#### Restart
+### Restart
 You should now be able to authenticate with the client. Happy configuring!
 
