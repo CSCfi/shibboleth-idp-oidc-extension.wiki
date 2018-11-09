@@ -157,40 +157,8 @@ We need to enable profile configurations for authorization and token endpoints (
         </property>
     </bean>
 
-#### Add RP as trusted client
-Add a file metadaresolver by enabling the commented out example from oidc-metadata-providers.xml
-
-    nano /opt/shibboleth-idp/conf/oidc-metadata-providers.xml
-
-    <util:list id="shibboleth.oidc.ClientInformationResolvers"
-        value-type="org.geant.idpextension.oidc.metadata.resolver.ClientInformationResolver">
-    	<ref bean="ExampleFileResolver" />
-   	<ref bean="ExampleStorageClientInformationResolver" />
-    </util:list>
-
-    <bean id="ExampleFileResolver"
-        class="org.geant.idpextension.oidc.metadata.impl.FilesystemClientInformationResolver"
-        p:id="ExampleFileResolver1"
-        p:remoteJwkSetCache-ref="shibboleth.oidc.RemoteJwkSetCache">
-        <constructor-arg>
-            <bean class="java.io.File" id="ExampleFile">
-                <constructor-arg type="String" value="/opt/shibboleth-idp/metadata/oidc-client.json" />
-            </bean>
-        </constructor-arg>
-    </bean>
-
-Add finally the client registration data
-
-    nano /opt/shibboleth-idp/metadata/oidc-client.json
-
-    [
-      {"scope":"openid phone","redirect_uris":["https://demorp.example.com/redirect_uri"],"client_id":"demo_rp","client_secret":"secret","response_types":["code"],"grant_types":["authorization_code"]}
-    ]
-
-You will have to of course set the data to match the client you are using. This wiki should help you in details.
-
-#### Configure filters and resolvers for the client, sub claim.
-There are two example files on how to resolver and filter attributes, attribute.resolver-oidc.xml and attribute-filter-oidc.xml. At minimum you should apply sub claim attribute resolving and resolve it to clients.
+#### Prepare filters and resolvers to release sub claim.
+There are two example files on how to resolver and filter attributes, attribute.resolver-oidc.xml and attribute-filter-oidc.xml. At minimum you need to apply sub claim attribute resolving and resolve it to clients.
 
 Add subject resolution and data connector for it. Notice the new namespace definition you will have to include.
 
@@ -226,4 +194,55 @@ Add subject resolution and data connector for it. Notice the new namespace defin
             algorithm="%{idp.oidc.subject.algorithm:SHA}"
             encoding="%{idp.oidc.subject.encoding:BASE32}">
             <Dependency ref="%{idp.oidc.subject.sourceAttribute}"/>
-    </DataConnector>    
+    </DataConnector>   
+
+Add now a filtering rule that releases the claim to all openid connect relying parties. Notice the new namespace definition you will have to include.
+
+    nano /opt/shibboleth-idp/conf/attribute-filter.xml 
+
+    <AttributeFilterPolicyGroup id="ShibbolethFilterPolicy" xmlns="urn:mace:shibboleth:2.0:afp"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:oidcext="org.geant.idpextension.oidc.attribute.filter"
+    xsi:schemaLocation="urn:mace:shibboleth:2.0:afp http://shibboleth.net/schema/idp/shibboleth-afp.xsd org.geant.idpextension.oidc.attribute.filter classpath:/schema/idp-oidc-extension-afp.xsd">
+
+
+    <AttributeFilterPolicy id="OPENID_SCOPE">
+        <PolicyRequirementRule xsi:type="oidcext:OIDCScope" value="openid" />
+        <AttributeRule attributeID="subject">
+            <PermitValueRule xsi:type="ANY" />
+        </AttributeRule>
+    </AttributeFilterPolicy> 
+#### Add RP as trusted client
+Add a file metadaresolver by enabling the commented out example from oidc-metadata-providers.xml
+
+    nano /opt/shibboleth-idp/conf/oidc-metadata-providers.xml
+
+    <util:list id="shibboleth.oidc.ClientInformationResolvers"
+        value-type="org.geant.idpextension.oidc.metadata.resolver.ClientInformationResolver">
+    	<ref bean="ExampleFileResolver" />
+   	<ref bean="ExampleStorageClientInformationResolver" />
+    </util:list>
+
+    <bean id="ExampleFileResolver"
+        class="org.geant.idpextension.oidc.metadata.impl.FilesystemClientInformationResolver"
+        p:id="ExampleFileResolver1"
+        p:remoteJwkSetCache-ref="shibboleth.oidc.RemoteJwkSetCache">
+        <constructor-arg>
+            <bean class="java.io.File" id="ExampleFile">
+                <constructor-arg type="String" value="/opt/shibboleth-idp/metadata/oidc-client.json" />
+            </bean>
+        </constructor-arg>
+    </bean>
+
+Add finally the client registration data
+
+    nano /opt/shibboleth-idp/metadata/oidc-client.json
+
+    [
+      {"scope":"openid phone","redirect_uris":["https://demorp.example.com/redirect_uri"],"client_id":"demo_rp","client_secret":"secret","response_types":["code"],"grant_types":["authorization_code"]}
+    ]
+
+You will have to of course set the data to match the client you are using. This wiki should help you in details.
+
+#### Restart
+You should now be able to authenticate with the client. Happy configuring!
+
