@@ -184,5 +184,46 @@ Add finally the client registration data
     nano /opt/shibboleth-idp/metadata/oidc-client.json
 
     [
-    {"scope":"openid phone","redirect_uris":["https://demorp.example.com/redirect_uri"],"client_id":"demo_rp","client_secret":"secret","response_types":["code"],"grant_types":["authorization_code"]}
+      {"scope":"openid phone","redirect_uris":["https://demorp.example.com/redirect_uri"],"client_id":"demo_rp","client_secret":"secret","response_types":["code"],"grant_types":["authorization_code"]}
     ]
+
+You will have to of course set the data to match the client you are using. This wiki should help you in details.
+
+#### Configure filters and resolvers for the client, sub claim.
+There are two example files on how to resolver and filter attributes, attribute.resolver-oidc.xml and attribute-filter-oidc.xml. At minimum you should apply sub claim attribute resolving and resolve it to clients.
+
+Add subject resolution and data connector for it. Notice the new namespace definition you will have to include.
+
+    nano /opt/shibboleth-idp/conf/attribute-resolver.xml
+
+    <AttributeResolver xmlns="urn:mace:shibboleth:2.0:resolver" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:oidcext="org.geant.idpextension.oidc.attribute.encoder"
+    xsi:schemaLocation="urn:mace:shibboleth:2.0:resolver http://shibboleth.net/schema/idp/shibboleth-attribute-resolver.xsd org.geant.idpextension.oidc.attribute.encoder classpath:/schema/idp-oidc-extension-attribute-encoder.xsd">
+    <!-- ========================================== -->
+    <!-- Attribute Definitions -->
+    <!-- ========================================== -->
+
+
+    <!-- Subject Identifier is a attribute that must always be resolved.
+    There has to be exactly one resolved and filtered attribute that would be encoded as 'sub'.
+    This example attribute (the data connector actually ) will generate public or pairwise 'sub' depending on client registration data.  -->
+
+    <AttributeDefinition id="subject" xsi:type="Simple" activationConditionRef="SubjectRequired">
+        <InputDataConnector ref="computedSubjectId" attributeNames="subjectId"/>
+        <AttributeEncoder xsi:type="oidcext:OIDCString" name="sub" />
+    </AttributeDefinition>
+
+    <!-- ========================================== -->
+    <!-- Data Connectors -->
+    <!-- ========================================== -->
+
+    <!-- Data Connector for generating 'sub' claim.
+         The connector may be used to generate both public and pairwise subject values -->
+    <DataConnector id="computedSubjectId" xsi:type="ComputedId"
+            generatedAttributeID="subjectId"
+            sourceAttributeID="%{idp.oidc.subject.sourceAttribute}"
+            salt="%{idp.oidc.subject.salt}"
+            algorithm="%{idp.oidc.subject.algorithm:SHA}"
+            encoding="%{idp.oidc.subject.encoding:BASE32}">
+            <Dependency ref="%{idp.oidc.subject.sourceAttribute}"/>
+    </DataConnector>    
