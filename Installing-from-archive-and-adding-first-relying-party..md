@@ -57,7 +57,7 @@ Modify idp.additionalProperties to include oidc-subject.properties and idp-oidc.
 ### Generate and set default keys
 The default configuration expects to have two keys that we need to generate.
 
-Generate keys to temporay files:    
+Generate keys to temporary files:    
 
     java -jar /opt/shibboleth-idp/bin/json-web-key-generator.jar -t RSA -s 2048 -u sig -i defaultRSA -p > tmpRSA
     java -jar /opt/shibboleth-idp/bin/json-web-key-generator.jar -t EC -c P-256 -u sig -i defaultEC -p > tmpEC
