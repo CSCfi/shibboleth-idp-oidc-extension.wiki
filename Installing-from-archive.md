@@ -53,7 +53,7 @@ Generate keys to temporay files:
     java -jar /opt/shibboleth-idp/bin/json-web-key-generator.jar -t RSA -s 2048 -u sig -i defaultRSA -p > tmpRSA
     java -jar /opt/shibboleth-idp/bin/json-web-key-generator.jar -t EC -c P-256 -u sig -i defaultEC -p > tmpEC
 
-Set generated RSA keypair from tmpRSA to idp-signing-rs.jwk. 
+Set generated RSA keypair, section named as "Full key", from tmpRSA to idp-signing-rs.jwk. 
 
     nano /opt/shibboleth-idp/credentials/idp-signing-rs.jwk
 
@@ -66,18 +66,18 @@ Set generated RSA keypair from tmpRSA to idp-signing-rs.jwk.
     "n": "pNf03ghVzMAw5sW.. ...RcslgXPqb6VOTJBVw"
     }
 
-Set generated EC keypair from tmpEC to idp-signing-es.jwk. 
+Set generated EC keypair, section named as "Full key", from tmpEC to idp-signing-es.jwk. 
 
     nano /opt/shibboleth-idp/credentials/idp-signing-es.jwk
 
     {
     "kty": "EC",
-    "d": "CO-ctmQcB-hS042i2omOIPpaaAaKkBAU6s_v4W09oA0",
+    "d": "CO-.. ..oA0",
     "crv": "P-256",
     "use": "sig",
     "kid": "testkeyES",
-    "x": "2uzfE1oK0cf1_c11SFc9vFdGLnJoH3e0AKTrGPAmUis",
-    "y": "14410NGKqwLM58b26ZcvGOruFixpHt_SJTw8I5wwgLQ",
+    "x": "2uzfE.. ..KTrGPAmUis",
+    "y": "1441... ...t_SJTw8I5wwgLQ",
     "alg": "ES256"
     }
 
