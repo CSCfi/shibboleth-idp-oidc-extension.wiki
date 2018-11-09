@@ -101,11 +101,11 @@ Set your issuer value to idp-oidc.properties
 
 The value must be URL using the https scheme that contains scheme, host, and optionally, port number and path components and no query or fragment components. And it must resolve to the deployment in question. 
  
-Common way for rp to locate information of openid connect provider is by using issuer discovery defined in specification https://openid.net/specs/openid-connect-discovery-1_0.html. Template for the file is located in
+Common way for relying parties to initialize themselves for the provider is to read openid-configuration as defined in https://openid.net/specs/openid-connect-discovery-1_0.html. Template for the file is located in
 
     /opt/shibboleth-idp/static/.well-known/openid-configuration
 
-You should update it to match your configuration . At minimum this means replacing {{ service_name }} with host part your issuer. For rp to locate the file you must configure your container to publish it in location:
+You should update it to match your configuration. At minimum this means replacing {{ service_name }} with host part your issuer. For relying party to locate the file you must configure your container to publish it in location:
 
     https://your.issuer.example.com/.well-known/openid-configuration   
 
