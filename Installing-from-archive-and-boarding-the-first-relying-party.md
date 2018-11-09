@@ -115,4 +115,8 @@ The openid configuration template references a key set file "jwks_uri":"https://
       ]
     }
 
+If you followed the openid configuration template the keyset should be available at
+
+    https://your.issuer.example.com/oidc/keyset.jwk
+
 Now, if you have both openid configuration and keyset published you are ready to onboard your first relying party.
