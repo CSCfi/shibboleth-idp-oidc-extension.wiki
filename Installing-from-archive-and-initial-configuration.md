@@ -37,6 +37,15 @@ Add following to services.xml:
     <!-- oidc extension services definitions -->
     <import resource="services-oidc.xml" />
 
+#### Import oidc-relying-party.xml to relying-party.xml
+
+    nano /opt/shibboleth-idp/conf/relying-party.xml
+
+Add following to relying-party.xml:
+
+    <!-- oidc extension relying party definitions -->
+    <import resource="oidc-relying-party.xml" />
+
 #### Add oidc-subject.properties and idp-oidc.properties to be included confs in idp.properties
 
     nano /opt/shibboleth-idp/conf/idp.properties
