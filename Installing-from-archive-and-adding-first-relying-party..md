@@ -158,7 +158,7 @@ We need to enable profile configurations for authorization and token endpoints (
     </bean>
 
 #### Prepare filters and resolvers to release sub claim.
-There are two example files on how to resolver and filter attributes, attribute.resolver-oidc.xml and attribute-filter-oidc.xml. At minimum you need to apply sub claim attribute resolving and resolve it to clients.
+There are two example files on how to resolver and filter attributes, attribute.resolver-oidc.xml and attribute-filter-oidc.xml. At minimum you need to apply sub claim attribute resolving and resolve it for the clients.
 
 Add subject resolution and data connector for it. Notice the new namespace definition you will have to include.
 
