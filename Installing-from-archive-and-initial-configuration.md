@@ -8,7 +8,7 @@ This topic handles the case of installing the shibboleth oidc extension from arc
 
 
 ## Include oidc extension configurations
-The instruction show which files you need to import to the existing shibboleth idp configurations files but you may also decide to just copy the beans.
+The instruction show which files you need to import to the existing shibboleth idp configuration files but you may also decide to just copy the beans.
  
 ### Import global-oidc.xml to global.xml
   
