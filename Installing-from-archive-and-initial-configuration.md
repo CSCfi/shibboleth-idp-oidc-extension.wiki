@@ -1,3 +1,5 @@
+This topic handles the case of installing the shibboleth oidc extension from archive for fist time on top of existing shibboleth idp installation.
+
 ## Install the archive
 
     cd /opt/shibboleth-idp
