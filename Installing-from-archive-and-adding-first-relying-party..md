@@ -134,7 +134,7 @@ Now, if you have both openid configuration and keyset published you are ready to
 ### Add first relying party
 
 #### Profile Configurations
-We need to enable profile configurations for authorization and token endpoints (OIDC.SSO), userinfo endpoint (OIDC.UserInfo) and token revocation (OAUTH2.Revocation). There are also profile configurations for dynamic registration and for generating the openid configuration but we leave them now out.
+We need to enable profile configurations for authorization and token endpoints (OIDC.SSO), userinfo endpoint (OIDC.UserInfo) and token revocation (OAUTH2.Revocation). There are also profile configurations but we leave them out for now.
 
     nano /opt/shibboleth-idp/conf/relying-party.xml  
 
