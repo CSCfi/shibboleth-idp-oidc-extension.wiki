@@ -218,8 +218,8 @@ Add a file metadaresolver by enabling the commented out example from oidc-metada
 
     <util:list id="shibboleth.oidc.ClientInformationResolvers"
         value-type="org.geant.idpextension.oidc.metadata.resolver.ClientInformationResolver">
-    	<ref bean="ExampleFileResolver" />
-   	<ref bean="ExampleStorageClientInformationResolver" />
+        <ref bean="ExampleFileResolver" />
+        <ref bean="ExampleStorageClientInformationResolver" />
     </util:list>
 
     <bean id="ExampleFileResolver"
