@@ -115,4 +115,4 @@ The openid configuration template references a key set file "jwks_uri":"https://
       ]
     }
 
-Now, if both openid configuration and keyset are published you are ready to onboard your first relying party.
+Now, if you have both openid configuration and keyset published you are ready to onboard your first relying party.
