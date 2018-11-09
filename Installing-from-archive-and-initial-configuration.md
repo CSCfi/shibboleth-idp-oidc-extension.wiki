@@ -45,7 +45,7 @@ Modify idp.additionalProperties to include oidc-subject.properties and idp-oidc.
 
     idp.additionalProperties=/conf/ldap.properties, /conf/saml-nameid.properties, /conf/services.properties,/conf/authn/duo.properties, /conf/oidc-subject.properties, /conf/idp-oidc.properties
 
-#### Generate and set default keys
+### Generate and set default keys
 The default configuration expects to have two keys that we need to generate.
 
 Generate keys to temporay files:    
@@ -81,7 +81,7 @@ Set generated EC keypair, section named as "Full key", from tmpEC to idp-signing
     "alg": "ES256"
     }
 
-#### Restart
+### Restart
 Now you should be able to restart shibboleth idp without any errors. 
 
 ### Issuer, keyset and openid configuration
