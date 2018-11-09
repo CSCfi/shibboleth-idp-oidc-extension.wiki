@@ -6,6 +6,10 @@ This topic handles the case of installing the shibboleth oidc extension from arc
     tar -xf path/to/idp-oidc-extension-distribution-0.8.0-bin.tar.gz --strip-components=1
     bin/build.sh
 
+
+## Include oidc extension configurations
+The instruction show which files you need to import to the existing shibboleth idp configurations files but you may also decide to just copy the beans.
+ 
 ### Import global-oidc.xml to global.xml
   
     nano /opt/shibboleth-idp/conf/global.xml
@@ -14,8 +18,6 @@ Add following to global.xml:
     
     <!-- oidc extension global bean definitions -->
     <import resource="global-oidc.xml" />
-
-You may also decide to just copy the beans.
 
 ### Import credentials-oidc.xml to credentials.xml
 
@@ -26,8 +28,6 @@ Add following to credentials.xml:
     <!-- oidc extension default credential definitions -->
     <import resource="credentials-oidc.xml" />
 
-You may also decide to just copy the beans.
-
 ### Import services-oidc.xml to services.xml
 
     nano /opt/shibboleth-idp/conf/services.xml
@@ -36,8 +36,6 @@ Add following to services.xml:
 
     <!-- oidc extension services definitions -->
     <import resource="services-oidc.xml" />
-
-You may also decide to just copy the beans.
 
 ### Add oidc-subject.properties and idp-oidc.properties to be included confs in idp.properties
 
