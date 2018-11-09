@@ -147,3 +147,27 @@ We need to enable profile configurations for authorization and token endpoints (
             </list>
         </property>
     </bean>
+
+#### Add RP as trusted client
+Add a file metadaresolver by enabling the commented out example from oidc-metadata-providers.xml
+
+    nano /opt/shibboleth-idp/conf/oidc-metadata-providers.xml
+
+    <util:list id="shibboleth.oidc.ClientInformationResolvers"
+        value-type="org.geant.idpextension.oidc.metadata.resolver.ClientInformationResolver">
+    	<ref bean="ExampleFileResolver" />
+   	<ref bean="ExampleStorageClientInformationResolver" />
+    </util:list>
+
+    <bean id="ExampleFileResolver"
+        class="org.geant.idpextension.oidc.metadata.impl.FilesystemClientInformationResolver"
+        p:id="ExampleFileResolver1"
+        p:remoteJwkSetCache-ref="shibboleth.oidc.RemoteJwkSetCache">
+        <constructor-arg>
+            <bean class="java.io.File" id="ExampleFile">
+                <constructor-arg type="String" value="/opt/shibboleth-idp/metadata/oidc-client.json" />
+            </bean>
+        </constructor-arg>
+    </bean>
+
+Add finally the 
