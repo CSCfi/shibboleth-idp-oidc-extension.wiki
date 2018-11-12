@@ -1,5 +1,7 @@
 In this topic we install oidc extension archive on top of existing shibboleth idp installation. We will also make the necessary initial configurations for you to board your first relying party.
 
+You may always use the project Vagrant installation as your reference. The Vagrant installation follows mostly the steps we perform here. If you run into trouble, compare your installation to what the Vagrant has.
+
 ### Install the archive
 Archive contains the necessary binaries, flows and configurations. By first extracting the archive and then rebuilding the shibboleth idp package necessary jars will be included to shibboleth idp. Please note that you do need to change the default ownership of the extracted files to match your existing shibboleth idp installation.
 
@@ -113,7 +115,7 @@ You should update it to match your configuration. At minimum this means replacin
 
     https://your.issuer.example.com/.well-known/openid-configuration   
 
-The openid configuration template references a key set file "jwks_uri":"https://{{ service_name }}/oidc/keyset.jwk". In the defined location you need to publish the public parts of your ec and rsa keys. Copy the public parts from files tmpEC and tmpRSA to following structure. The temporary files may now be deleted.
+The openid configuration template references a key set file "jwks_uri":"https://{{ service_name }}/oidc/keyset.jwk". In the defined location you need to publish the public parts of your EC and RSA keys. Copy the public parts from files tmpEC and tmpRSA to following structure. The temporary files may now be deleted.
 
     {
       "keys": [
