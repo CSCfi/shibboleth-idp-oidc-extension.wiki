@@ -1,4 +1,4 @@
-In this topic we install oidc extension archive on top of existing shibboleth idp installation. After Installation we will also make the necessary initial configurations for you to board your first relying party.
+In this topic we install oidc extension archive on top of existing shibboleth idp installation. We will also make the necessary initial configurations for you to board your first relying party.
 
 ### Install the archive
 Archive contains the necessary binaries, flows and configurations. By first extracting the archive and then rebuilding the shibboleth idp package necessary jars will be included to shibboleth idp. Please note that you do need to change the default ownership of the extracted files to match your existing shibboleth idp installation.
