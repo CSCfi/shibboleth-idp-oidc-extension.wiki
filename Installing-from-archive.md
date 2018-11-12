@@ -1,14 +1,14 @@
-In this topic we install oidc extension archive on top of existing shibboleth idp installation.
+In this topic we install oidc extension archive on top of existing shibboleth idp installation. After Installation we will also make the necessary initial configurations for you to board your first relying party.
 
 ### Install the archive
+Archive contains the necessary binaries, flows and configurations. By first extracting the archive and then rebuilding the shibboleth idp package necessary jars will be included to shibboleth idp. Please note that you do need to change the default ownership of the extracted files to match your existing shibboleth idp installation.
 
     cd /opt/shibboleth-idp
     tar -xf path/to/idp-oidc-extension-distribution-0.8.0-bin.tar.gz --strip-components=1
     bin/build.sh
 
-
-### Include oidc extension configurations
-The instruction show which files you need to import to the existing shibboleth idp configuration files but you may also decide to just copy the beans.
+### Import oidc extension configuration files
+The extension configuration files need to be imported to your shibboleth idp. The instruction show which files you need to import or you may also take alternative approach of just copying the beans.
  
 #### Import global-oidc.xml to global.xml
   
@@ -46,7 +46,7 @@ Add following to relying-party.xml:
     <!-- oidc extension relying party definitions -->
     <import resource="oidc-relying-party.xml" />
 
-#### Add oidc-subject.properties and idp-oidc.properties to be included confs in idp.properties
+#### Add oidc-subject.properties and idp-oidc.properties as additional properties in idp.properties
 
     nano /opt/shibboleth-idp/conf/idp.properties
 
