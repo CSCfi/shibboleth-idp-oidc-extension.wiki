@@ -1,4 +1,4 @@
-In this topic we install oidc extension archive on top of existing shibboleth 3.4 idp installation. We will also make the necessary initial configurations for you to board your first relying party.
+In this topic we install oidc extension archive on top of existing shibboleth idp 3.4 installation. We will also make the necessary initial configurations for you to board your first relying party.
 
 You may always use the project Vagrant installation as your reference. The Vagrant installation follows mostly the steps we perform here. If you run into trouble, compare your installation to what the Vagrant has.
 
