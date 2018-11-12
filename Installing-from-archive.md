@@ -8,7 +8,7 @@ Archive contains the necessary binaries, flows and configurations. By first extr
     bin/build.sh
 
 ### Import oidc extension configuration files
-The extension configuration files need to be imported to your shibboleth idp. The instruction show which files you need to import or you may also take alternative approach of just copying the beans.
+The extension configuration files need to be imported to your shibboleth idp. The instructions show which files you need to import or you may also take alternative approach of just copying the beans.
  
 #### Import global-oidc.xml to global.xml
   
