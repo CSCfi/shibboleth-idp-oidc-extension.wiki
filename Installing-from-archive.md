@@ -97,7 +97,7 @@ The key should look like:
     }
 
 ### Restart
-Now you should be able to restart shibboleth idp without any errors. If there are errors, please revisit earlier phases installation and fix them.
+Now you should be able to restart shibboleth idp without any errors. If there are errors, please revisit earlier phases of installation.
 
 ### Issuer, keyset and openid configuration
 Now we have still few tasks to do. We need to set the openid connect issuer value and publish both the openid configuration and the keyset. 
