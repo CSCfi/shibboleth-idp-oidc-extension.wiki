@@ -100,6 +100,8 @@ The key should look like:
 Now you should be able to restart shibboleth idp without any errors. If there are errors, please revisit earlier phases installation and fix them.
 
 ### Issuer, keyset and openid configuration
+Now we have still few tasks to do. We need to set the openid connect issuer value and publish both the openid configuration and the keyset. 
+
 Set your issuer value to idp-oidc.properties
 
     # Set the Open ID Connect Issuer value
@@ -217,6 +219,7 @@ Add now a filtering rule that releases the claim to all openid connect relying p
             <PermitValueRule xsi:type="ANY" />
         </AttributeRule>
     </AttributeFilterPolicy> 
+
 #### Add RP as trusted client
 Add a file metadaresolver by enabling the commented out example from oidc-metadata-providers.xml
 
@@ -244,10 +247,10 @@ Add finally the client registration data
     nano /opt/shibboleth-idp/metadata/oidc-client.json
 
     [
-      {"scope":"openid phone","redirect_uris":["https://demorp.example.com/redirect_uri"],"client_id":"demo_rp","client_secret":"secret","response_types":["code"],"grant_types":["authorization_code"]}
+      {"scope":"openid phone","redirect_uris":["https://demorp.example.com/redirect_uri"],"client_id":"demo_rp","client_secret":"topsecret","response_types":["code"],"grant_types":["authorization_code"]}
     ]
 
-You will have to of course set the data to match the client you are using. This is example of registrating a client with single redirect uri to perform code flow and having possibility to request for scope 'phone'.
+You will have to of course set the data to match the client you are using. Wiki should be of some help with this. The example data belongs to a client with single redirect uri to perform code flow and having possibility to request for scope 'phone'.
 
 ### Restart
 You should now be able to authenticate with the client. Happy configuring!
