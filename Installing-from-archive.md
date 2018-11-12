@@ -1,4 +1,4 @@
-This topic handles the case of installing the shibboleth oidc extension from archive for the first time on top of existing shibboleth idp installation.
+In this topic we install oidc extension archive on top of existing shibboleth idp installation.
 
 ### Install the archive
 
