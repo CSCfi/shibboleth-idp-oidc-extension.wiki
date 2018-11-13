@@ -249,7 +249,7 @@ Add finally the client registration data
     [
       {
         "scope":"openid phone",
-        "redirect_uris" ["https://demorp.example.com/redirect_uri"],
+        "redirect_uris":["https://demorp.example.com/redirect_uri"],
         "client_id":"demo_rp",
         "client_secret":"topsecret",
         "response_types":["code"],
