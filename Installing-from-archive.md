@@ -1,9 +1,9 @@
 In this topic we install oidc extension archive on top of existing shibboleth idp 3.4 installation. We will also make the necessary initial configurations for you to board your first relying party.
 
-You may always use the project Vagrant installation as your reference. The Vagrant installation follows mostly the steps we perform here. If you run into trouble, compare your installation to what the Vagrant has.
+You may always use the project Vagrant + Ansible installation as your reference. The Ansible playbook follows mostly the steps we perform here. If you run into trouble, compare your installation to what the playbook does.
 
 ### Install the archive
-Archive contains the necessary binaries, flows and configurations. By first extracting the archive and then rebuilding the shibboleth idp package necessary jars will be included to shibboleth idp. Please note that you do need to change the default ownership of the extracted files to match your existing shibboleth idp installation.
+Archive contains the necessary binaries, flows, views and configurations. By first extracting the archive and then rebuilding the shibboleth idp package necessary jars will be included to shibboleth idp. Please note that you do need to change the default ownership of the extracted files to match your existing shibboleth idp installation.
 
     cd /opt/shibboleth-idp
     tar -xf path/to/idp-oidc-extension-distribution-0.8.0-bin.tar.gz --strip-components=1
