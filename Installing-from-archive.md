@@ -14,7 +14,7 @@ The extension configuration files need to be imported to your shibboleth idp. Th
  
 #### Import global-oidc.xml to global.xml
   
-    nano /opt/shibboleth-idp/conf/global.xml
+    edit /opt/shibboleth-idp/conf/global.xml
 
 Add following to global.xml:
     
@@ -23,7 +23,7 @@ Add following to global.xml:
 
 #### Import credentials-oidc.xml to credentials.xml
 
-    nano /opt/shibboleth-idp/conf/credentials.xml
+    edit /opt/shibboleth-idp/conf/credentials.xml
 
 Add following to credentials.xml:
 
@@ -32,7 +32,7 @@ Add following to credentials.xml:
 
 #### Import services-oidc.xml to services.xml
 
-    nano /opt/shibboleth-idp/conf/services.xml
+    edit /opt/shibboleth-idp/conf/services.xml
 
 Add following to services.xml:
 
@@ -41,7 +41,7 @@ Add following to services.xml:
 
 #### Import oidc-relying-party.xml to relying-party.xml
 
-    nano /opt/shibboleth-idp/conf/relying-party.xml
+    edit /opt/shibboleth-idp/conf/relying-party.xml
 
 Add following to relying-party.xml:
 
@@ -50,7 +50,7 @@ Add following to relying-party.xml:
 
 #### Add oidc-subject.properties and idp-oidc.properties as additional properties in idp.properties
 
-    nano /opt/shibboleth-idp/conf/idp.properties
+    edit /opt/shibboleth-idp/conf/idp.properties
 
 Modify idp.additionalProperties to include oidc-subject.properties and idp-oidc.properties:
 
@@ -66,7 +66,7 @@ Generate keys and store them to temporary files tmpRSA and tmpEC:
 
 Set generated RSA keypair, section named as "Full key" in tmpRSA, to idp-signing-rs.jwk. 
 
-    nano /opt/shibboleth-idp/credentials/idp-signing-rs.jwk
+    edit /opt/shibboleth-idp/credentials/idp-signing-rs.jwk
 
 The key should look like:
 
@@ -81,7 +81,7 @@ The key should look like:
 
 Set generated EC keypair, section named as "Full key" in tmpEC, to idp-signing-es.jwk. 
 
-    nano /opt/shibboleth-idp/credentials/idp-signing-es.jwk
+    edit /opt/shibboleth-idp/credentials/idp-signing-es.jwk
 
 The key should look like:
 
@@ -142,9 +142,9 @@ Now, if you have both openid configuration and keyset published you are ready to
 ### Add first relying party
 
 #### Profile Configurations
-We need to enable profile configurations for authorization and token endpoints (OIDC.SSO), userinfo endpoint (OIDC.UserInfo) and token revocation (OAUTH2.Revocation). There are also profile configurations but we leave them out for now.
+We need to enable profile configurations for authorization and token endpoints (OIDC.SSO), userinfo endpoint (OIDC.UserInfo) and token revocation (OAUTH2.Revocation).
 
-    nano /opt/shibboleth-idp/conf/relying-party.xml  
+    edit /opt/shibboleth-idp/conf/relying-party.xml  
 
     <bean id="shibboleth.DefaultRelyingParty" p:responderIdLookupStrategy-ref="profileResponderIdLookupFunction"   parent="RelyingParty">
         <property name="profileConfigurations">
@@ -170,7 +170,7 @@ There are two example files on how to resolve and filter attributes, attribute.r
 
 Add subject resolution and data connector for it. Notice the new namespace definition you will have to include.
 
-    nano /opt/shibboleth-idp/conf/attribute-resolver.xml
+    edit /opt/shibboleth-idp/conf/attribute-resolver.xml
 
     <AttributeResolver xmlns="urn:mace:shibboleth:2.0:resolver" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns:oidcext="org.geant.idpextension.oidc.attribute.encoder"
@@ -206,7 +206,7 @@ Add subject resolution and data connector for it. Notice the new namespace defin
 
 Add now a filtering rule that releases the claim to all openid connect relying parties. Notice the new namespace definition you will have to include.
 
-    nano /opt/shibboleth-idp/conf/attribute-filter.xml 
+    edit /opt/shibboleth-idp/conf/attribute-filter.xml 
 
     <AttributeFilterPolicyGroup id="ShibbolethFilterPolicy" xmlns="urn:mace:shibboleth:2.0:afp"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:oidcext="org.geant.idpextension.oidc.attribute.filter"
@@ -223,7 +223,7 @@ Add now a filtering rule that releases the claim to all openid connect relying p
 #### Add RP as trusted client
 Add a file metadaresolver by enabling the commented out example from oidc-metadata-providers.xml
 
-    nano /opt/shibboleth-idp/conf/oidc-metadata-providers.xml
+    edit /opt/shibboleth-idp/conf/oidc-metadata-providers.xml
 
     <util:list id="shibboleth.oidc.ClientInformationResolvers"
         value-type="org.geant.idpextension.oidc.metadata.resolver.ClientInformationResolver">
@@ -244,7 +244,7 @@ Add a file metadaresolver by enabling the commented out example from oidc-metada
 
 Add finally the client registration data
 
-    nano /opt/shibboleth-idp/metadata/oidc-client.json
+    edit /opt/shibboleth-idp/metadata/oidc-client.json
 
     [
       {
