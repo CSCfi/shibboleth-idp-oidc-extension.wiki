@@ -139,7 +139,7 @@ If you followed the openid configuration template the keyset should be available
 Now, if you have both openid configuration and keyset published you are ready to onboard your first relying party.
 
 
-### Add first relying party
+### Prepare for first relying party
 
 #### Profile Configurations
 We need to enable profile configurations for authorization and token endpoints (OIDC.SSO), userinfo endpoint (OIDC.UserInfo) and token revocation (OAUTH2.Revocation).
