@@ -1,4 +1,4 @@
-In this topic we install oidc extension archive on top of existing shibboleth idp 3.4 installation. We will also make the necessary initial configurations for you to board your first relying party.
+In this topic we install OIDC extension archive on top of existing shibboleth idp 3.4 installation. We will also make the necessary initial configurations for you to board your first relying party.
 
 You may always use the project Vagrant + Ansible installation as your reference. The Ansible playbook follows mostly the steps we perform here. If you run into trouble, compare your installation to what the playbook does.
 
@@ -9,7 +9,7 @@ Archive contains the necessary binaries, flows, views and configurations. By fir
     tar -xf path/to/idp-oidc-extension-distribution-0.8.0-bin.tar.gz --strip-components=1
     bin/build.sh
 
-### Import oidc extension configuration files
+### Import OIDC extension configuration files
 The extension configuration files need to be imported to your shibboleth idp. The instructions show which files you need to import or you may also take alternative approach of just copying the beans.
  
 #### Import global-oidc.xml to global.xml
@@ -18,7 +18,7 @@ The extension configuration files need to be imported to your shibboleth idp. Th
 
 Add following to global.xml:
     
-    <!-- oidc extension global bean definitions -->
+    <!-- OIDC extension global bean definitions -->
     <import resource="global-oidc.xml" />
 
 #### Import credentials-oidc.xml to credentials.xml
@@ -27,7 +27,7 @@ Add following to global.xml:
 
 Add following to credentials.xml:
 
-    <!-- oidc extension default credential definitions -->
+    <!-- OIDC extension default credential definitions -->
     <import resource="credentials-oidc.xml" />
 
 #### Import services-oidc.xml to services.xml
@@ -36,7 +36,7 @@ Add following to credentials.xml:
 
 Add following to services.xml:
 
-    <!-- oidc extension services definitions -->
+    <!-- OIDC extension services definitions -->
     <import resource="services-oidc.xml" />
 
 #### Import oidc-relying-party.xml to relying-party.xml
@@ -45,7 +45,7 @@ Add following to services.xml:
 
 Add following to relying-party.xml:
 
-    <!-- oidc extension relying party definitions -->
+    <!-- OIDC extension relying party definitions -->
     <import resource="oidc-relying-party.xml" />
 
 #### Add oidc-subject.properties and idp-oidc.properties as additional properties in idp.properties
