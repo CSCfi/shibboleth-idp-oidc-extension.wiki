@@ -1,16 +1,16 @@
-In this topic we install OIDC extension archive on top of existing shibboleth idp 3.4 installation. We will also make the necessary initial configurations for you to board your first relying party.
+In this topic we install OIDC extension archive on top of existing Shibboleth IdP 3.4 installation. We will also make the necessary initial configurations for you to board your first relying party.
 
 You may always use the project Vagrant + Ansible installation as your reference. The Ansible playbook follows mostly the steps we perform here. If you run into trouble, compare your installation to what the playbook does.
 
 ### Install the archive
-Archive contains the necessary binaries, flows, views and configurations. By first extracting the archive and then rebuilding the shibboleth idp package necessary jars will be included to shibboleth idp. Please note that you do need to change the default ownership of the extracted files to match your existing shibboleth idp installation.
+Archive contains the necessary binaries, flows, views and configurations. By first extracting the archive and then rebuilding the shibboleth IdP package necessary jars will be included to shibboleth IdP. Please note that you do need to change the default ownership of the extracted files to match your existing shibboleth IdP installation.
 
     cd /opt/shibboleth-idp
     tar -xf path/to/idp-oidc-extension-distribution-0.8.0-bin.tar.gz --strip-components=1
     bin/build.sh
 
 ### Import OIDC extension configuration files
-The extension configuration files need to be imported to your shibboleth idp. The instructions show which files you need to import or you may also take alternative approach of just copying the beans.
+The extension configuration files need to be imported to your shibboleth IdP. The instructions show which files you need to import or you may also take alternative approach of just copying the beans.
  
 #### Import global-oidc.xml to global.xml
   
@@ -97,7 +97,7 @@ The key should look like:
     }
 
 ### Restart
-Now you should be able to restart shibboleth idp without any errors. If there are errors, please revisit earlier phases of installation.
+Now you should be able to restart shibboleth IdP without any errors. If there are errors, please revisit earlier phases of installation.
 
 ### Issuer, keyset and openid configuration
 Now we have still few tasks to do. We need to set the openid connect issuer value and publish both the openid configuration and the keyset. 
