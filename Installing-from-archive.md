@@ -220,7 +220,7 @@ Add now a filtering rule that releases the claim to all openid connect relying p
         </AttributeRule>
     </AttributeFilterPolicy> 
 
-#### Add RP as trusted client - Just to test that installation works
+#### Add RP as trusted client example - Just to test that installation works
 Add a file metadaresolver by enabling the commented out example from oidc-metadata-providers.xml
 
     edit /opt/shibboleth-idp/conf/oidc-metadata-providers.xml
