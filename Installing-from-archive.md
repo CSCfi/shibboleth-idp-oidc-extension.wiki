@@ -247,7 +247,14 @@ Add finally the client registration data
     nano /opt/shibboleth-idp/metadata/oidc-client.json
 
     [
-      {"scope":"openid phone","redirect_uris":["https://demorp.example.com/redirect_uri"],"client_id":"demo_rp","client_secret":"topsecret","response_types":["code"],"grant_types":["authorization_code"]}
+      {
+        "scope":"openid phone",
+        "redirect_uris" ["https://demorp.example.com/redirect_uri"],
+        "client_id":"demo_rp",
+        "client_secret":"topsecret",
+        "response_types":["code"],
+        "grant_types":["authorization_code"]
+      }
     ]
 
 You will have to of course set the data to match the client you are using. Wiki should be of some help with this. The example data belongs to a client with single redirect uri to perform code flow and having possibility to request for scope 'phone'.
