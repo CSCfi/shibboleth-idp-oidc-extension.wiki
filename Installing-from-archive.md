@@ -142,7 +142,7 @@ Now, if you have both openid configuration and keyset published you are ready to
 ### Prepare for first relying party
 
 #### Profile Configurations
-We need to enable profile configurations for authorization and token endpoints (OIDC.SSO), userinfo endpoint (OIDC.UserInfo) and token revocation (OAUTH2.Revocation). Please note also adding p:responderIdLookupStrategy-ref="profileResponderIdLookupFunction" that enables oidc flows to use issuer id instead of entity id as responder.
+We need to enable profile configurations for authorization and token endpoints (OIDC.SSO), userinfo endpoint (OIDC.UserInfo) and token revocation (OAUTH2.Revocation). Add also _p:responderIdLookupStrategy-ref="profileResponderIdLookupFunction"_ that enables OIDC profiles to use issuer id instead of entity id as responder.
 
     edit /opt/shibboleth-idp/conf/relying-party.xml  
 
