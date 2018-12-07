@@ -13,6 +13,7 @@ The only supported comparison type is exact. The weighted map applies to princip
 OIDC acr differs from it's SAML2 counterpart in one significant way. The requested authentication context class may be presented as voluntary or essential. If it is presented as essential the authentication flow has to match to the requested acr. In the voluntary case any otherwise valid flow will do if there is no match for requested acr.
 
 ## Example
+
        ...
        default-init-method="initialize"
        default-destroy-method="destroy">
@@ -42,4 +43,3 @@ OIDC acr differs from it's SAML2 counterpart in one significant way. The request
 
 ## Beans
 * **shibboleth.OIDCAuthnContextClassReference**, parent bean for attaching oidc authentication method principal constants to flows.
-* **shibboleth.OIDCAuthnMethodExact**, for the shibboleth.AuthnComparisonRules map.
