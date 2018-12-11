@@ -166,7 +166,7 @@ We need to enable profile configurations for authorization and token endpoints (
     </bean>
 
 #### Session Storage
-If UserInfo endpoint is used, the extension relies on having server side session storage for verification of user presence. See https://wiki.shibboleth.net/confluence/display/IDP30/StorageConfiguration on how to set server side storage for session data.
+Beta release relies on having server side session storage for verification of user presence. See https://wiki.shibboleth.net/confluence/display/IDP30/StorageConfiguration on how to set server side storage for session data. This will be fixed in next release.
  
 #### Prepare filters and resolvers to release sub claim.
 There are two example files on how to resolve and filter attributes, attribute.resolver-oidc.xml and attribute-filter-oidc.xml. At minimum you need to apply sub claim attribute resolving and resolve it for the clients.
