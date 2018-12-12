@@ -28,8 +28,6 @@ Eventhough the following options are not (yet) supported by OIDC.SSO the registr
 
 ### OIDC.SSO Configuration
 
-* **pairwiseSubject** of type Predicate&lt;ProfileRequestContext&gt; defaulting to false. Used to determine if default subject should be pairwise if type is not set in registration information.
-
 * **authorizeCodeLifetime** of type Duration. Defaults to PT5M.
 
 * **accessTokenLifetime** of type Duration. Defaults to PT10M.
