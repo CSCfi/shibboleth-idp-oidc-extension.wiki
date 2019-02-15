@@ -33,9 +33,9 @@ Note the activation condition in the attribute definition. The purpose of the ac
 * **idp.oidc.subject.salt** - String. A secret salt for the hash when using computed persistent IDs 
 
 ## Beans
-* **SubjectRequired** - Activation Condition that returns true unless subject is already populated in oidc response context
-* **PublicRequired** - Activation Condition that returns true if client has registered public subject and subject is not already populated in oidc response context
-* **PairwiseRequired** - Activation Condition that returns true if client has registered pairwise subject and subject is not already populated in oidc response context
+* **SubjectRequired** - Activation Condition that returns false in token and userinfo endpoints as subject needs to be resolved only in authorization endpoint.
+* **PublicRequired** - Activation Condition that returns true if client has registered need for public subject and attribute resolving is performed by authorization endpoint.
+* **PairwiseRequired** - Activation Condition that returns true if client has registered need for pairwise subject and attribute resolving is performed by authorization endpoint.
 
 ## Changing the way subject is generated
 Subject Identifier is value of any attribute that will be encoded as claim "sub". This means that it may also be quite freely configured for as long as the requirement of having exactly one such attribute remaining after filtering phase in authentication endpoint is fulfilled.
