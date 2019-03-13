@@ -3,7 +3,7 @@ Here is only a small set of new features to topic what is documented on [Shibbol
 **File(s)**: conf/credentials-oidc.xml, conf/oidc-relying-party.xml, conf/idp-oidc.properties
 
 ## Credentials
-The default configuration uses separate (from saml2) credential configuration for oidc flows. There are three properties _idp.signing.oidc.rs.key_, _idp.signing.oidc.es.key_  and _idp.signing.oidc.rsa.enc.key_ in _idp-oidc.properties_ that point to a JWK resources used for signing and decryption. The actual beans ([[BasicJWKCredentialFactoryBean|CredentialBeanFactories]]) using the properties are defined in _credentials-oidc.xml_. 
+The default configuration uses separate (from saml2) credential configuration for oidc flows. There are three properties _idp.signing.oidc.rs.key_, _idp.signing.oidc.es.key_ and _idp.signing.oidc.rsa.enc.key_ in _idp-oidc.properties_ that point to a JWK resources used for signing and decryption. The actual beans ([[BasicJWKCredentialFactoryBean|CredentialBeanFactories]]) using the properties are defined in _credentials-oidc.xml_. 
 
 The JWK credential may be used for signing saml2 responses and other way around, standard shibboleth signing/encryption credentials may applied in oidc security configuration. When using any type of credential, the combination of signing credentials and signature algorithms should match each other.
 
@@ -36,18 +36,15 @@ As a result EC key and ES256 algorithm is used for rp "needy".
 
  
 ## Beans
-* **shibboleth.oidc.DefaultSecurityConfiguration**, security configuration for oidc sso. 
-* **shibboleth.SigningConfiguration.RS256**, default signing configuration for oidc sso. 
-* **shibboleth.SigningConfiguration.RS384**, RSA signing configuration for oidc sso. 
-* **shibboleth.SigningConfiguration.RS512**, RSA signing configuration for oidc sso. 
-* **shibboleth.SigningConfiguration.ES256**, EC signing configuration for oidc sso. 
-* **shibboleth.SigningConfiguration.ES384**, EC signing configuration for oidc sso. 
-* **shibboleth.SigningConfiguration.ES512**, EC signing configuration for oidc sso. 
-* **shibboleth.SigningConfiguration.HS256**, HMAC signing configuration for oidc sso. 
-* **shibboleth.SigningConfiguration.HS384**, HMAC signing configuration for oidc sso. 
-* **shibboleth.SigningConfiguration.HS512**, HMAC signing configuration for oidc sso. 
-* **shibboleth.oidc.DefaultSigningCredential**, credentials for oidc sso. 
+* **shibboleth.oidc.DefaultSecurityConfiguration**, default security configuration for oidc sso. 
+* **shibboleth.oidc.SigningConfiguration**, default signing configuration for oidc sso. 
+* **shibboleth.oidc.EncryptionConfiguration**, default encryption configuration for oidc sso. 
+* **shibboleth.oidc.requestObjectSignatureValidationConfiguration**, default request object signature validation  configuration for oidc sso. 
+* **shibboleth.oidc.requestObjectDecryptionConfiguration**, default request object decryption configuration for oidc sso.  
+* **shibboleth.oidc.SigningCredentials**, list of signing credentials for shibboleth.oidc.SigningConfiguration. 
+* **shibboleth.oidc.EncryptionCredentials**, list of decryption credentials for shibboleth.oidc.requestObjectDecryptionConfiguration. 
 ## Properties
 Properties defined in _idp.properties_ directly related to this configuration area follow:
-* **idp.signing.oidc.key**, Resource containing JWK for signing, typically a file in the credentials directory
-
+* **idp.signing.oidc.rs.key**, Resource containing RSA JWK for signing, typically a file in the credentials directory
+* **idp.signing.oidc.es.key**, Resource containing EC JWK for signing, typically a file in the credentials directory
+* **idp.signing.oidc.rsa.enc.key**, Resource containing RSA JWK for decryption, typically a file in the credentials directory
