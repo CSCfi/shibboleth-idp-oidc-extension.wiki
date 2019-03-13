@@ -14,7 +14,7 @@ In addition to the options defined for [CommonOIDCProfileConfiguration](https://
 * _registrationValidityPeriod_: The period how long the dynamic registration should stay valid. Default PT24H, can be configured with _idp.oidc.dynreg.defaultRegistrationValidity_ -property in _conf/idp.properties_.
 * _secretExpirationPeriod_: The period how long the client secret is valid. Default P12M, can be configured with _idp.oidc.dynreg.defaultSecretExpiration_ -property in _conf/idp.properties_.
 
-### Example
+### Activation
 
 The following example enables this profile with default settings for all clients that are able to access this server's _/idp/profile/oidc/register_ -endpoint. This snippet must be included in the _conf/relying-party.xml_.
 
