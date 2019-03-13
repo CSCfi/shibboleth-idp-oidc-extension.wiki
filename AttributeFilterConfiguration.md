@@ -11,7 +11,7 @@ The topic of [[Splitting Claims|SplittingClaims]] is documented for more advance
 * [[oidcext:AttributeInOIDCRequestedClaims|oidcext:AttributeInOIDCRequestedClaims]], Matcher for comparing the attribute values to requested claims of oidc authentication request. 
 
 ## Example
-The first example releases a attribute to all openid rps (and only for those).
+The first example releases a attribute to all openid connect relying parties (and only for those).
 
 The second example releases attributes to a specific openid rp if scope value info is set to request.
 
