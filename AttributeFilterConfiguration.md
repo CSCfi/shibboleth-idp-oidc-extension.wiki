@@ -13,7 +13,7 @@ The topic of [[Splitting Claims|SplittingClaims]] is documented for more advance
 ## Example
 The first example releases a attribute to all openid connect relying parties (and only for those).
 
-The second example releases attributes to a specific openid rp if scope value info is set to request.
+The second example releases attributes to a specific openid connect relying party if scope value info is set to request.
 
     <AttributeFilterPolicy id="ALL_OPENID_CLIENTS">
         <PolicyRequirementRule xsi:type="oidcext:OIDCScope" value="openid" />
