@@ -2,7 +2,7 @@
 
 ## Overview
 
-The **OIDC.Keyset** profile configuration bean enables support for publishing credentials as a keyset. The credentials to be published are in defined in credentials-oidc.xml, by default the credentials used by default security configuration. 
+The **OIDC.Keyset** [[profile configuration|ProfileConfigurations]] bean enables support for publishing credentials as a keyset. The credentials to be published are in defined in credentials-oidc.xml, by default the credentials used by default security configuration. 
 
 ## Activation
 
