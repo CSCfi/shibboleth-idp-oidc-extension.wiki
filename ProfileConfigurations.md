@@ -12,17 +12,6 @@ There are five new profile configurations provided by the oidc extensions.
 
 Keyset and Registration profiles should be included in **shibboleth.UnverifiedRelyingParty** bean and three other should be included in **shibboleth.DefaultRelyingParty** bean. 
 
-### Example, disable dynamic registration
-
-    <bean id="shibboleth.UnverifiedRelyingParty"  p:responderIdLookupStrategy-ref="profileResponderIdLookupFunction" parent="RelyingParty">
-        <property name="profileConfigurations">
-            <list>
-            <!--
-            <bean parent="OIDC.Registration" />
-            -->
-            </list>
-        </property>
-    </bean>
 
 
      
