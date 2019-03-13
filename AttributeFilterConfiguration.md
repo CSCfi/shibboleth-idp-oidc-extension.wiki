@@ -1,4 +1,4 @@
-For basic attribute filtering you should refer to Shibboleth IdP 3 [AttributeFilterConfiguration](https://wiki.shibboleth.net/confluence/display/IDP30/AttributeFilterConfiguration). Here we document the additional components provided by shibboleth oidc extension. 
+For basic attribute filtering you should refer to Shibboleth IdP 3 [AttributeFilterConfiguration](https://wiki.shibboleth.net/confluence/display/IDP30/AttributeFilterConfiguration). Here we document the additional policy rules and matchers provided by shibboleth oidc extension. Please note that you do not need to use oidc specific policy rules or matchers to release claims to relying party, they are only a addition to existing tooolset.
 
 You should note that there are few special claims/attributes that are always returned regardless off attribute filtering, [[Special Claims|SpecialClaims]].
 
