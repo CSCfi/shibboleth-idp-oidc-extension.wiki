@@ -7,7 +7,9 @@ OIDC extension provides a new oidc specific bean to inherit authentication metho
 
 * shibboleth.OIDCAuthnContextClassReference 
 
-The only supported comparison type is exact. The weighted map applies to principals inherited from this bean. **Note!** Beta release is missing the shibboleth.OIDCAuthnContextClassReference definition. Add the bean to global-oidc.xml
+The only supported comparison type is exact. The weighted map applies to principals inherited from this bean. 
+
+**Note!** Beta release is missing the shibboleth.OIDCAuthnContextClassReference definition. Add the bean to global-oidc.xml
 
     <!-- OIDC authentication context class reference parent declaration -->
     <bean id="shibboleth.OIDCAuthnContextClassReference"
