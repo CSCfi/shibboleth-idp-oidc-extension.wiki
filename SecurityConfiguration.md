@@ -3,9 +3,9 @@ Here is only a small set of new features to topic what is documented on [Shibbol
 **File(s)**: conf/credentials-oidc.xml, conf/oidc-relying-party.xml, conf/idp-oidc.properties
 
 ## Credentials
-The default configuration uses separate (from saml2) credential configuration for oidc flows. There are three properties _idp.signing.oidc.rs.key_ , _idp.signing.oidc.es.key_  and _idp.signing.oidc.rsa.enc.key_ in _idp-oidc.properties_ that point to a JWK resources used for signing and decryption. The actual beans ([[BasicJWKCredentialFactoryBean|CredentialBeanFactories]]) using the properties are defined in _credentials-oidc.xml_.
+The default configuration uses separate (from saml2) credential configuration for oidc flows. There are three properties _idp.signing.oidc.rs.key_ , _idp.signing.oidc.es.key_  and _idp.signing.oidc.rsa.enc.key_ in _idp-oidc.properties_ that point to a JWK resources used for signing and decryption. The actual beans ([[BasicJWKCredentialFactoryBean|CredentialBeanFactories]]) using the properties are defined in _credentials-oidc.xml_. 
 
-The new JWK credential may be used for signing saml2 responses and other way around, standard shibboleth signing credentials may be used for signing oidc responses. When using any type of credential, the signing configuration in security configuration must be of a type suitable for oidc and the credential - for instance signing configuration shibboleth.SigningConfiguration.RS256 for RSA credential. 
+The JWK credential may be used for signing saml2 responses and other way around, standard shibboleth signing/encryption credentials may applied in oidc security configuration. When using any type of credential, the signing configuration in security configuration must be of a type suitable for oidc and the credential - for instance signing configuration shibboleth.SigningConfiguration.RS256 for RSA credential. 
 
 ## Changing the credential, per-profile example
 Let's assume you need to use EC key instead of the installations default RSA key for given RP. 
