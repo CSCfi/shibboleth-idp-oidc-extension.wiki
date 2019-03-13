@@ -3,6 +3,22 @@ The **OIDC.SSO** [[profile configuration|ProfileConfigurations]] bean enables su
 
 **File(s)**: conf/relying-party.xml
 
+### Activation
+
+The following example enables this profile. This example must be applied in the _conf/relying-party.xml_.
+
+    <bean id="shibboleth.DefaultRelyingParty" p:responderIdLookupStrategy-ref="profileResponderIdLookupFunction" parent="RelyingParty">
+        <property name="profileConfigurations">
+            <list>
+                ...
+                <bean parent="OIDC.SSO" p:postAuthenticationFlows="attribute-release" />
+                ...
+            </list>
+        </property>
+    </bean>
+
+
+
 ### Common Configuration
 
 * **securityConfiguration** of type [SecurityConfiguration](https://build.shibboleth.net/nexus/service/local/repositories/site/content/java-identity-provider/3.3.1/apidocs/net/shibboleth/idp/profile/config/SecurityConfiguration.html) defaulting to a bean shibboleth.oidc.DefaultSecurityConfiguration. 
