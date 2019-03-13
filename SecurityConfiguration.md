@@ -3,9 +3,9 @@ Here is only a small set of new features to topic what is documented on [Shibbol
 **File(s)**: conf/credentials-oidc.xml, conf/oidc-relying-party.xml, conf/idp-oidc.properties
 
 ## Credentials
-The default configuration uses separate (from saml2) credential configuration for oidc flows. There are three properties _idp.signing.oidc.rs.key_, _idp.signing.oidc.es.key_ and _idp.signing.oidc.rsa.enc.key_ in _idp-oidc.properties_ that point to a JWK resources used for signing and decryption. The actual beans ([[BasicJWKCredentialFactoryBean|CredentialBeanFactories]]) using the properties are defined in _credentials-oidc.xml_. 
+There are three properties _idp.signing.oidc.rs.key_, _idp.signing.oidc.es.key_ and _idp.signing.oidc.rsa.enc.key_ in _idp-oidc.properties_ that point to a JWK resources used for signing and decryption. The actual beans ([[BasicJWKCredentialFactoryBean|CredentialBeanFactories]]) using the properties are defined in _credentials-oidc.xml_. 
 
-The JWK credential may be used for signing saml2 responses and other way around, standard shibboleth signing/encryption credentials may applied in oidc security configuration. 
+The JWK credential may be used for signing saml2 responses and other way around, standard shibboleth signing/encryption credentials may applied in OIDC security configuration. 
 
 ## Changing the credential, per-profile example
 Let's assume you need to use ES512 signing algorithm for rp "needy". 
@@ -43,10 +43,10 @@ As a result only EC521 key and ES512 algorithm may be used for rp "needy".
  
 ## Beans
 * **shibboleth.oidc.DefaultSecurityConfiguration**, default security configuration for oidc sso. 
-* **shibboleth.oidc.SigningConfiguration**, default signing configuration for oidc sso. 
-* **shibboleth.oidc.EncryptionConfiguration**, default encryption configuration for oidc sso. 
-* **shibboleth.oidc.requestObjectSignatureValidationConfiguration**, default request object signature validation  configuration for oidc sso. 
-* **shibboleth.oidc.requestObjectDecryptionConfiguration**, default request object decryption configuration for oidc sso.  
+* **shibboleth.oidc.SigningConfiguration**, default signing configuration for oidc, credentials and algorithms for id token and user info response signing. 
+* **shibboleth.oidc.EncryptionConfiguration**, default encryption configuration for oidc, algorithms for id token and user info response encryption. 
+* **shibboleth.oidc.requestObjectSignatureValidationConfiguration**, default request object signature validation  configuration, algorithms. 
+* **shibboleth.oidc.requestObjectDecryptionConfiguration**, default request object decryption configuration, credentials and algorithms.  
 * **shibboleth.oidc.SigningCredentials**, list of signing credentials for shibboleth.oidc.SigningConfiguration. 
 * **shibboleth.oidc.EncryptionCredentials**, list of decryption credentials for shibboleth.oidc.requestObjectDecryptionConfiguration. 
 ## Properties
