@@ -7,7 +7,11 @@ OIDC extension provides a new oidc specific bean to inherit authentication metho
 
 * shibboleth.OIDCAuthnContextClassReference 
 
-The only supported comparison type is exact. The weighted map applies to principals inherited from this bean. **Note!** Beta release is missing the shibboleth.OIDCAuthnContextClassReference definition. See example below on how to define it.
+The only supported comparison type is exact. The weighted map applies to principals inherited from this bean. **Note!** Beta release is missing the shibboleth.OIDCAuthnContextClassReference definition. Add the bean to global-oidc.xml
+
+    <!-- OIDC authentication context class reference parent declaration -->
+    <bean id="shibboleth.OIDCAuthnContextClassReference"
+        class="org.geant.idpextension.oidc.authn.principal.AuthenticationContextClassReferencePrincipal" abstract="true" />
 
 ### Authentication Context Class Reference, OIDC vs SAML2
 OIDC acr differs from it's SAML2 counterpart in one significant way. The requested authentication context class may be presented as voluntary or essential. If it is presented as essential the authentication flow has to match to the requested acr. In the voluntary case any otherwise valid flow will do if there is no match for requested acr.
