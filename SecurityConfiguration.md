@@ -8,7 +8,7 @@ The default configuration uses separate (from saml2) credential configuration fo
 The JWK credential may be used for signing saml2 responses and other way around, standard shibboleth signing/encryption credentials may applied in oidc security configuration. When using any type of credential, the combination of signing credentials and signature algorithms should match each other.
 
 ## Changing the credential, per-profile example
-Let's assume you need to use ES512 signing algorithm with given relying party. 
+Let's assume you need to use ES512 signing algorithm for rp "needy". 
 
 First you need to generate the P-521 key and then define a new credential for it in credentials-oidc.xml
 
