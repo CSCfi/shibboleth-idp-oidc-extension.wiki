@@ -1,5 +1,5 @@
 ### Overview
-The **OAUTH2.Revocation** [[profile configuration|ProfileConfigurations]] bean enables support for oauth2 token revocation endpoint.
+The **OAUTH2.Revocation** [[profile configuration|ProfileConfigurations]] bean enables support for OAuth2 token revocation endpoint.
 
 **File(s)**: conf/relying-party.xml
 
