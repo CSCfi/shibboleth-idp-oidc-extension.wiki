@@ -34,4 +34,4 @@ Now you may refer to that attribute definition in attribute filter.
     </AttributeFilterPolicy>
 
 ### Outcome
-The released claim will end up only to id token regardless of response type. 
+The released claim will end up if requested only to id token regardless of response type. 
