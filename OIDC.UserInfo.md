@@ -5,7 +5,7 @@ The **OIDC.UserInfo** [[profile configuration|ProfileConfigurations]] bean enabl
 
 ### Activation
 
-The following example enables this profile. This example must be applied in the _conf/relying-party.xml_.
+The following example enables this profile for clients to access it in this server's _/idp/profile/oidc/userinfo_ -endpoint. This example must be applied in the _conf/relying-party.xml_.
 
     <bean id="shibboleth.DefaultRelyingParty" p:responderIdLookupStrategy-ref="profileResponderIdLookupFunction" parent="RelyingParty">
         <property name="profileConfigurations">
