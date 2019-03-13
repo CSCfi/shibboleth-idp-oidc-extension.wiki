@@ -1,4 +1,4 @@
-This page documents oidc extension specific attribute encoders. Reader is assumed to be familiar with [Shibboleth IdP 3 AttributeEncoderPluginConfiguration](https://wiki.shibboleth.net/confluence/display/IDP30/AttributeEncoderPluginConfiguration). 
+This page documents oidc extension specific attribute encoders. Reader is assumed to be familiar with [Shibboleth IdP 3 AttributeEncoderPluginConfiguration](https://wiki.shibboleth.net/confluence/display/IDP30/AttributeEncoderPluginConfiguration). In short, every resolved attribute that is set as claim in response needs a oidc extension specific attribute encoder attached to it. 
 
 ## Endpoint Attribute Resolving Principle
 Authorize, Token and Userinfo endpoints all go trough attribute resolution and filtering phases. The motivation for this is to create as stateless as possible OIDC implementation. Each endpoint is able to resolve attributes independently and therefore information of the attributes to be released needs not to be stored to server side. 
