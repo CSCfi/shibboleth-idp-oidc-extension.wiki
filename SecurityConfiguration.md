@@ -39,7 +39,7 @@ Second step is creating a new security configuration and then applying that for 
         </property>
     </bean>
 
-As a result EC key and ES256 algorithm is used for rp "needy". 
+As a result only EC521 key and ES512 algorithm may be used for rp "needy". 
 
  
 ## Beans
