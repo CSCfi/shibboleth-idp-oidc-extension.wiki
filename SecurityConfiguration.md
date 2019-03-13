@@ -8,19 +8,27 @@ The default configuration uses separate (from saml2) credential configuration fo
 The JWK credential may be used for signing saml2 responses and other way around, standard shibboleth signing/encryption credentials may applied in oidc security configuration. When using any type of credential, the combination of signing credentials and signature algorithms should match each other.
 
 ## Changing the credential, per-profile example
-Let's assume you need to use EC key instead of the installations default RSA key for given RP. 
+Let's assume you need to use ES512 signing algorithm with given relying party. 
 
-First you need to generate the key and then define a new credential for it in credentials.xml
+First you need to generate the P-521 key and then define a new credential for it in credentials-oidc.xml
 
     <bean id="shibboleth.oidc.SpecialSigningCredential"
       class="org.geant.idpextension.oidc.profile.spring.factory.BasicJWKCredentialFactoryBean"
-      p:jWKResource="/opt/shibboleth-idp/credentials/my-idp-signing-es256.jwk" />
+      p:jWKResource="/opt/shibboleth-idp/credentials/my-idp-signing-ec521.jwk" />
 
-Second step is creating a new security configuration and then applying that for the client in relying-party.xml.
+Second step is creating a new security configuration and then applying that for the client in oidc-relying-party.xml.
 
     <bean id="SpecialSecurityConfig" parent="shibboleth.oidc.DefaultSecurityConfiguration">
     <property name="signatureSigningConfiguration">
-        <bean parent="shibboleth.SigningConfiguration.ES256" p:signingCredentials-ref="shibboleth.oidc.SpecialSigningCredential" />
+        <bean parent="shibboleth.oidc.SigningConfiguration" p:signingCredentials-ref="shibboleth.oidc.SpecialSigningCredential" >
+        <property name="signatureAlgorithms">
+            <list>
+                <util:constant
+                     static-field="org.geant.idpextension.oidc.crypto.support.SignatureConstants.ALGO_ID_SIGNATURE_ES_512" />
+            </list>
+        </property>
+    </bean>
+
     </property>
     </bean>
 
