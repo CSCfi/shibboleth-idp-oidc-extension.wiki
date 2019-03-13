@@ -2,8 +2,6 @@ Here is only a small set of new features to topic what is documented on [Shibbol
 
 **File(s)**: conf/credentials-oidc.xml, conf/oidc-relying-party.xml, conf/idp-oidc.properties
 
-Note! Some of the ollowing applies only until last alpha, v0.7.0a. The first beta release will support having signing configurations with more than one algorithm and credential at a time. 
-
 ## Credentials
 The default configuration uses separate (from saml2) credential configuration for oidc flows. There is a property _idp.signing.oidc.key_ in _idp.properties_ that should point to a JWK resource used for signing. The actual bean ([[BasicJWKCredentialFactoryBean|CredentialBeanFactories]]) using the property is defined in _credentials.xml_.
 
