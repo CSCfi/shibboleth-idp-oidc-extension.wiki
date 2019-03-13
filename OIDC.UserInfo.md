@@ -3,7 +3,16 @@ The **OIDC.UserInfo** [[profile configuration|ProfileConfigurations]] bean enabl
 
 **File(s)**: conf/relying-party.xml
 
-### Configuration
+### Activation
 
-* **pairwiseSubject** of type Predicate&lt;ProfileRequestContext&gt; defaulting to false. Used to determine if default subject should be pairwise if type is not set in registration information.
+The following example enables this profile. This example must be applied in the _conf/relying-party.xml_.
 
+    <bean id="shibboleth.DefaultRelyingParty" p:responderIdLookupStrategy-ref="profileResponderIdLookupFunction" parent="RelyingParty">
+        <property name="profileConfigurations">
+            <list>
+                ...
+                <bean parent="OIDC.UserInfo"/>
+                ...
+            </list>
+        </property>
+    </bean>
