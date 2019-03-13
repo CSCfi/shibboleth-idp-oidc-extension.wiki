@@ -5,7 +5,7 @@ The **OAUTH2.Revocation** [[profile configuration|ProfileConfigurations]] bean e
 
 ### Activation
 
-The following example enables this profile. This example must be applied in the _conf/relying-party.xml_.
+The following example enables this profile for RPs to access it in this server's _/idp/profile/oauth2/revocation_ -endpoint. This example must be applied in the _conf/relying-party.xml_.
 
     <bean id="shibboleth.DefaultRelyingParty" p:responderIdLookupStrategy-ref="profileResponderIdLookupFunction" parent="RelyingParty">
         <property name="profileConfigurations">
