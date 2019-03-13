@@ -3,7 +3,6 @@ There are some reserved claims you should not try to define a attribute resolver
 ### Mandatory claims always set to id token.
 * **aud**
 * **iss**
-* **sub**
 * **iat**
 * **exp**
 
@@ -18,5 +17,7 @@ ACR and Authentication Time are always set to id token. Specification does not m
 * **nonce**
 
 
-### Mandatory claims always set to userinfo response.
-* **sub**
+### Mandatory claims always set to userinfo response when the response is signed.
+* **aud**
+* **iss**
+
