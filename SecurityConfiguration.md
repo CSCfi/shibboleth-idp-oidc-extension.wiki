@@ -20,7 +20,7 @@ Second step is creating a new security configuration and then applying that for 
 
     <bean id="SpecialSecurityConfig" parent="shibboleth.oidc.DefaultSecurityConfiguration">
     <property name="signatureSigningConfiguration">
-        <bean parent="shibboleth.oidc.SigningConfiguration" p:signingCredentials-ref="shibboleth.oidc.SpecialSigningCredential" >
+        <bean parent="shibboleth.BasicSignatureSigningConfiguration" p:signingCredentials-ref="shibboleth.oidc.SpecialSigningCredential" >
             <property name="signatureAlgorithms">
                 <list>
                     <util:constant
