@@ -21,14 +21,13 @@ Second step is creating a new security configuration and then applying that for 
     <bean id="SpecialSecurityConfig" parent="shibboleth.oidc.DefaultSecurityConfiguration">
     <property name="signatureSigningConfiguration">
         <bean parent="shibboleth.oidc.SigningConfiguration" p:signingCredentials-ref="shibboleth.oidc.SpecialSigningCredential" >
-        <property name="signatureAlgorithms">
-            <list>
-                <util:constant
+            <property name="signatureAlgorithms">
+                <list>
+                    <util:constant
                      static-field="org.geant.idpextension.oidc.crypto.support.SignatureConstants.ALGO_ID_SIGNATURE_ES_512" />
-            </list>
-        </property>
-    </bean>
-
+                </list>
+            </property>
+        </bean>
     </property>
     </bean>
 
