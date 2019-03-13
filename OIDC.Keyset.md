@@ -6,7 +6,7 @@ The **OIDC.Keyset** profile configuration bean enables support for publishing cr
 
 ## Activation
 
-The following example enables this profile with default settings for all clients that are able to access this server's _/idp/profile/oidc/keyset_ -endpoint. This snippet must be included in the _conf/relying-party.xml_.
+The following example enables this profile with default settings for all clients that are able to access this server's _/idp/profile/oidc/keyset_ -endpoint. This example must be applied in the _conf/relying-party.xml_.
 
     <bean id="shibboleth.UnverifiedRelyingParty" parent="RelyingParty">
         <property name="profileConfigurations">
