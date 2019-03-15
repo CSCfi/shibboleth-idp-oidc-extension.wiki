@@ -11,7 +11,7 @@ The following example enables this profile for RPs to access it in this server's
         <property name="profileConfigurations">
             <list>
                 ...
-                <bean parent="OIDC.UserInfo"/>
+                <bean parent="OAUTH2.Revocation"/>
                 ...
             </list>
         </property>
