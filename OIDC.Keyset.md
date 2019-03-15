@@ -11,7 +11,9 @@ The following example enables this profile for clients to access it in this serv
     <bean id="shibboleth.UnverifiedRelyingParty" parent="RelyingParty">
         <property name="profileConfigurations">
             <list>
+                ... 
                 <bean parent="OIDC.Keyset" />
+                ...
             </list>
         </property>
     </bean>
