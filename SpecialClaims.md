@@ -7,7 +7,7 @@ There are some reserved claims you should not try to define a attribute resolver
 * **exp**
 
 ### Claims always set to id token.
-ACR and Authentication Time are always set to id token. Specification does not mandate this.
+ACR and Authentication Time are always set to id token. Specification does not mandate this. 
 * **acr**
 * **auth_time**
 
