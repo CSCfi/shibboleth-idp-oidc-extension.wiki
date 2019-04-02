@@ -89,7 +89,7 @@ Repeat the process for all three keys.
 Now you should be able to restart Shibboleth IdP without any errors. If there are errors, please revisit earlier phases of installation.
 
 ### Issuer, keyset and openid configuration
-Now we have still few tasks to do. We need to set the openid connect issuer value and publish both the openid configuration and the keyset. 
+Now we have still few tasks to do. We need to set the openid connect issuer value and publish openid configuration. 
 
 Set your issuer value to idp-oidc.properties
 
@@ -106,34 +106,23 @@ You should update it to match your configuration. At minimum this means replacin
 
     https://your.issuer.example.com/.well-known/openid-configuration   
 
-The openid configuration template references a key set file "jwks_uri":"https://{{ service_name }}/oidc/keyset.jwk". In the defined location you need to publish the public parts of your EC and RSA keys. Copy the public parts from files tmpEC and tmpRSA to following structure. The temporary files may now be deleted.
-
-    {
-      "keys": [
-      {
-        "kty": "RSA",
-        ...
-      },
-      {
-        "kty": "EC",
-        ...
-      }
-      ]
-    }
-
-If you followed the openid configuration template the keyset should be available at
-
-    https://your.issuer.example.com/oidc/keyset.jwk
-
-Now, if you have both openid configuration and keyset published you are ready to onboard your first relying party.
+Now you are ready to onboard your first relying party.
 
 
 ### Prepare for first relying party
 
 #### Profile Configurations
-We need to enable profile configurations for authorization and token endpoints (OIDC.SSO), userinfo endpoint (OIDC.UserInfo) and token revocation (OAUTH2.Revocation). Add also _p:responderIdLookupStrategy-ref="profileResponderIdLookupFunction"_ that enables OIDC profiles to use issuer id instead of entity id as responder.
+We need to enable profile configurations for authorization and token endpoints (OIDC.SSO), userinfo endpoint (OIDC.UserInfo), token revocation (OAUTH2.Revocation) and keyset (OIDC.Keyset). Add also _p:responderIdLookupStrategy-ref="profileResponderIdLookupFunction"_ that enables OIDC profiles to use issuer id instead of entity id as responder.
 
-    edit /opt/shibboleth-idp/conf/relying-party.xml  
+    edit /opt/shibboleth-idp/conf/relying-party.xml
+
+    <bean id="shibboleth.UnverifiedRelyingParty"  p:responderIdLookupStrategy-ref="profileResponderIdLookupFunction" parent="RelyingParty">
+        <property name="profileConfigurations">
+            <list>
+            <bean parent="OIDC.Keyset" />
+            </list>
+        </property>
+    </bean>  
 
     <bean id="shibboleth.DefaultRelyingParty" p:responderIdLookupStrategy-ref="profileResponderIdLookupFunction"   parent="RelyingParty">
         <property name="profileConfigurations">
@@ -154,8 +143,6 @@ We need to enable profile configurations for authorization and token endpoints (
         </property>
     </bean>
 
-#### Session Storage
-Beta release relies on having server side session storage for verification of user presence. See https://wiki.shibboleth.net/confluence/display/IDP30/StorageConfiguration on how to set server side storage for session data. This will be fixed in next release.
  
 #### Prepare filters and resolvers to release sub claim.
 There are two example files on how to resolve and filter attributes, attribute.resolver-oidc.xml and attribute-filter-oidc.xml. At minimum you need to apply sub claim attribute resolving and resolve it for the clients.
