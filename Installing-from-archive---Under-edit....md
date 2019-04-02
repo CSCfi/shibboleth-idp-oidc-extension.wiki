@@ -176,11 +176,10 @@ Add subject resolution and data connector for it. Notice the new namespace defin
          The connector may be used to generate both public and pairwise subject values -->
     <DataConnector id="computedSubjectId" xsi:type="ComputedId"
             generatedAttributeID="subjectId"
-            sourceAttributeID="%{idp.oidc.subject.sourceAttribute}"
             salt="%{idp.oidc.subject.salt}"
             algorithm="%{idp.oidc.subject.algorithm:SHA}"
             encoding="%{idp.oidc.subject.encoding:BASE32}">
-            <Dependency ref="%{idp.oidc.subject.sourceAttribute}"/>
+            <InputAttributeDefinition ref="%{idp.oidc.subject.sourceAttribute}"/>
     </DataConnector>   
 
 Add now a filtering rule that releases the claim to all openid connect relying parties. Notice the new namespace definition you will have to include.
