@@ -68,7 +68,7 @@ The default configuration expects to have two RSA keys and one EC key. The keys 
     java -jar /opt/shibboleth-idp/bin/json-web-key-generator.jar -t EC -c P-256 -u sig -i defaultECSign -p > /opt/shibboleth-idp/credentials/idp-signing-es.jwk
     java -jar /opt/shibboleth-idp/bin/json-web-key-generator.jar -t RSA -s 2048 -u enc -i defaultRSAEnc -p > /opt/shibboleth-idp/credentials/idp-encryption-rsa.jwk
 
-Edit the generated keys by removing everything else than the section named as "Full key".  For instance idp-signing-rs.jwk. 
+Edit the generated keys by removing everything else than the section named as "Full key".  For instance idp-signing-rs.jwk, 
 
     edit /opt/shibboleth-idp/credentials/idp-signing-rs.jwk
 
