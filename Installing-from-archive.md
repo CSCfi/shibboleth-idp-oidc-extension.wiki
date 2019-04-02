@@ -1,5 +1,7 @@
 In this topic we install OIDC extension archive on top of existing Shibboleth IdP 3.4 installation. We will also make the necessary initial configurations for you to board your first relying party.
 
+If you are upgrading from beta release, please see [[Upgrading from v0.8.0b|UpgradingFromv0.8.0b]].
+
 You may always use the project Vagrant + Ansible installation as your reference. The Ansible playbook follows mostly the steps we perform here. If you run into trouble, compare your installation to what the playbook does.
 
 ### Install the archive
