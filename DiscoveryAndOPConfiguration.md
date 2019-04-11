@@ -186,8 +186,6 @@ The example configuration below uses a file from _/opt/shibboleth-idp/static/.we
 
 ### Example openid-configuration
 
-The example configuration below describes the default configuration.
-
     {
      "issuer": "https://192.168.0.150",
      "authorization_endpoint": "https://192.168.0.150/idp/profile/oidc/authorize",
