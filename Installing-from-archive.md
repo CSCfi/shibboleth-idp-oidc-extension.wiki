@@ -8,7 +8,7 @@ You may always use the project Vagrant + Ansible installation as your reference.
 Archive contains the necessary binaries, flows, views and configurations. By first extracting the archive and then rebuilding the Shibboleth IdP package necessary jars will be included to Shibboleth IdP. Please note that you do need to change the default ownership of the extracted files to match your existing Shibboleth IdP installation.
 
     cd /opt/shibboleth-idp
-    tar -xf path/to/idp-oidc-extension-distribution-1.0.1-bin.tar.gz --strip-components=1
+    tar -xf path/to/idp-oidc-extension-distribution-1.0.2-bin.tar.gz --strip-components=1
     bin/build.sh
 
 ### Import OIDC extension configuration files
