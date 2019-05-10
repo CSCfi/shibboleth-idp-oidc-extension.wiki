@@ -15,4 +15,4 @@ This wiki has sections of:
 
 And there is some [training material](https://wiki.eduuni.fi/display/CSCHAKA/181211-12+@+Shibboleth+OIDC+Extension+Tutorial) that has some exercises.
 
-* [[Additional extensions|AdditionalExtensions]]
+* [[Additional Extensions|AdditionalExtensions]]
