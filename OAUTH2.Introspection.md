@@ -1,6 +1,8 @@
 ### Overview
 The **OAUTH2.Introspection** [[profile configuration|ProfileConfigurations]] bean enables support for OAuth2 token introspection endpoint.
 
+The optional response parameters returned are scope, client_id, username, token_type, exp, iat, sub and iss.
+
 **Released in version**:v1.1.0
 
 **File(s)**: conf/relying-party.xml
