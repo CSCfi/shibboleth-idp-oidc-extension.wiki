@@ -1,5 +1,5 @@
 ### Overview
-The **OAUTH2.Introspection** [[profile configuration|ProfileConfigurations]] bean enables support for [OAuth2 Token Introspection](https://tools.ietf.org/html/rfc7662)endpoint.
+The **OAUTH2.Introspection** [[profile configuration|ProfileConfigurations]] bean enables support for [OAuth2 Token Introspection](https://tools.ietf.org/html/rfc7662) endpoint.
 
 The optional response parameters returned are scope, client_id, username, token_type, exp, iat, sub and iss.
 
