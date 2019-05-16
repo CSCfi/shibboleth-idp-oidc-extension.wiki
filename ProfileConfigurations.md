@@ -9,6 +9,7 @@ There are five new profile configurations provided by the oidc extensions.
 * **[[OIDC.SSO|OIDC.SSO]]** for authorization and token endpoints.
 * **[[OIDC.UserInfo|OIDC.UserInfo]]** for userinfo endpoint.
 * **[[OAUTH2.Revocation|OAUTH2.Revocation]]** for token revocation.
+* **[[OAUTH2.Introspection|OAUTH2.Introspection]]** for token introspection.
 
 Keyset and Registration profiles should be included in **shibboleth.UnverifiedRelyingParty** bean and three other should be included in **shibboleth.DefaultRelyingParty** bean. 
 
