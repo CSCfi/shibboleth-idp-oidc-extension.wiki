@@ -2,6 +2,7 @@
 The **OAUTH2.Introspection** [[profile configuration|ProfileConfigurations]] bean enables support for OAuth2 token introspection endpoint.
 
 **Released in version**:v1.1.0
+
 **File(s)**: conf/relying-party.xml
 
 ### Activation
