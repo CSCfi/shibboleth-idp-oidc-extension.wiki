@@ -21,7 +21,9 @@ The following example enables this profile with default settings for all clients
     <bean id="shibboleth.UnverifiedRelyingParty" parent="RelyingParty">
         <property name="profileConfigurations">
             <list>
+                ...
                 <bean parent="OIDC.Registration" />
+                ...
             </list>
         </property>
     </bean>
