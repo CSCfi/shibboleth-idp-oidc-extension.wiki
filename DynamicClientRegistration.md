@@ -15,7 +15,7 @@ In addition to the options defined for [CommonOIDCProfileConfiguration](https://
 * _secretExpirationPeriod_: The period how long the client secret is valid. Default P12M, can be configured with _idp.oidc.dynreg.defaultSecretExpiration_ -property in _conf/idp.properties_.
 
 ### Activation
-The following example enables this profile for clients to access it in this server's _/idp/profile/oidc/register_ -endpoint. This example must be applied in the conf/relying-party.xml.
+The following example enables this profile for clients to access it in this server's _/idp/profile/oidc/register_ -endpoint. This example must be applied in the _conf/relying-party.xml_.
 
     <bean id="shibboleth.UnverifiedRelyingParty" parent="RelyingParty">
         <property name="profileConfigurations">
