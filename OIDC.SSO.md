@@ -25,7 +25,7 @@ The following example enables this profile for RPs to access it in this server's
 
 * **postAuthenticationFlows** of type List&lt;String&gt;. Ordered list of [profile interceptor flows](https://wiki.shibboleth.net/confluence/display/IDP30/ProfileInterceptConfiguration) to run after successful authentication.
 
-* **defaultAuthenticationMethods** of type List&lt;Principal&gt;. Ordered list of Java Principals to be used to select appropriate login flow(s) to attempt, in the event that a relying party does not signal a preference. **Not supported yet.**
+* **defaultAuthenticationMethods** of type List&lt;Principal&gt;. Ordered list of Java Principals to be used to select appropriate login flow(s) to attempt, in the event that a relying party does not signal a preference.
 
 ### [[Common OIDC Configuration|CommonOIDCProfileConfiguration]]
 
