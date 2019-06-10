@@ -3,7 +3,7 @@ Here is only a small set of new features to topic what is documented on [Shibbol
 **File(s)**: conf/relying-party.xml
 
 ### Profile Configurations
-There are five new profile configurations provided by the oidc extensions. 
+There are six profile configurations provided by the oidc extensions. 
 * **[[OIDC.Keyset|OIDC.Keyset]]** to publish credentials in keyset.
 * **[[OIDC.Registration|DynamicClientRegistration]]** for dynamic registration.
 * **[[OIDC.SSO|OIDC.SSO]]** for authorization and token endpoints.
@@ -11,7 +11,7 @@ There are five new profile configurations provided by the oidc extensions.
 * **[[OAUTH2.Revocation|OAUTH2.Revocation]]** for token revocation.
 * **[[OAUTH2.Introspection|OAUTH2.Introspection]]** for token introspection.
 
-Keyset and Registration profiles should be included in **shibboleth.UnverifiedRelyingParty** bean and three other should be included in **shibboleth.DefaultRelyingParty** bean. 
+Keyset and Registration profiles should be included in **shibboleth.UnverifiedRelyingParty** bean and four other should be included in **shibboleth.DefaultRelyingParty** bean. 
 
 
 
