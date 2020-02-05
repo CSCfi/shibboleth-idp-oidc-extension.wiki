@@ -1,20 +1,20 @@
-In this topic we install OIDC extension archive on top of existing Shibboleth IdP 3.4 installation. We will also make the necessary initial configurations for you to board your first relying party.
+In this topic we install OIDC extension archive on top of existing 
+* Shibboleth IdP 3.4+ installation for V1.x
+* Shibboleth IdP 4.x installation for V2.x
 
-If you are upgrading from beta release, please see [[Upgrading from v0.8.0b|UpgradingFromv0.8.0b]].
-
-You may always use the project Vagrant + Ansible installation as your reference. The Ansible playbook follows mostly the steps we perform here. If you run into trouble, compare your installation to what the playbook does.
+We will also make the necessary initial configurations for you to board your first relying party.
 
 ### Install the archive
 Archive contains the necessary binaries, flows, views and configurations. By first extracting the archive and then rebuilding the Shibboleth IdP package necessary jars will be included to Shibboleth IdP. Please note that you do need to change the default ownership of the extracted files to match your existing Shibboleth IdP installation.
 
     cd /opt/shibboleth-idp
-    tar -xf path/to/idp-oidc-extension-distribution-1.0.2-bin.tar.gz --strip-components=1
+    tar -xf path/to/idp-oidc-extension-distribution-X.Y.Z-bin.tar.gz --strip-components=1
     bin/build.sh
 
 ### Import OIDC extension configuration files
 The extension configuration files need to be imported to your Shibboleth IdP. The instructions show which files you need to import. You may also take alternative approach of just copying the beans.
  
-#### Import global-oidc.xml to global.xml
+#### Import global-oidc.xml to global.xml (only for V1.x)
   
     edit /opt/shibboleth-idp/conf/global.xml
 
