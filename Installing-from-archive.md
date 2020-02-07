@@ -5,7 +5,11 @@ In this topic we install OIDC extension archive on top of existing
 We will also make the necessary initial configurations for you to board your first relying party.
 
 ### Install the archive
-Archive contains the necessary binaries, flows, views and configurations. By first extracting the archive and then rebuilding the Shibboleth IdP package necessary jars will be included to Shibboleth IdP. Please note that you do need to change the default ownership of the extracted files to match your existing Shibboleth IdP installation.
+Archive contains the necessary binaries, flows, views and configurations. The archives can be found from:
+* V1.x: https://github.com/CSCfi/shibboleth-idp-oidc-extension/releases
+* V2.x: https://shibboleth.net/downloads/identity-provider/extensions/java-idp-oidc/
+
+By first extracting the archive and then rebuilding the Shibboleth IdP package necessary jars will be included to Shibboleth IdP. Please note that you do need to change the default ownership of the extracted files to match your existing Shibboleth IdP installation.
 
     cd /opt/shibboleth-idp
     tar -xf path/to/idp-oidc-extension-distribution-X.Y.Z-bin.tar.gz --strip-components=1
@@ -14,7 +18,7 @@ Archive contains the necessary binaries, flows, views and configurations. By fir
 ### Import OIDC extension configuration files
 The extension configuration files need to be imported to your Shibboleth IdP. The instructions show which files you need to import. You may also take alternative approach of just copying the beans.
  
-#### Import global-oidc.xml to global.xml (only for V1.x)
+#### Import global-oidc.xml to global.xml
   
     edit /opt/shibboleth-idp/conf/global.xml
 
@@ -57,6 +61,8 @@ Add following to relying-party.xml:
 Modify idp.additionalProperties to include oidc-subject.properties and idp-oidc.properties:
 
     idp.additionalProperties=/conf/ldap.properties, /conf/saml-nameid.properties, /conf/services.properties,/conf/authn/duo.properties, /conf/oidc-subject.properties, /conf/idp-oidc.properties
+
+For V2.X: make sure that you have the _idp.service.attribute.registry.namingRegistry_ set to *OIDCExtendedNamingRegistry* (i.e. idp.service.attribute.registry.namingRegistry=OIDCExtendedNamingRegistry)
 
 #### Replace authn-comparison.xml with authn-comparison-oidc.xml
 If you have not modified authn-comparison-oidc.xml yourself you may replace it with the provided authn-comparison.xml, otherwise you need to merge.
