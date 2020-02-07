@@ -93,8 +93,6 @@ The servlet container should add `Content-Type: application/json` -header when r
 
 ### Dynamic OP configuration response
 
-Note, this is still a work in progress, both documentation and implementation wise.
-
 The servlet container must be configured to route _/.well-known/openid-configuration_ -requests to the _/idp/profile/oidc/discovery_ endpoint.
 
 In Jetty, this can be achieved for instance by enabling the [rewrite handler](http://www.eclipse.org/jetty/documentation/9.3.x/rewrite-handler.html) and configuring _jetty-rewrite.xml_ in the following way:
@@ -121,11 +119,23 @@ In Jetty, this can be achieved for instance by enabling the [rewrite handler](ht
 
 #### The discovery-flow configuration
 
-After the servlet container has been configured to route the openid-configuration traffic to the discovery flow, the dynamic response claims can be configured in _/opt/shibboleth-idp/flows/oidc/discovery/discovery-beans.xml_ file.
+After the servlet container has been configured to route the openid-configuration traffic to the discovery flow, the dynamic response claims can be configured in the following way:
+
+##### The discovery-flow configuration in v1.x
+
+In the _/opt/shibboleth-idp/flows/oidc/discovery/discovery-beans.xml_ file:
 
 The bean called *shibboleth.oidc.OpenIdConfigurationResolver* is the main configuration bean. For it's constructor, a file that will be used as a skeleton for the openid-configuration must be provided. The property called _dynamicValueResolvers_ contains a map of dynamic configuration claims. The map contains 1..n entries, _key_ referring to the name of the claim, and _value_ to the _MetadataValueResolver_.
 
-Currently the following _MetadataValueResolver_ implementations are provided.
+See the next subsections for the available _MetadataValueResolver_ implementations.
+
+##### The discovery-flow configuration in v2.x
+
+The global bean set with the *idp.oidc.discovery.resolver* property is the main configuration bean. By default, its value is *shibboleth.oidc.DefaultOpenIdConfigurationResolver*, which is defined in the bean declarations inside JAR.
+
+When the property is set to a different value, matching bean definition must implement _org.geant.idpextension.oidc.metadata.resolver.ProviderMetadataResolver_. 
+
+See the next subsections for the available _MetadataValueResolver_ implementations and an example of custom resolver bean (with id=*shibboleth.oidc.OpenIdConfigurationResolver*).
 
 ##### ArrayMetadataValueResolver
 
