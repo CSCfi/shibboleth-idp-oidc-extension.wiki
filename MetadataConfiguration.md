@@ -14,6 +14,12 @@ The trusted metadata sources are configured by adding bean-references to the lis
 
 ## ClientInformationResolver Types
 
+### Common configuration properties
+
+The following configuration properties are common for all resolvers:
+
+* _failFastInitialization_ (true/false, defaults to true, since v2.0.0): Whether to fail initialization of the underlying ClientInformationResolverService (and possibly the IdP as a whole) if the initialization of a metadata provider fails. When false, the IdP may start, and will continue to attempt to reload valid metadata if configured to do so, but operations that require valid metadata will fail until it does.
+
 ### ChainingClientInformationResolver
 
 The _ChainingClientInformationResolver_ combines multiple client information resolvers.
