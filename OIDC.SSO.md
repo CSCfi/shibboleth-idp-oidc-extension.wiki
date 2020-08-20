@@ -59,3 +59,40 @@ Eventhough the following options are not (yet) supported by OIDC.SSO the registr
 * **forcePKCE** (since v1.1.0) of type Boolean defaulting to false. Whether to require the use of [PKCE](https://tools.ietf.org/html/rfc7636). The default can be changed with _idp.oidc.forcePKCE_ -property.
 
 * **allowPKCEPlain** (since v1.1.0) of type Boolean defaulting to false. Whether to allow the use of plain code challenge method. The default can be changed with _idp.oidc.allowPKCEPlain_ -property.
+
+### Case example: Force PKCE and allow unauthenticated token endpoint calls for one RP
+
+**1. Profile configuration**
+
+The following example in _conf/relying-party.xml_ forces PKCE and allows **tokenEndpointAuthMethods=none** for an RP with client_id **examplePKCEClient**.
+
+    <bean id="shibboleth.DefaultRelyingParty" p:responderIdLookupStrategy-ref="profileResponderIdLookupFunction" parent="RelyingParty">
+        <property name="profileConfigurations">
+            <list>
+                ...
+                <bean parent="OIDC.SSO" p:postAuthenticationFlows="attribute-release" />
+                ...
+            </list>
+        </property>
+    </bean>
+
+    <util:list id="shibboleth.RelyingPartyOverrides">
+        <bean parent="RelyingPartyByName" c:relyingPartyIds="examplePKCEClient">
+            <property name="profileConfigurations">
+                 <list>
+                     <bean parent="OIDC.SSO" p:forcePKCE="true" p:tokenEndpointAuthMethods="none" />
+                 </list>
+            </property>
+        </bean>
+        ...
+    </util:list id="shibboleth.RelyingPartyOverrides">
+
+**2. Client metadata**
+
+The following example metadata enables **none** type for the **examplePKCEClient**:
+
+    {
+        "client_id" : "examplePKCEClient",
+        ...
+        "token_endpoint_auth_method":"none"
+    }
