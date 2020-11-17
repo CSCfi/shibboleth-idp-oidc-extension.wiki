@@ -3,12 +3,14 @@ This page documents oidc extension specific attribute encoders. Reader is assume
 ## Example
 Attaching a oidc encoder for mail attribute.
 
+```xml
     <AttributeDefinition xsi:type="Simple" id="mail" sourceAttributeID="mail">
         <Dependency ref="myLDAP" />
         <AttributeEncoder xsi:type="SAML1String" name="urn:mace:dir:attribute-def:mail" encodeType="false" />
         <AttributeEncoder xsi:type="SAML2String" name="urn:oid:0.9.2342.19200300.100.1.3" friendlyName="mail" encodeType="false" />
         <AttributeEncoder xsi:type="oidcext:OIDCString" name="email" />
     </AttributeDefinition> 
+```
 
 ## Endpoint Attribute Resolving Principle
 Some cases are less straight forward than the previous example though. Authorize, Token and Userinfo endpoints all go trough attribute resolution and filtering phases. The motivation for this is to create as stateless as possible OIDC implementation. Each endpoint is able to resolve attributes independently and therefore information of the attributes to be released needs not to be stored to server side. This guarantees also up to date values for claims returned if access token is refreshed for extended period of time. 
@@ -31,3 +33,43 @@ Attribute encoders are specified with the xsi:type attribute in a \<AttributeEnc
 * [[oidcext:OIDCString|oidcext:OIDCString]] encodes an IdPAttribute with simple string values as a claim.
 * [[oidcext:OIDCScopedString|oidcext:OIDCScopedString]] encodes an IdPAttribute with scoped values as a claim.
 * [[oidcext:OIDCByte|oidcext:OIDCByte]] encodes an IdPAttribute with binary values as a claim.
+
+## Configuring Attributes Using IdP4 Attribute Registry
+
+The following applies when using attribute registry introduced in Shibboleth IdP version 4. It is an alternative method to the attribute resolver configuration documented above.
+
+### Example
+
+```xml
+	<bean parent="shibboleth.TranscodingProperties">
+            <property name="properties">
+                <props merge="true">
+                <prop key="id">cn</prop>
+                <prop key="transcoder">SAML2StringTranscoder SAML1StringTranscoder OIDCStringTranscoder</prop>
+                <prop key="saml2.name">urn:oid:2.5.4.3</prop>
+                <prop key="saml1.name">urn:mace:dir:attribute-def:cn</prop>
+                <prop key="oidc.name">cn</prop>
+                <prop key="oidc.inToken">true</prop>
+                <prop key="displayName.en">Common name</prop>
+                <prop key="description.en">Common name of a person</prop>
+            </props>
+        </property>
+    </bean>
+```
+### Available transcoders
+
+Currently transcoders may be used to encode attributes to a relying party.  Decoding attributes from an authenticating OpenID Provider is not supported.
+
+* **OIDCStringTranscoder**
+* **OIDCScopedStringTranscoder**
+* **OIDCByteTranscoder**
+
+### Available options
+
+* **oidc.asArray** whether to encode data to JSON array.
+* **oidc.asInteger** whether to encode data to JSON integer.
+* **oidc.asBoolean** whether to encode data to JSON integer.
+* **oidc.stringDelimiter** separator to use when not encoding multiple values to array. 
+* **oidc.inToken** whether to encode data into authorization code and access token.
+* **oidc.forceIDToken** whether to forcibly include data in ID token regardless of response type.
+* **oidc.denyUserInfo** whether to deny inclusion in user_info token regardless of response type.
