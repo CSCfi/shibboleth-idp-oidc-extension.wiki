@@ -41,17 +41,17 @@ The following applies when using attribute registry introduced in Shibboleth IdP
 ### Example
 
 ```xml
-	<bean parent="shibboleth.TranscodingProperties">
-            <property name="properties">
-                <props merge="true">
-                <prop key="id">cn</prop>
-                <prop key="transcoder">SAML2StringTranscoder SAML1StringTranscoder OIDCStringTranscoder</prop>
-                <prop key="saml2.name">urn:oid:2.5.4.3</prop>
-                <prop key="saml1.name">urn:mace:dir:attribute-def:cn</prop>
-                <prop key="oidc.name">cn</prop>
-                <prop key="oidc.inToken">true</prop>
-                <prop key="displayName.en">Common name</prop>
-                <prop key="description.en">Common name of a person</prop>
+    <bean parent="shibboleth.TranscodingProperties">
+        <property name="properties">
+            <props merge="true">
+            <prop key="id">cn</prop>
+            <prop key="transcoder">SAML2StringTranscoder SAML1StringTranscoder OIDCStringTranscoder</prop>
+            <prop key="saml2.name">urn:oid:2.5.4.3</prop>
+            <prop key="saml1.name">urn:mace:dir:attribute-def:cn</prop>
+            <prop key="oidc.name">cn</prop>
+            <prop key="oidc.inToken">true</prop>
+            <prop key="displayName.en">Common name</prop>
+            <prop key="description.en">Common name of a person</prop>
             </props>
         </property>
     </bean>
