@@ -66,10 +66,10 @@ Currently transcoders may be used to encode attributes to a relying party.  Deco
 
 ### Available options
 
-* **oidc.asArray** whether to encode data to JSON array.
-* **oidc.asInteger** whether to encode data to JSON integer.
-* **oidc.asBoolean** whether to encode data to JSON integer.
-* **oidc.stringDelimiter** separator to use when not encoding multiple values to array. 
-* **oidc.inToken** whether to encode data into authorization code and access token.
-* **oidc.forceIDToken** whether to forcibly include data in ID token regardless of response type.
-* **oidc.denyUserInfo** whether to deny inclusion in user_info token regardless of response type.
+* **oidc.asArray** whether to encode data to JSON array. Default is "false".
+* **oidc.asInteger** whether to encode data to JSON integer. Default is "false".
+* **oidc.asBoolean** whether to encode data to JSON integer. Default is "false".
+* **oidc.stringDelimiter** separator to use when not encoding multiple values to array.  Default is " ".
+* **oidc.inToken** whether to encode data into authorization code and access token. Default is "false".
+* **oidc.forceIDToken** whether to forcibly include data in ID token regardless of response type. Default is "false".
+* **oidc.denyUserInfo** whether to deny inclusion in user_info token regardless of response type. Default is "false".
