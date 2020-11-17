@@ -36,7 +36,7 @@ Attribute encoders are specified with the xsi:type attribute in a \<AttributeEnc
 
 ## Configuring Attributes Using IdP4 Attribute Registry
 
-The following applies when using attribute registry introduced in Shibboleth IdP version 4. It is an alternative method to the attribute resolver configuration documented above.
+The following applies when using attribute registry introduced in Shibboleth IdP version 4 with OIDC plugin version 2. It is an alternative method to the attribute resolver configuration documented above.
 
 ### Example
 
