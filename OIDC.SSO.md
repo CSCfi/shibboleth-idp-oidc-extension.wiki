@@ -77,7 +77,7 @@ The following example in _conf/relying-party.xml_ forces PKCE and allows **token
     </bean>
 
     <util:list id="shibboleth.RelyingPartyOverrides">
-        <bean parent="RelyingPartyByName" c:relyingPartyIds="examplePKCEClient">
+        <bean parent="RelyingPartyByName" c:relyingPartyIds="examplePKCEClient" p:responderIdLookupStrategy-ref="profileResponderIdLookupFunction">
             <property name="profileConfigurations">
                  <list>
                      <bean parent="OIDC.SSO" p:forcePKCE="true" p:tokenEndpointAuthMethods="none" />
