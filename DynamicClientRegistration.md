@@ -2,8 +2,6 @@
 
 **Format**: Native Spring
 
-Updated for 3.0: https://wiki.shibboleth.net/confluence/display/IDPPLUGINS/OPDynamicClientRegistration
-
 ## Overview
 
 The **OIDC.Registration** profile configuration bean enables support for the [OpenID Connect Dynamic Client Registration 1.0](https://openid.net/specs/openid-connect-registration-1_0.html). Currently the clients (relying parties) cannot be authenticated during the protocol sequence, so the only way to exploit this profile is through **shibboleth.UnverifiedRelyingParty**, see [RelyingPartyConfiguration](https://wiki.shibboleth.net/confluence/display/IDP30/RelyingPartyConfiguration).
@@ -56,3 +54,5 @@ In addition to the standard values, the following is supported.
 * _scope_: If present, all the requested scopes are added to the stored client metadata. If not present, then the default scope set is stored. The default scope (space-separated list of values, e.g. "openid info") can be configured with property _idp.oidc.dynreg.defaultScope_ in _conf/idp-oidc.properties_.
 
 All the other (standard or not) values in the request messages are currently ignored. The response message contains all the values that were stored by the OP during the sequence.
+
+(Migrated)
