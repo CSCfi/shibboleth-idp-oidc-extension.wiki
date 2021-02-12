@@ -1,6 +1,6 @@
 **Current File(s)**: conf/relying-party.xml, conf/idp-oidc.properties
-
 **Format**: Native Spring
+**Updated for 3.0: https://wiki.shibboleth.net/confluence/display/IDPPLUGINS/OPDynamicClientRegistration
 
 ## Overview
 
