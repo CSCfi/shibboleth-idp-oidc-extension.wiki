@@ -118,3 +118,5 @@ An example below defines a _StorageServiceClientInformationResolver_ that exploi
     <bean id="ExampleStorageClientInformationResolver"
         class="org.geant.idpextension.oidc.metadata.impl.StorageServiceClientInformationResolver"
         p:id="ExampleStorageResolver1" p:storageService-ref="shibboleth.JPAStorageService"/>
+
+(Migrated)
