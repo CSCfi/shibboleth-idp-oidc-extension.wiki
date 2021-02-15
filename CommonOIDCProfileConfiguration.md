@@ -13,3 +13,5 @@ The following configuration options can be used for OIDC core/SSO and dynamic re
 * _refreshTokensEnabled_ (Predicate&lt;ProfileRequestContext&gt;): Whether to enable refresh tokens support. Default: true.
 
 * _tokenEndpointAuthMethods_ (Collection&lt;String&gt;): The comma-separated list of supported _token_endpoint_auth_method_s for this profile. Default: _client_secret_basic_,_client_secret_post_,_client_secret_jwt_,_private_key_jwt_. Can be configured with _idp.oidc.dynreg.tokenEndpointAuthMethods_ and _idp.oidc.tokenEndpointAuthMethods_ -properties in conf/idp.properties for both dynamic registration and SSO profiles.
+
+(Migrated)
