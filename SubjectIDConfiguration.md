@@ -51,6 +51,4 @@ Subject Identifier is value of any attribute that will be encoded as claim "sub"
 
 This example definition creates a non-opaque public type of subject and uses the provided data connector to generate pairwise type of subject. Note the use of activation conditions to select always one or the other per client's registration data.  
 
-
-
-
+(Migrated)
