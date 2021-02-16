@@ -34,3 +34,5 @@ The second example releases attributes to a specific openid connect relying part
             <PermitValueRule xsi:type="ANY" />
         </AttributeRule>
     </AttributeFilterPolicy>
+
+(Migrated)
