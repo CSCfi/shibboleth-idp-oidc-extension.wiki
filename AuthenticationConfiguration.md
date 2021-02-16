@@ -34,3 +34,5 @@ OIDC acr differs from it's SAML2 counterpart in one significant way. The request
 
 ## Beans
 * **shibboleth.OIDCAuthnContextClassReference**, parent bean for attaching oidc authentication method principal constants to flows.
+
+(Migrated)
