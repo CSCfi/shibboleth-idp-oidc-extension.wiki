@@ -15,3 +15,5 @@ This xsi:type is defined by the org.geant.idpextension.oidc.attribute.encoder sc
 ## Example
     <AttributeEncoder xsi:type="oidcext:OIDCByte" name="logo"/>
     <AttributeEncoder xsi:type="oidcext:OIDCByte" asInt="true" name="buffer"/>
+
+(Migrated)
