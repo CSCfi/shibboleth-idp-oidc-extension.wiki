@@ -48,3 +48,5 @@ Resulting address claim might look like:
         "region":"CA",
         "postal_code":"90210"
      }
+
+(Migrated)
