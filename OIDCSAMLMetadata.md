@@ -2,17 +2,7 @@
 
 The plugin v2.1.0 provides a new facility to register OAuth2/OIDC services in SAML metadata. In comparison to the previously existing (JSON) format, all the same configuration options are available. The full specification is described in detail in the [OAuthRPMetadataProfile specification](https://wiki.shibboleth.net/confluence/display/SC/OAuthRPMetadataProfile) (currently restricted).
 
-For loading the metadata, all the options described in [Shibboleth IdP V4 - Metadata Configuration](https://wiki.shibboleth.net/confluence/display/IDP4/MetadataConfiguration) are available. However, note that the following `MetadataFilter` must be defined under each `MetadataProvider` -element, that is loading OAuth2/OIDC relying parties:
-
-    <MetadataFilter xsi:type="NodeProcessing">
-        <MetadataNodeProcessor
-            keyInfoProvidersRef="shibboleth.oidc.DefaultKeyInfoProviders"
-            xmlns:oidcext="urn:mace:shibboleth:2.0:metadata:oidc"
-            xsi:type="oidcext:ClientInformation" 
-            xsi:schemaLocation="urn:mace:shibboleth:2.0:metadata:oidc classpath:/schema/idp-oidc-extension-metadata-ext.xsd" />
-    </MetadataFilter>
-
-The attribute `keyInfoProvidersRef` for `MetadataNodeProcessor` refers to the list of enabled methods used for resolving public keys and client secrets.
+For loading the metadata, all the options described in [Shibboleth IdP V4 - Metadata Configuration](https://wiki.shibboleth.net/confluence/display/IDP4/MetadataConfiguration) are available.
 
 # Public Keys and Client Secrets
 
