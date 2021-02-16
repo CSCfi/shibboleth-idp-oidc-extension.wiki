@@ -1,4 +1,4 @@
-(Under construction, for upcoming v2.1.0)
+(Under construction, for upcoming v3.0.0)
 
 The plugin v2.1.0 provides a new facility to register OAuth2/OIDC services in SAML metadata. In comparison to the previously existing (JSON) format, all the same configuration options are available. The full specification is described in detail in the [OAuthRPMetadataProfile specification](https://wiki.shibboleth.net/confluence/display/SC/OAuthRPMetadataProfile) (currently restricted).
 
