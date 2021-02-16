@@ -21,3 +21,4 @@ ACR and Authentication Time are always set to id token. Specification does not m
 * **aud**
 * **iss**
 
+(Migrated)
