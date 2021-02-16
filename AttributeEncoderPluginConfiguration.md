@@ -73,3 +73,5 @@ Currently transcoders may be used to encode attributes to a relying party.  Deco
 * **oidc.inToken** whether to encode data into authorization code and access token. Default is "false".
 * **oidc.forceIDToken** whether to forcibly include data in ID token regardless of response type. Default is "false".
 * **oidc.denyUserInfo** whether to deny inclusion in user_info token regardless of response type. Default is "false".
+
+(Migrated)
