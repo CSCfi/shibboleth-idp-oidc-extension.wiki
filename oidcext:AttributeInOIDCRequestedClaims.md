@@ -9,6 +9,8 @@ The type itself is defined within the org.geant.idpextension.oidc.attribute.filt
 
 * **matchOnlyUserInfo** that is of type string. The matching claim has to exist in user info section of requested claims set. Default value of the flag is false.
 
+(Migrated)
+
 * **matchOnlyIDToken** that is of type string. The matching claim has to exist in id token section of requested claims set. Default value of the flag is false.
 
 * **onlyIfEssential** that is of type string. The matching claim has to be requested as essential claim. Default value of the flag is false. 
