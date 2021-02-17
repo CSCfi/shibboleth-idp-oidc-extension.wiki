@@ -155,3 +155,5 @@ The client secret value would be resolved to `verySecretClientSecretKeyValue1234
 **2. Resolution via resolver service**
 
 TODO
+
+(Migrated)
