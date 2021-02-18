@@ -54,3 +54,5 @@ Properties defined in _idp.properties_ directly related to this configuration ar
 * **idp.signing.oidc.rs.key**, Resource containing RSA JWK for signing, typically a file in the credentials directory
 * **idp.signing.oidc.es.key**, Resource containing EC JWK for signing, typically a file in the credentials directory
 * **idp.signing.oidc.rsa.enc.key**, Resource containing RSA JWK for decryption, typically a file in the credentials directory
+
+(Migrated)
