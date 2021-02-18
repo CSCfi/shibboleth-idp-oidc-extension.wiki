@@ -19,5 +19,4 @@ The following example enables this profile for clients to access it in this serv
     </bean>
 
 
-
-
+(Migrated)
