@@ -252,3 +252,5 @@ The example configuration below uses a file from _/opt/shibboleth-idp/static/.we
       "mail"
      ]
     }
+
+(Migrated)
