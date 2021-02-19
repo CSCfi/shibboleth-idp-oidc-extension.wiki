@@ -96,3 +96,5 @@ The following example metadata enables **none** type for the **examplePKCEClient
         ...
         "token_endpoint_auth_method":"none"
     }
+
+(Migrated)
