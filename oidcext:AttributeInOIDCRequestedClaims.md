@@ -18,3 +18,5 @@ The type itself is defined within the org.geant.idpextension.oidc.attribute.filt
 Example reads "Remove values of the attribute if the claim is not essential".
 
 `<Rule xsi:type="oidcext:AttributeInOIDCRequestedClaims" onlyIfEssential="true" />`
+
+(Migrated)
