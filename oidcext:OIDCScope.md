@@ -9,6 +9,7 @@ The type itself is defined within the org.geant.idpextension.oidc.attribute.filt
 
 ## Example
 Example reads "Apply this rule if the authentication request contains scope value mail".
-`<PolicyRequirementRule xsi:type="oidcext:OIDCScope" value="mail" />
-`
+`<PolicyRequirementRule xsi:type="oidcext:OIDCScope" value="mail" />`
+
+
 (Migrated)
