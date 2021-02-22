@@ -27,3 +27,5 @@ Authorization Code may be used only once. Reuse is monitored by storing referenc
 Following revocation cache properties may be changed in _idp.properties_.
 * **idp.oidc.revocationCache.authorizeCode.lifetime**, Lifetime for entries stored to revocation cache. Defaults to 6 hours.
 * **idp.oidc.revocationCache.StorageService**, Storage for revocation cache. Requires server-side storage. Defaults to shibboleth.StorageService
+
+(Migrated)
