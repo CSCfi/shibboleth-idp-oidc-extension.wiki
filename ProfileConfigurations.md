@@ -13,6 +13,6 @@ There are six profile configurations provided by the oidc extensions.
 
 Keyset and Registration profiles should be included in **shibboleth.UnverifiedRelyingParty** bean and four other should be included in **shibboleth.DefaultRelyingParty** bean. 
 
-
+(Migrated)
 
      
