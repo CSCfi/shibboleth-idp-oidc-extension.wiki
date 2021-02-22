@@ -9,3 +9,5 @@ The following attributes are populated from OIDC client metadata:
 * *$rpUIContext.serviceName*: Corresponds to _client_name_ attribute in OIDC metadata. _client_id_, if _client_name_ is not defined.
 
 If the OIDC metadata does not contain language-specific settings, the default language is currently _en_.
+
+(Migrated)
