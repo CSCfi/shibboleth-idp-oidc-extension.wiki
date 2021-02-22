@@ -35,3 +35,5 @@ Now you may refer to that attribute definition in attribute filter.
 
 ### Outcome
 The released claim will end up if requested only to id token regardless of response type. 
+
+(Migrated)
